@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64">
+<!-- AXIS CRM app icon. Niv, 9.12.2026: "אייקון 4 קליל" - the page's wash and dots as a
+     tile, a navy and indigo A, a pink node. Rendered by scripts/brand-icons.mjs - do
+     not edit by hand. -->
+<defs>
+  <linearGradient id="wash" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#dfe2ff"/><stop offset="0.55" stop-color="#f6f3fb"/><stop offset="1" stop-color="#fbdcec"/>
+  </linearGradient>
+  <pattern id="dots" width="6.4" height="6.4" patternUnits="userSpaceOnUse">
+    <circle cx="3.2" cy="3.2" r="0.59" fill="#5a5fa0" fill-opacity="0.28"/>
+  </pattern>
+</defs>
+  <rect width="64" height="64" rx="14" fill="url(#wash)"/>
+  <rect width="64" height="64" rx="14" fill="url(#dots)"/>
+  <g transform="translate(32 32) scale(1) translate(-32 -32)">
+    <g fill="none" stroke-width="9.07" stroke-linecap="round">
+      <path d="M32 16 L45.33 51.2" stroke="#6366f1"/>
+      <path d="M18.67 51.2 L32 16" stroke="#0f172a"/>
+    </g>
+    <circle cx="32" cy="42.67" r="3.47" fill="#ec4899"/>
+  </g>
+  <rect x="0.5" y="0.5" width="63" height="63" rx="13.5" fill="none" stroke="#0f172a" stroke-opacity="0.1" stroke-width="1"/>
+</svg>
