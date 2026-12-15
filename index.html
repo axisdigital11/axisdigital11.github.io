@@ -285,6 +285,16 @@ html:not(.has-vsl) .vsl-only{display:none!important}
 .booking-fallback{padding:24px;display:flex;gap:16px;align-items:flex-start;background:var(--paper);border-radius:18px;font-size:16.5px;color:var(--text-2)}
 .booking-fallback b{color:var(--ink)}
 
+/* כשהיומן מוצג: השאלון מתרחב ומתנמך (ניב 15/12) */
+@media (min-width:1001px){
+  .check.booking-on .wrap{max-width:1500px}
+  .check.booking-on .check-grid{grid-template-columns:.55fr 1.45fr;gap:48px}
+  .check.booking-on .q{padding:28px 30px 24px}
+  .check.booking-on .result .display{font-size:42px}
+  .check.booking-on .result p{margin:6px 0 14px}
+  .check.booking-on .booking iframe{height:640px}
+}
+
 /* footer */
 footer{background:var(--ink);color:var(--text-on-ink);padding:56px 0 46px;border-top:1px solid var(--line-on-ink);font-size:14.5px}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
@@ -866,7 +876,7 @@ async function submit(){
   track('Lead', { qualified });
   // בינתיים בלי סינון (ניב 15/12): כולם ממשיכים ליומן. ההתאמה עדיין נרשמת ב-CRM בשדה 'התאמה'.
   const FILTER = false;
-  if (qualified || !FILTER){ renderBooking(); show('ok'); } else { show('no'); }
+  if (qualified || !FILTER){ renderBooking(); show('ok'); document.getElementById('check').classList.add('booking-on'); } else { show('no'); }
   q.scrollIntoView({behavior:'smooth', block:'center'});
 }
 
