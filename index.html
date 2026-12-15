@@ -297,6 +297,17 @@ footer nav a:hover{color:#fff}
 .rev.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.q-step.on,.float,.marquee .track{animation:none}}
 
+/* פתיח על כל המסך (ניב 15/12): גובה מלא + רוחב רחב יותר מהשאר */
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-bottom:48px}
+.hero>.wrap{width:100%;max-width:1640px;display:flex;flex-direction:column;flex:1;justify-content:center}
+.hero-grid{flex:1;align-content:center}
+@media (min-width:1001px){
+  .hero h1{font-size:clamp(64px,6.6vw,108px)}
+  .art{max-width:640px}
+  .hero .lead{max-width:720px;font-size:23px}
+}
+@media (min-width:721px){.hero{min-height:125vh}} /* 125vh × zoom .8 = מסך אחד */
+
 /* קנה מידה: ניב ביקש להקטין הכול ב-20% (15/12) */
 @media (min-width:721px){body{zoom:.8}}
 
