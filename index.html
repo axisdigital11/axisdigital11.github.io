@@ -173,6 +173,16 @@ header.scrolled,header.open{background:rgba(244,242,238,.94);backdrop-filter:sat
 .pain p{color:var(--text-on-ink);font-size:17.5px}
 .pains-close{margin-top:96px;padding-top:64px;border-top:1px solid var(--line-on-ink);font-family:var(--f-display);font-size:clamp(44px,5.4vw,82px);line-height:.95;max-width:1100px;text-wrap:balance}
 .pains-close span{color:rgba(255,255,255,.42)}
+/* מחשב: הכאבים בפריסה רוחבית - 3 למעלה, 2 למטה (ניב 15/12) */
+@media (min-width:1001px){
+  .pains-grid{grid-template-columns:1fr;gap:56px;margin-top:28px}
+  .pains-head{position:static;max-width:820px}
+  .pains-list{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+  .pain,.pain:first-child{grid-column:span 2;grid-template-columns:1fr;align-content:start;gap:22px;padding:34px 32px 36px;border:1px solid var(--line-on-ink);border-radius:24px;background:rgba(255,255,255,.03)}
+  .pain:nth-child(n+4){grid-column:span 3}
+  .pain .n{font-size:56px}
+  .pain h3{font-size:clamp(22px,1.7vw,25px)}
+}
 
 /* ===== 04 VSL (מוסתר עד שיש CONFIG.VSL_URL) ===== */
 html:not(.has-vsl) .vsl-only{display:none!important}
