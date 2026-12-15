@@ -1,23 +1,871 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Meta domain verification ("NIV GABAY - business"). Must stay in <head> of the domain root,
-       or axisdigital.co.il loses its verification. Written by scripts/publish-site.sh only when the
-       root has no index.html; the AXIS agency site replaces this file and must carry the same tag. -->
-  <meta name="facebook-domain-verification" content="3to3ffike16u37vhuhyy231w4ipfsh" />
-  <title>AXIS</title>
-  <link rel="canonical" href="https://axisdigital.co.il/crm/" />
-  <meta name="robots" content="noindex, follow" />
-  <script>location.replace('/crm/' + location.search + location.hash);</script>
-  <noscript><meta http-equiv="refresh" content="0; url=/crm/" /></noscript>
-  <style>body{font-family:system-ui,sans-serif;background:#f5f5f7;color:#1d1d1f;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center}a{color:inherit}small{color:#6e6e73}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Meta domain verification — חייב להישאר בשורש axisdigital.co.il. אל תמחק. -->
+<meta name="facebook-domain-verification" content="3to3ffike16u37vhuhyy231w4ipfsh" />
+<title>AXIS | שותפי צמיחה לעסקים עם עסקאות גדולות</title>
+<meta name="description" content="לא משלמים לנו על קליקים. משלמים לנו על עסקאות. AXIS - שותפי צמיחה לעסקים עם עסקאות מ-100,000 ₪: בונים ומפעילים את כל מערך השיווק, ומרוויחים כשאתה סוגר.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="AXIS | לא משלמים לנו על קליקים. משלמים לנו על עסקאות.">
+<meta property="og:description" content="שותפי צמיחה לעסקים עם עסקאות גדולות. אנחנו מרוויחים כשאתה סוגר.">
+<meta property="og:url" content="https://axisdigital.co.il/">
+<meta name="theme-color" content="#F4F2EE">
+<link rel="preload" href="fonts/karantina-hebrew-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/heebo-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Karantina';font-weight:700;font-display:swap;src:url('fonts/karantina-hebrew-700-normal.woff2') format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Karantina';font-weight:700;font-display:swap;src:url('fonts/karantina-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:'Heebo';font-weight:100 900;font-display:swap;src:url('fonts/heebo-hebrew-wght-normal.woff2') format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Heebo';font-weight:100 900;font-display:swap;src:url('fonts/heebo-latin-wght-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:'Geist';font-weight:100 900;font-display:swap;src:url('fonts/geist-latin-wght-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2013-2026}
+
+:root{
+  --paper:#F4F2EE;--paper-2:#ECEBE7;--paper-3:#E5E1D9;--card:#FFFFFF;--ink:#191919;--ink-2:#232120;
+  --text-2:#5A5E6A;--text-3:#8D9099;--bronze:#7C5B3A;--bronze-2:#94714C;--sand:#EFE6DB;--bronze-on-ink:#D9C3A5;
+  --line:rgba(25,25,25,.10);--line-2:rgba(25,25,25,.17);--line-on-ink:rgba(255,255,255,.14);--text-on-ink:rgba(255,255,255,.72);
+  --shadow-card:0 1px 2px rgba(25,25,25,.04),0 10px 30px -22px rgba(25,25,25,.25);
+  --shadow-float:0 22px 50px -26px rgba(25,25,25,.5);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --f-display:'Karantina','Heebo',sans-serif;--f-ui:'Heebo','Geist',sans-serif;--f-num:'Geist','Heebo',sans-serif;
+  --max:1180px;--r-card:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--f-ui);background:var(--paper);color:var(--ink);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--bronze);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+section{padding:128px 0;position:relative}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* type */
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:15px;font-weight:600;color:var(--bronze);margin-bottom:22px}
+.eyebrow::before{content:"";width:34px;height:3px;background:var(--bronze);border-radius:2px}
+.on-ink .eyebrow{color:var(--bronze-on-ink)}.on-ink .eyebrow::before{background:var(--bronze-on-ink)}
+h1,h2,.display{font-family:var(--f-display);font-weight:700;line-height:.9;letter-spacing:0}
+h1{font-size:clamp(60px,7.4vw,118px)}
+h2{font-size:clamp(48px,6.2vw,90px);margin-bottom:28px}
+h3{font-size:21px;font-weight:700;line-height:1.35;margin-bottom:8px}
+.lead{font-size:clamp(19px,1.7vw,22px);color:var(--text-2);max-width:640px}
+.on-ink .lead{color:var(--text-on-ink)}
+.num{font-family:var(--f-num);letter-spacing:-.04em}
+.dim{color:var(--text-3)}
+.on-ink .dim{color:rgba(255,255,255,.36)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:17px 30px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;transition:transform .28s var(--ease),background .28s var(--ease);white-space:nowrap}
+.btn-ink{background:var(--ink);color:#fff;box-shadow:var(--shadow-float)}
+.btn-ink:hover{transform:translateY(-2px);background:#000}
+.btn-ghost{color:var(--ink);border:1px solid var(--line-2)}
+.btn-ghost:hover{background:var(--card)}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-light:hover{transform:translateY(-2px)}
+.btn .ico{width:19px;height:19px}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .28s var(--ease),box-shadow .28s var(--ease)}
+header.scrolled{background:rgba(244,242,238,.92);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.logo{text-decoration:none;font-family:var(--f-num);font-weight:700;font-size:22px;letter-spacing:.22em;direction:ltr}
+.nav ul{display:flex;gap:32px;list-style:none;font-size:16px;font-weight:500}
+.nav ul a{text-decoration:none;color:var(--text-2);transition:color .2s}
+.nav ul a:hover{color:var(--ink)}
+.nav .btn{padding:12px 22px;font-size:15px}
+
+/* hero */
+.hero{padding:150px 0 90px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(52px,6vw,86px)}
+@media (min-width:1001px){.hero h1 span{white-space:nowrap}}
+.hero h1 .l1{color:var(--text-3);display:block}
+.hero h1 .l2{display:block}
+.hero .lead{margin:30px 0 38px}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.hero-cta small{color:var(--text-3);font-size:14px;margin-inline-start:6px}
+.art{position:relative;aspect-ratio:520/560;width:100%;max-width:540px;justify-self:center}
+.art svg.road{position:absolute;inset:0;width:100%;height:100%}
+.art .grid-bg{position:absolute;inset:6% 4%;border-radius:28px;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(closest-side,#000 55%,transparent);-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent)}
+.chip-card{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;box-shadow:var(--shadow-float);display:flex;gap:12px;align-items:center;font-size:15px;line-height:1.3;white-space:nowrap}
+.chip-card b{display:block;font-size:17px}
+.chip-card small{color:var(--text-3);font-size:13px}
+.chip-card .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--sand);color:var(--bronze);flex:none}
+.chip-card.c1{inset-inline-end:2%;bottom:6%;opacity:.78}
+.chip-card.c1 b{text-decoration:line-through;text-decoration-color:var(--bronze);text-decoration-thickness:2px;color:var(--text-2)}
+.chip-card.c1 .ic{background:var(--paper-2);color:var(--text-3)}
+.chip-card.c2{inset-inline-start:30%;top:44%}
+.chip-card.c3{inset-inline-start:0;top:6%;background:var(--ink);color:#fff;border-color:var(--ink);padding:18px 22px}
+.chip-card.c3 b{font-family:var(--f-display);font-size:38px;line-height:.9;font-weight:700}
+.chip-card.c3 small{color:var(--bronze-on-ink)}
+.chip-card.c3 .ic{background:rgba(255,255,255,.08);color:var(--bronze-on-ink);width:48px;height:48px}
+.float{animation:float 7s ease-in-out infinite}
+.float.d2{animation-delay:-2.3s}.float.d3{animation-delay:-4.6s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+.vsl{margin-top:72px;position:relative;border-radius:28px;overflow:hidden;background:var(--ink);aspect-ratio:16/9;box-shadow:0 40px 80px -50px rgba(25,25,25,.55)}
+.vsl iframe,.vsl video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vsl-poster{position:absolute;inset:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;color:#fff;text-align:center;padding:24px;
+  background:radial-gradient(90% 70% at 50% 120%,rgba(124,91,58,.55) 0%,rgba(25,25,25,0) 60%),#191919}
+.vsl-poster::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(closest-side,#000,transparent);-webkit-mask-image:radial-gradient(closest-side,#000,transparent)}
+.vsl-poster>*{position:relative}
+.vsl-poster .play{width:96px;height:96px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;transition:transform .4s var(--ease);box-shadow:0 0 0 14px rgba(255,255,255,.08)}
+.vsl-poster .play .ico{width:34px;height:34px;fill:var(--ink);stroke:none;margin-inline-start:-4px}
+.vsl-poster:hover .play{transform:scale(1.06)}
+.vsl-poster .t{font-family:var(--f-display);font-size:clamp(34px,4vw,56px);line-height:.95}
+.vsl-poster .s{color:var(--text-on-ink);font-size:16px}
+.badge{display:inline-block;font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;background:var(--sand);color:var(--bronze)}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);margin-top:44px;border-top:1px solid var(--line)}
+.trust div{display:flex;gap:14px;align-items:flex-start;padding:26px 28px 0 28px;font-size:16px;color:var(--text-2)}
+.trust div:first-child{padding-inline-start:0}
+.trust div+div{border-inline-start:1px solid var(--line)}
+.trust b{display:block;color:var(--ink);font-weight:700;font-size:17px;margin-bottom:2px}
+.dot-ico{width:44px;height:44px;border-radius:50%;background:var(--sand);color:var(--bronze);display:grid;place-items:center;flex:none}
+.dot-ico .ico{width:21px;height:21px}
+
+/* marquee */
+.marquee{background:var(--bronze);color:#fff;padding:26px 0;overflow:hidden}
+.marquee .track{display:flex;width:max-content;animation:marq 38s linear infinite}
+.marquee span{font-family:var(--f-display);font-size:clamp(40px,4.6vw,64px);line-height:1;padding:0 26px;white-space:nowrap;display:flex;align-items:center;gap:52px}
+.marquee span::after{content:"";width:10px;height:10px;transform:rotate(45deg);background:var(--sand);display:block}
+.marquee span.o{color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.75)}
+@keyframes marq{to{transform:translateX(50%)}}
+
+/* gap (ink) */
+.on-ink{background:var(--ink);color:#fff}
+.gap h2 .dim{display:block}
+.gap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:64px}
+.gap-card{position:relative;overflow:hidden;border:1px solid var(--line-on-ink);border-radius:var(--r-card);padding:34px 30px 32px;background:rgba(255,255,255,.03)}
+.gap-card .ghost{position:absolute;inset-inline-start:18px;top:-18px;font-family:var(--f-display);font-size:150px;line-height:1;color:rgba(255,255,255,.05);pointer-events:none}
+.gap-card .dot-ico{background:rgba(255,255,255,.07);color:var(--bronze-on-ink);margin-bottom:26px}
+.gap-card p{color:var(--text-on-ink);font-size:17px}
+
+/* versus */
+.vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:56px}
+.vs-col{border-radius:28px;padding:40px 38px 18px}
+.vs-col.old{background:transparent;border:1px solid var(--line-2)}
+.vs-col.new{background:var(--ink);color:#fff;box-shadow:0 40px 80px -50px rgba(25,25,25,.6);position:relative;overflow:hidden}
+.vs-col.new::after{content:"";position:absolute;inset-inline-start:-80px;bottom:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(closest-side,rgba(124,91,58,.45),transparent)}
+.vs-col .who{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.vs-col .who span{font-family:var(--f-display);font-size:50px;line-height:.9}
+.vs-col.old .who span{color:var(--text-3)}
+.vs-row{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line);position:relative;z-index:1}
+.vs-col.new .vs-row{border-color:var(--line-on-ink)}
+.vs-row .k{font-size:14px;font-weight:600;color:var(--text-3);padding-top:3px}
+.vs-col.new .vs-row .k{color:var(--bronze-on-ink)}
+.vs-row .v{font-size:17.5px;font-weight:500;display:flex;gap:10px;align-items:flex-start}
+.vs-col.old .vs-row .v{color:var(--text-2)}
+.vs-row .v .ico{width:19px;height:19px;margin-top:4px}
+.vs-col.old .vs-row .v .ico{color:var(--text-3);stroke-width:2}
+.vs-col.new .vs-row .v .ico{color:var(--bronze-on-ink);stroke-width:2.4}
+
+/* model */
+.model{background:var(--paper-2)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:end;margin-bottom:60px}
+.split .lead{max-width:none}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.role{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:36px 34px;box-shadow:var(--shadow-card)}
+.role.us{background:var(--ink);color:#fff;border-color:var(--ink)}
+.role .who{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+.role .who span{font-family:var(--f-display);font-size:50px;line-height:.9}
+.role ul{list-style:none;display:grid;gap:16px}
+.role li{display:flex;gap:14px;font-size:17px;color:var(--text-2);line-height:1.5;align-items:flex-start}
+.role.us li{color:var(--text-on-ink)}
+.role li .ico{width:20px;height:20px;margin-top:3px;color:var(--bronze)}
+.role.us li .ico{color:var(--bronze-on-ink)}
+.role.us .dot-ico{background:rgba(255,255,255,.08);color:var(--bronze-on-ink)}
+.equation{margin-top:34px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.equation .term{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:11px 20px;font-weight:700;font-size:16px;display:inline-flex;gap:8px;align-items:center}
+.equation .term .ico{width:18px;height:18px;color:var(--bronze)}
+.equation .op{font-family:var(--f-num);font-size:22px;color:var(--text-3)}
+.equation .note{font-size:15px;color:var(--text-2);margin-inline-start:8px}
+
+/* process — the road */
+.road-list{position:relative;margin-top:64px;display:grid;padding-inline-start:84px}
+.road-list::before{content:"";position:absolute;inset-inline-start:22px;top:8px;bottom:56px;width:16px;background:var(--ink)}
+.road-list::after{content:"";position:absolute;inset-inline-start:29px;top:12px;bottom:60px;width:2px;background:repeating-linear-gradient(to bottom,#fff 0 6px,transparent 6px 10px)}
+.leg{position:relative;padding:0 0 52px;display:grid;grid-template-columns:330px 1fr;gap:40px;align-items:start}
+.leg::before{content:"";position:absolute;inset-inline-start:-70px;top:6px;width:24px;height:24px;border-radius:50%;background:var(--paper);border:4px solid var(--ink);z-index:1}
+.leg .head{display:flex;gap:16px;align-items:flex-start}
+.leg .when{font-family:var(--f-num);font-size:15px;color:var(--bronze);font-weight:600}
+.leg .display{font-size:52px;display:block;margin-top:4px;white-space:nowrap}
+.leg p{color:var(--text-2);font-size:17.5px;max-width:560px;padding-top:8px}
+.leg .dot-ico{margin-top:4px}
+.leg.end{padding-bottom:0}
+.leg.end::before{width:28px;height:28px;border-radius:0;background:var(--bronze);border:0;transform:rotate(45deg);inset-inline-start:-72px;top:4px}
+
+/* team */
+.team{background:var(--ink);color:#fff;overflow:hidden}
+.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.person{position:relative}
+.portrait{aspect-ratio:4/5;border-radius:var(--r-card);background:radial-gradient(80% 60% at 50% 110%,rgba(124,91,58,.5),transparent 70%),linear-gradient(160deg,#2a2724,#1e1c1a);display:grid;place-items:center;border:1px solid rgba(255,255,255,.08);overflow:hidden}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.portrait .mono{font-family:var(--f-display);font-size:120px;line-height:1;color:rgba(217,195,165,.22)}
+html:not(.has-vsl) .vsl-only{display:none!important}
+.person:nth-child(2){margin-top:56px}
+.person .name{margin-top:16px;font-size:19px;font-weight:700}
+.person .role-t{font-size:14.5px;color:var(--bronze-on-ink)}
+.edges{display:grid;gap:26px;margin-top:40px}
+.edge{display:flex;gap:18px}
+.edge .dot-ico{background:rgba(255,255,255,.07);color:var(--bronze-on-ink)}
+.edge p{color:var(--text-on-ink);font-size:16.5px}
+
+/* proof */
+.proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.ph{border:1.5px dashed var(--line-2);border-radius:var(--r-card);padding:34px 30px;min-height:250px;display:flex;flex-direction:column;justify-content:space-between;background:rgba(255,255,255,.45)}
+.ph .big{font-family:var(--f-display);font-size:72px;line-height:.9;color:var(--paper-3)}
+.ph p{color:var(--text-3);font-size:15.5px}
+.ph.wide{grid-column:1/-1;min-height:180px}
+
+/* fit */
+.fit{background:var(--paper-2)}
+.fit-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:56px}
+.fit-card{border-radius:var(--r-card);padding:40px 36px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-card)}
+.fit-card.no{background:transparent;box-shadow:none;border-color:var(--line-2)}
+.fit-card h3{font-size:22px;margin-bottom:24px}
+.fit-card ul{list-style:none;display:grid;gap:16px}
+.fit-card li{display:flex;gap:14px;align-items:flex-start;font-size:17px;line-height:1.5}
+.fit-card li .ico{margin-top:3px;width:20px;height:20px}
+.fit-card.yes li .ico{color:var(--bronze);stroke-width:2.4}
+.fit-card.no li{color:var(--text-2)}
+.fit-card.no li .ico{color:var(--text-3);stroke-width:2}
+.fit-card li b{font-family:var(--f-num);letter-spacing:-.02em}
+
+/* faq */
+.faq-list{margin-top:48px;border-top:1px solid var(--line-2)}
+.faq-list details{border-bottom:1px solid var(--line-2)}
+.faq-list summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px 0;font-size:20px;font-weight:600}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary .ico{transition:transform .28s var(--ease);color:var(--text-3)}
+.faq-list details[open] summary .ico{transform:rotate(45deg);color:var(--bronze)}
+.faq-list .a{padding:0 0 30px;color:var(--text-2);max-width:760px;font-size:17px}
+
+/* check */
+.check{background:var(--ink);color:#fff}
+.check-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:start}
+.check-points{list-style:none;margin-top:36px;display:grid;gap:14px;color:var(--text-on-ink);font-size:16.5px}
+.check-points li{display:flex;gap:12px;align-items:center}
+.check-points .ico{color:var(--bronze-on-ink);width:20px;height:20px}
+.q{background:var(--card);color:var(--ink);border-radius:28px;padding:40px 38px 36px;box-shadow:0 40px 80px -40px rgba(0,0,0,.6);display:flex;flex-direction:column}
+.q-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:14px;color:var(--text-3)}
+.q-bar{height:4px;background:var(--paper-2);border-radius:4px;overflow:hidden;margin-bottom:34px}
+.q-bar i{display:block;height:100%;width:25%;background:var(--bronze);border-radius:4px;transition:width .5s var(--ease)}
+.q-step{display:none;flex:1;flex-direction:column}
+.q-step.on{display:flex;animation:rise .5s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.q-step .display{font-size:46px;margin-bottom:8px}
+.q-step .hint{color:var(--text-2);font-size:15.5px;margin-bottom:26px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chip{border:1px solid var(--line-2);border-radius:16px;padding:16px 18px;text-align:start;font-size:16.5px;font-weight:500;transition:all .2s var(--ease);background:#fff}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.field{display:grid;gap:7px;margin-bottom:14px}
+.field label{font-size:14.5px;font-weight:600;color:var(--text-2)}
+.field input{font:inherit;font-size:17px;padding:15px 18px;border:1px solid var(--line-2);border-radius:14px;background:#fff;color:var(--ink);transition:border-color .2s}
+.field input:focus{outline:none;border-color:var(--ink)}
+.field input[aria-invalid="true"]{border-color:#B4432F}
+.err{color:#B4432F;font-size:14px;min-height:20px}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:24px}
+.q-back{font-size:15px;color:var(--text-3);display:inline-flex;gap:6px;align-items:center;visibility:hidden}
+.q-back.show{visibility:visible}
+.q-back:hover{color:var(--ink)}
+.q .btn[disabled]{opacity:.35;pointer-events:none;box-shadow:none}
+.privacy-note{font-size:13px;color:var(--text-3);margin-top:12px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.result .display{font-size:52px}
+.result p{color:var(--text-2);font-size:17px;margin:10px 0 22px}
+.booking{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+.booking iframe{width:100%;height:600px;border:0;display:block}
+.booking-fallback{padding:24px;display:flex;gap:16px;align-items:flex-start;background:var(--paper);border-radius:18px;font-size:16.5px;color:var(--text-2)}
+.booking-fallback b{color:var(--ink)}
+
+/* footer */
+footer{background:var(--ink);color:var(--text-on-ink);padding:56px 0 46px;border-top:1px solid var(--line-on-ink);font-size:14.5px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+footer .logo{color:#fff}
+footer nav{display:flex;gap:26px;flex-wrap:wrap}
+footer nav a{text-decoration:none}
+footer nav a:hover{color:#fff}
+.legal{margin-top:28px;padding-top:24px;border-top:1px solid var(--line-on-ink);color:rgba(255,255,255,.5);font-size:13.5px}
+
+/* reveal */
+.rev{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rev.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.q-step.on,.float,.marquee .track{animation:none}}
+
+/* responsive */
+@media (max-width:1000px){
+  .nav ul{display:none}
+  .hero-grid,.split,.check-grid,.fit-grid,.team-grid,.vs-grid{grid-template-columns:1fr;gap:44px}
+  .gap-grid,.proof-grid,.roles{grid-template-columns:1fr}
+  .art{max-width:460px}
+  .team .people{order:2}
+}
+@media (max-width:720px){
+  body{font-size:17px}
+  .wrap{padding:0 20px}
+  section{padding:84px 0}
+  .hero{padding:110px 0 60px}
+  .nav{height:66px}
+  .nav .btn{padding:10px 18px;font-size:14px}
+  .hero-grid{gap:20px}
+  .hero h1{font-size:min(44px,11.6vw)}
+  .hero h1 span{white-space:nowrap}
+  .art{max-width:380px;margin-top:8px}
+  .chip-card{padding:10px 13px;font-size:13px;gap:9px;border-radius:14px}
+  .chip-card b{font-size:14.5px}
+  .chip-card small{font-size:11.5px}
+  .chip-card .ic{width:32px;height:32px;border-radius:10px}
+  .chip-card .ic .ico{width:17px;height:17px}
+  .chip-card.c3{padding:13px 15px}
+  .chip-card.c3 b{font-size:28px}
+  .chip-card.c3 .ic{width:38px;height:38px}
+  .vsl{margin-top:44px;border-radius:20px}
+  .vsl-poster .play{width:70px;height:70px;box-shadow:0 0 0 9px rgba(255,255,255,.08)}
+  .vsl-poster .s,.vsl-poster .badge{display:none}
+  .trust{grid-template-columns:1fr}
+  .trust div,.trust div+div{padding:20px 0;border-inline-start:0;border-bottom:1px solid var(--line)}
+  .marquee{padding:18px 0}
+  .vs-col{padding:30px 22px 10px;border-radius:22px}
+  .vs-row{grid-template-columns:1fr;gap:4px;padding:16px 0}
+  .road-list{padding-inline-start:52px}
+  .road-list::before{inset-inline-start:8px;width:12px}
+  .road-list::after{inset-inline-start:13px}
+  .leg{grid-template-columns:1fr;gap:6px;padding-bottom:44px}
+  .leg::before{inset-inline-start:-50px;width:20px;height:20px}
+  .leg.end::before{inset-inline-start:-50px;width:22px;height:22px}
+  .leg .display{font-size:44px}
+  .leg .dot-ico{display:none}
+  .person:nth-child(2){margin-top:32px}
+  .q{padding:30px 22px 26px;border-radius:22px}
+  .chips{grid-template-columns:1fr}
+  .faq-list summary{font-size:18px}
+  .hero-cta .btn{width:100%;justify-content:center}
+  .hero-cta small{width:100%;text-align:center;margin:0}
+  .equation .note{width:100%;margin:0}
+}
+</style>
 </head>
 <body>
-  <main>
-    <p><a href="/crm/">AXIS CRM</a></p>
-    <small>AXIS מופעלת על ידי ניב גבאי, AXIS Digital Agency, עוסק מורשה, ישראל</small>
-  </main>
+
+<!-- Lucide icons (stroke 1.6) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L7.5 3.64A1 1 0 0 0 6 4.5z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.83 16.57a1 1 0 0 0 1.21-.3l.36-.47A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.47.35a1 1 0 0 0-.29 1.23 14 14 0 0 0 6.39 6.39"/></symbol>
+  <symbol id="i-click" viewBox="0 0 24 24"><path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"/></symbol>
+  <symbol id="i-badge" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-hammer" viewBox="0 0 24 24"><path d="m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+  <symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+</svg>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="AXIS - לראש העמוד">AXIS</a>
+    <ul>
+      <li><a href="#versus">ההבדל</a></li>
+      <li><a href="#model">המודל</a></li>
+      <li><a href="#process">איך מתחילים</a></li>
+      <li><a href="#team">מי אנחנו</a></li>
+      <li><a href="#faq">שאלות</a></li>
+    </ul>
+    <a class="btn btn-ink" href="#check">לבדיקת התאמה</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 1. HOOK -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow rev">שותפי צמיחה לעסקים עם עסקאות גדולות</div>
+        <h1 class="rev"><span class="l1">לא משלמים לנו על קליקים.</span><span class="l2">משלמים לנו על עסקאות.</span></h1>
+        <p class="lead rev">אנחנו בונים ומפעילים את כל מערך השיווק שלך - מההצעה, דרך המודעה ועד השיחה שסוגרת. והתגמול שלנו מגיע מהעסקאות שנסגרו. כשאתה לא מרוויח, גם אנחנו לא.</p>
+        <div class="hero-cta rev">
+          <a class="btn btn-ink" href="#check">לבדיקת התאמה<svg class="ico"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost vsl-only" href="#vsl"><svg class="ico"><use href="#i-play"/></svg>לצפות בסרטון</a>
+          <small>4 שאלות · 2 דקות · בלי התחייבות</small>
+        </div>
+      </div>
+
+      <div class="art rev" aria-hidden="true">
+        <div class="grid-bg"></div>
+        <svg class="road" viewBox="0 0 520 560">
+          <path d="M520 500 H400 V400 H300 V300 H200 V190 H110" fill="none" stroke="#191919" stroke-width="22" stroke-linecap="square" stroke-linejoin="miter"/>
+          <path d="M520 500 H400 V400 H300 V300 H200 V190 H110" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="8 6"/>
+          <rect x="84" y="164" width="40" height="40" fill="#7C5B3A" transform="rotate(45 104 184)"/>
+        </svg>
+        <div class="chip-card c1 float"><span class="ic"><svg class="ico"><use href="#i-click"/></svg></span><span><b class="num">1,240 קליקים</b><small>מה שרוב הסוכנויות מודדות</small></span></div>
+        <div class="chip-card c2 float d2"><span class="ic"><svg class="ico"><use href="#i-cal"/></svg></span><span><b>נקבעה פגישה</b><small>עם קונה שבאמת רלוונטי</small></span></div>
+        <div class="chip-card c3 float d3"><span class="ic"><svg class="ico"><use href="#i-handshake"/></svg></span><span><b>עסקה נסגרה.</b><small>מה שאנחנו מודדים</small></span></div>
+      </div>
+    </div>
+
+    <div class="vsl vsl-only rev" id="vsl">
+      <!-- VSL: מגדירים CONFIG.VSL_URL בתחתית העמוד והפוסטר מתחלף בנגן -->
+      <button class="vsl-poster" id="vslPoster" type="button" aria-label="לצפות בסרטון">
+        <span class="play"><svg class="ico"><use href="#i-play"/></svg></span>
+        <span class="t">איך עובדים על עסקאות ולא על קליקים</span>
+        <span class="s">ניב גבאי ודולב הרוש, השותפים של AXIS</span>
+        <span class="badge" id="vslSoon">הסרטון בדרך</span>
+      </button>
+    </div>
+
+    <div class="trust rev">
+      <div><span class="dot-ico"><svg class="ico"><use href="#i-scale"/></svg></span><span><b>תגמול לפי עסקאות</b>אנחנו מרוויחים כשאתה סוגר, לא כשאתה מוציא.</span></div>
+      <div><span class="dot-ico"><svg class="ico"><use href="#i-eye"/></svg></span><span><b>הכול שקוף</b>כל ליד וכל עסקה מול העיניים שלך.</span></div>
+      <div><span class="dot-ico"><svg class="ico"><use href="#i-wallet"/></svg></span><span><b>תקציב מדיה ישיר</b>משולם ישירות לפלטפורמה, לא דרכנו.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- industries strip -->
+<div class="marquee" aria-label="תחומים שאנחנו עובדים איתם">
+  <div class="track">
+    <span>שיפוצים ובנייה</span><span class="o">אלומיניום ופרגולות</span><span>מטבחים ונגרות</span><span class="o">אנרגיה סולארית</span><span>נדל"ן ויזמות</span><span class="o">בנייה פרטית</span>
+    <span aria-hidden="true">שיפוצים ובנייה</span><span class="o" aria-hidden="true">אלומיניום ופרגולות</span><span aria-hidden="true">מטבחים ונגרות</span><span class="o" aria-hidden="true">אנרגיה סולארית</span><span aria-hidden="true">נדל"ן ויזמות</span><span class="o" aria-hidden="true">בנייה פרטית</span>
+  </div>
+</div>
+
+<!-- 2. PAIN -->
+<section class="gap on-ink">
+  <div class="wrap">
+    <div class="eyebrow rev">אם זה נשמע לך מוכר</div>
+    <h2 class="rev"><span class="dim">הסוכנות מדווחת על לידים.</span><span class="dim">רואה החשבון מדווח על הכנסות.</span>אף אחד לא מחבר ביניהם.</h2>
+    <div class="gap-grid">
+      <div class="gap-card rev"><span class="ghost">01</span><span class="dot-ico"><svg class="ico"><use href="#i-hourglass"/></svg></span><h3>ליד של מאה אלף ₪ שחיכה יום לתשובה</h3><p>בעסקה גדולה הלקוח פונה לשלושה ספקים במקביל. מי שעונה ראשון, מוביל. מי שחוזר מחר, מתחרה על המחיר.</p></div>
+      <div class="gap-card rev"><span class="ghost">02</span><span class="dot-ico"><svg class="ico"><use href="#i-chart"/></svg></span><h3>דוח חודשי בלי שורה אחת על כסף</h3><p>חשיפות, קליקים, עלות לליד. ומה נסגר? מאיזה קמפיין? את זה אף אחד לא יודע להגיד לך.</p></div>
+      <div class="gap-card rev"><span class="ghost">03</span><span class="dot-ico"><svg class="ico"><use href="#i-receipt"/></svg></span><h3>ריטיינר שמשולם גם בחודש בלי עסקה</h3><p>כשהסוכנות מקבלת תשלום קבוע, היא מרוויחה כשאתה מוציא. לא כשאתה מוכר. זה כל הסיפור.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. THE DIFFERENCE -->
+<section id="versus">
+  <div class="wrap">
+    <div class="eyebrow rev">ההבדל</div>
+    <h2 class="rev">אותו תקציב. משחק אחר לגמרי.</h2>
+    <p class="lead rev">הבעיה היא לא הקמפיינים. הבעיה היא על מה מתגמלים את מי שמריץ אותם.</p>
+    <div class="vs-grid">
+      <div class="vs-col old rev">
+        <div class="who"><span>סוכנות רגילה</span></div>
+        <div class="vs-row"><span class="k">על מה משלמים</span><span class="v"><svg class="ico"><use href="#i-x"/></svg>ריטיינר חודשי קבוע</span></div>
+        <div class="vs-row"><span class="k">מה מודדים</span><span class="v"><svg class="ico"><use href="#i-x"/></svg>קליקים ועלות לליד</span></div>
+        <div class="vs-row"><span class="k">מתי הם מרוויחים</span><span class="v"><svg class="ico"><use href="#i-x"/></svg>כשאתה מוציא</span></div>
+        <div class="vs-row"><span class="k">אחרי שהליד נכנס</span><span class="v"><svg class="ico"><use href="#i-x"/></svg>"מכאן זה כבר אצלך"</span></div>
+        <div class="vs-row"><span class="k">הדוח החודשי</span><span class="v"><svg class="ico"><use href="#i-x"/></svg>גרפים יפים, בלי כסף</span></div>
+      </div>
+      <div class="vs-col new rev">
+        <div class="who"><span>AXIS</span><span class="dot-ico" style="background:rgba(255,255,255,.08);color:var(--bronze-on-ink)"><svg class="ico"><use href="#i-handshake"/></svg></span></div>
+        <div class="vs-row"><span class="k">על מה משלמים</span><span class="v"><svg class="ico"><use href="#i-check"/></svg>אחוז מעסקאות שנסגרו</span></div>
+        <div class="vs-row"><span class="k">מה מודדים</span><span class="v"><svg class="ico"><use href="#i-check"/></svg>פגישות, הצעות ועסקאות</span></div>
+        <div class="vs-row"><span class="k">מתי אנחנו מרוויחים</span><span class="v"><svg class="ico"><use href="#i-check"/></svg>כשאתה מוכר</span></div>
+        <div class="vs-row"><span class="k">אחרי שהליד נכנס</span><span class="v"><svg class="ico"><use href="#i-check"/></svg>איתך עד החתימה</span></div>
+        <div class="vs-row"><span class="k">הדוח החודשי</span><span class="v"><svg class="ico"><use href="#i-check"/></svg>כמה הושקע, כמה נסגר</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. THE MODEL -->
+<section class="model" id="model">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <div class="eyebrow rev">המודל</div>
+        <h2 class="rev">אנחנו באותו צד של השולחן.</h2>
+      </div>
+      <p class="lead rev">שותפות צמיחה: אנחנו בונים ומפעילים את כל המערך, וחלק מהתגמול שלנו הוא אחוז מהעסקאות שנסגרו מהלידים שהבאנו. לכן אכפת לנו מהלקוח הנכון - לא מעוד ליד.</p>
+    </div>
+    <div class="roles">
+      <div class="role rev">
+        <div class="who"><span>מה אתה מביא</span><span class="dot-ico"><svg class="ico"><use href="#i-users"/></svg></span></div>
+        <ul>
+          <li><svg class="ico"><use href="#i-wallet"/></svg>תקציב פרסום מ-7,000 ₪ בחודש, ישירות לפלטפורמה</li>
+          <li><svg class="ico"><use href="#i-handshake"/></svg>מי שסוגר את העסקאות - אתה או הצוות שלך</li>
+          <li><svg class="ico"><use href="#i-eye"/></svg>נתוני מכירות פתוחים, כדי שנמדוד את מה שחשוב</li>
+        </ul>
+      </div>
+      <div class="role us rev">
+        <div class="who"><span>מה אנחנו מביאים</span><span class="dot-ico"><svg class="ico"><use href="#i-target"/></svg></span></div>
+        <ul>
+          <li><svg class="ico"><use href="#i-target"/></svg>אסטרטגיה, הצעה ומסרים שמדברים לקונה הגדול</li>
+          <li><svg class="ico"><use href="#i-rocket"/></svg>קריאייטיב, קמפיינים ודפי נחיתה</li>
+          <li><svg class="ico"><use href="#i-eye"/></svg>מערכת מעקב משלנו - מהמודעה ועד החתימה</li>
+          <li><svg class="ico"><use href="#i-chart"/></svg>אופטימיזציה לפי עסקאות, לא לפי עלות לליד</li>
+        </ul>
+      </div>
+    </div>
+    <div class="equation rev">
+      <span class="term"><svg class="ico"><use href="#i-wallet"/></svg>תקציב מדיה</span><span class="op">+</span>
+      <span class="term"><svg class="ico"><use href="#i-eye"/></svg>מערכת</span><span class="op">+</span>
+      <span class="term"><svg class="ico"><use href="#i-handshake"/></svg>אחוז מעסקאות שנסגרו</span>
+      <span class="note">את התנאים המדויקים סוגרים בכתב, לפני שמתחילים.</span>
+    </div>
+  </div>
+</section>
+
+<!-- 5. HOW WE START -->
+<section id="process">
+  <div class="wrap">
+    <div class="eyebrow rev">איך מתחילים</div>
+    <h2 class="rev">30 הימים הראשונים.</h2>
+    <p class="lead rev">לא חצי שנה של "בונים אסטרטגיה". חודש אחד, ארבע תחנות, ובסופו דוח עסקאות ראשון.</p>
+    <div class="road-list">
+      <div class="leg rev"><div class="head"><span class="dot-ico"><svg class="ico"><use href="#i-search"/></svg></span><div><span class="when">שבוע 1</span><span class="display">אבחון</span></div></div><p>פגישת עומק על המספרים: מה העסקה הממוצעת, מאיפה מגיעים הלקוחות הכי טובים שלך, ואיפה בדיוק לידים נתקעים היום.</p></div>
+      <div class="leg rev"><div class="head"><span class="dot-ico"><svg class="ico"><use href="#i-hammer"/></svg></span><div><span class="when">שבוע 2</span><span class="display">בנייה</span></div></div><p>הצעה, מסרים, קריאייטיב ודפי נחיתה - מותאמים לתהליך המכירה שלך, לא לתבנית. במקביל מחברים את המעקב, כדי שכל ליד יימדד עד הסוף.</p></div>
+      <div class="leg rev"><div class="head"><span class="dot-ico"><svg class="ico"><use href="#i-rocket"/></svg></span><div><span class="when">שבוע 3</span><span class="display">עלייה לאוויר</span></div></div><p>הקמפיינים רצים, כל פנייה נענית מהר ומסוננת, והצוות שלך מקבל פגישות עם קונים רלוונטיים - לא רשימת טלפונים.</p></div>
+      <div class="leg end rev"><div class="head"><span class="dot-ico"><svg class="ico"><use href="#i-chart"/></svg></span><div><span class="when">שבוע 4</span><span class="display">דוח עסקאות</span></div></div><p>לא דוח קליקים. מה נכנס, מה התקדם, מה נסגר - ומה משנים בחודש הבא. מכאן כל חודש מחדדים לפי עסקאות.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. WHO WE ARE -->
+<section class="team on-ink" id="team">
+  <div class="wrap team-grid">
+    <div class="people rev">
+      <div class="person"><div class="portrait" data-placeholder="niv-portrait"><span class="mono">נג</span></div><div class="name">ניב גבאי</div><div class="role-t">שותף מייסד</div></div>
+      <div class="person"><div class="portrait" data-placeholder="dolev-portrait"><span class="mono">דה</span></div><div class="name">דולב הרוש</div><div class="role-t">שותף מייסד</div></div>
+    </div>
+    <div>
+      <div class="eyebrow rev">מי אנחנו</div>
+      <h2 class="rev">לא עוד סוכנות. שני שותפים.</h2>
+      <p class="lead rev">ניב גבאי ודולב הרוש. ב-AXIS אתה עובד ישירות מול השותפים - אותם אנשים שיושבים איתך בפגישה הם אלה שבונים ומריצים את העבודה.</p>
+      <div class="edges">
+        <div class="edge rev"><span class="dot-ico"><svg class="ico"><use href="#i-scale"/></svg></span><div><h3>יש לנו עור במשחק</h3><p>התגמול שלנו מגיע מהעסקאות שלך. לכן אנחנו לא עוצרים בליד - אנחנו רוצים לראות את החתימה.</p></div></div>
+        <div class="edge rev"><span class="dot-ico"><svg class="ico"><use href="#i-eye"/></svg></span><div><h3>מערכת משלנו</h3><p>כל ליד, שיחה ועסקה במקום אחד. אתה רואה בדיוק את מה שאנחנו רואים.</p></div></div>
+        <div class="edge rev"><span class="dot-ico"><svg class="ico"><use href="#i-target"/></svg></span><div><h3>בנויים לעסקה הגדולה</h3><p>עסקה של מאות אלפי שקלים לא נסגרת מקליק. היא נסגרת מאמון, מסינון נכון, ומפגישה עם הקונה הנכון.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. PROOF — placeholders until Niv sends real proof -->
+<!-- הוכחות: מוסתר עד שמגיע חומר אמיתי. להסיר את hidden כשממלאים -->
+<section id="proof" hidden>
+  <div class="wrap">
+    <div class="eyebrow rev">תוצאות</div>
+    <h2 class="rev">מספרים, לא הבטחות.</h2>
+    <div class="proof-grid">
+      <div class="ph rev" data-placeholder="proof-1"><span class="big">01</span><p>מקום להוכחה: לקוח, תחום, ומספר אחד חזק (עסקאות שנסגרו / הכנסה מהקמפיין). ממתין לחומר.</p></div>
+      <div class="ph rev" data-placeholder="proof-2"><span class="big">02</span><p>מקום להוכחה: צילום מסך אמיתי של תוצאות לקוח (בהסכמתו).</p></div>
+      <div class="ph rev" data-placeholder="proof-3"><span class="big">03</span><p>מקום להוכחה: לפני ואחרי - זמן תגובה ללידים, אחוז סגירה.</p></div>
+      <div class="ph wide rev" data-placeholder="testimonial"><span class="big">"</span><p>מקום לעדות וידאו או ציטוט של בעל עסק עם עסקאות גדולות. ממתין לחומר.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. FIT -->
+<section class="fit" id="fit">
+  <div class="wrap">
+    <div class="eyebrow rev">למי זה מתאים</div>
+    <h2 class="rev">זה לא לכל עסק. וזה בכוונה.</h2>
+    <p class="lead rev">כשהתגמול שלנו תלוי בעסקאות שלך, אנחנו בוחרים בקפידה עם מי עובדים. ככה גם אתה מקבל את מלוא תשומת הלב.</p>
+    <div class="fit-grid">
+      <div class="fit-card yes rev">
+        <h3>מתאים לך אם</h3>
+        <ul>
+          <li><svg class="ico"><use href="#i-check"/></svg><span>העסקה הממוצעת שלך מ-<b>100,000 ₪</b> ומעלה</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span>תקציב הפרסום שלך מ-<b>7,000 ₪</b> בחודש</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span>יש לך שירות או מוצר שלקוחות כבר משלמים עליו</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span>יש מי שסוגר עסקאות - ויש לו מקום לעוד</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span>אתה מוכן לפתוח את נתוני המכירות ולמדוד יחד</span></li>
+        </ul>
+      </div>
+      <div class="fit-card no rev">
+        <h3>פחות מתאים אם</h3>
+        <ul>
+          <li><svg class="ico"><use href="#i-x"/></svg><span>העסק עוד לא הוכיח שהוא מוכר</span></li>
+          <li><svg class="ico"><use href="#i-x"/></svg><span>אתה מחפש רק מישהו שיריץ קמפיינים</span></li>
+          <li><svg class="ico"><use href="#i-x"/></svg><span>העסקאות לא נמדדות, ואין כוונה למדוד אותן</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="eyebrow rev">לפני שמדברים</div>
+    <h2 class="rev">שאלות ששואלים אותנו.</h2>
+    <div class="faq-list">
+      <details class="rev"><summary>איך בדיוק אתם מרוויחים?<svg class="ico"><use href="#i-plus"/></svg></summary><div class="a">חלק מהתגמול שלנו הוא אחוז מהעסקאות שנסגרו מלידים שהגיעו דרכנו. מה נחשב עסקה שלנו, מה האחוז ומתי משלמים - נסגר בכתב לפני שמתחילים. תקציב המדיה משולם ישירות לפלטפורמה ולא עובר דרכנו.</div></details>
+      <details class="rev"><summary>למה דווקא עסקאות מ-100,000 ₪?<svg class="ico"><use href="#i-plus"/></svg></summary><div class="a">כי בעסקה כזאת ליד אחד נכון שווה יותר מחודש שלם של קליקים, ושם המודל שלנו יוצר הכי הרבה ערך לשני הצדדים. בעסקאות קטנות יותר, שותפות על אחוזים פשוט לא מחזיקה.</div></details>
+      <details class="rev"><summary>מה אני צריך לתת מהצד שלי?<svg class="ico"><use href="#i-plus"/></svg></summary><div class="a">תקציב פרסום, מישהו שסוגר את העסקאות, ופתיחות לנתונים: כמה פגישות, כמה הצעות, כמה נסגרו. את כל השאר - מההצעה ועד המעקב - אנחנו בונים.</div></details>
+      <details class="rev"><summary>תוך כמה זמן רואים תוצאות?<svg class="ico"><use href="#i-plus"/></svg></summary><div class="a">תלוי במחזור המכירה שלך. בעסקה של מאה אלף ₪ החלטה לא נסגרת בשבוע. לכן בפגישת ההתאמה מגדירים יחד מה מודדים בחודש הראשון - פניות איכותיות, פגישות, הצעות - ומה מודדים ברבעון: עסקאות.</div></details>
+      <details class="rev"><summary>מה קורה בפגישת ההתאמה?<svg class="ico"><use href="#i-plus"/></svg></summary><div class="a">שיחת זום של כחצי שעה. עוברים על העסק, המספרים ותהליך המכירה, ובסופה אומרים לך בכנות אם זה מתאים. אם לא - תצא עם כיוון ברור, גם בלי לעבוד איתנו.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 10. ACTION -->
+<section class="check on-ink" id="check">
+  <div class="wrap check-grid">
+    <div>
+      <div class="eyebrow rev">בדיקת התאמה</div>
+      <h2 class="rev">ארבע שאלות. ואז נקבע זום.</h2>
+      <p class="lead rev">השאלון עוזר לשנינו לא לבזבז זמן. אם יש התאמה - תבחר מועד ביומן מיד בסוף.</p>
+      <ul class="check-points rev">
+        <li><svg class="ico"><use href="#i-clock"/></svg>שתי דקות, בלי טפסים ארוכים</li>
+        <li><svg class="ico"><use href="#i-cal"/></svg>פגישת זום של כחצי שעה, בלי עלות</li>
+        <li><svg class="ico"><use href="#i-shield"/></svg>הפרטים נשארים אצלנו ולא עוברים לאף אחד</li>
+      </ul>
+    </div>
+
+    <div class="q rev" id="q" aria-live="polite">
+      <div class="q-top"><span id="qCount">שאלה 1 מתוך 4</span><span>כ-2 דקות</span></div>
+      <div class="q-bar"><i id="qBar"></i></div>
+
+      <div class="q-step on" data-step="1" data-key="industry">
+        <span class="display">באיזה תחום העסק?</span>
+        <p class="hint">בחר את הקרוב ביותר.</p>
+        <div class="chips" role="group" aria-label="תחום העסק">
+          <button type="button" class="chip" aria-pressed="false">שיפוצים ובנייה</button>
+          <button type="button" class="chip" aria-pressed="false">אלומיניום ופרגולות</button>
+          <button type="button" class="chip" aria-pressed="false">מטבחים ונגרות</button>
+          <button type="button" class="chip" aria-pressed="false">אנרגיה וסולארי</button>
+          <button type="button" class="chip" aria-pressed="false">נדל"ן ויזמות</button>
+          <button type="button" class="chip" aria-pressed="false">תחום אחר</button>
+        </div>
+      </div>
+
+      <div class="q-step" data-step="2" data-key="deal">
+        <span class="display">מה העסקה הממוצעת?</span>
+        <p class="hint">הערכה מספיקה. לפני מע"מ.</p>
+        <div class="chips" role="group" aria-label="עסקה ממוצעת">
+          <button type="button" class="chip" aria-pressed="false" data-ok="0">עד 50,000 ₪</button>
+          <button type="button" class="chip" aria-pressed="false" data-ok="0">50,000-100,000 ₪</button>
+          <button type="button" class="chip" aria-pressed="false" data-ok="1">100,000-250,000 ₪</button>
+          <button type="button" class="chip" aria-pressed="false" data-ok="1">מעל 250,000 ₪</button>
+        </div>
+      </div>
+
+      <div class="q-step" data-step="3" data-key="budget">
+        <span class="display">כמה אתה משקיע בפרסום בחודש?</span>
+        <p class="hint">או כמה אתה מוכן להשקיע, אם עוד לא התחלת.</p>
+        <div class="chips" role="group" aria-label="תקציב פרסום חודשי">
+          <button type="button" class="chip" aria-pressed="false" data-ok="0">עד 3,000 ₪</button>
+          <button type="button" class="chip" aria-pressed="false" data-ok="0">3,000-7,000 ₪</button>
+          <button type="button" class="chip" aria-pressed="false" data-ok="1">7,000-15,000 ₪</button>
+          <button type="button" class="chip" aria-pressed="false" data-ok="1">מעל 15,000 ₪</button>
+        </div>
+      </div>
+
+      <form class="q-step" data-step="4" id="qForm" novalidate>
+        <span class="display">איך נחזור אליך?</span>
+        <p class="hint">אחרי זה - בחירת מועד לזום.</p>
+        <div class="field"><label for="fName">שם מלא</label><input id="fName" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="fPhone">טלפון</label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right" required></div>
+        <div class="field"><label for="fBiz">שם העסק</label><input id="fBiz" name="business" autocomplete="organization"></div>
+        <div class="hp" aria-hidden="true"><label>אתר<input tabindex="-1" autocomplete="off" name="website" id="fHp"></label></div>
+        <div class="err" id="qErr" role="alert"></div>
+        <p class="privacy-note">השליחה מאשרת שניצור איתך קשר בנוגע לפנייה. <a href="https://crm.axisdigital.co.il/privacy" target="_blank" rel="noopener">מדיניות פרטיות</a></p>
+      </form>
+
+      <div class="q-step result" data-step="ok">
+        <span class="display">יש התאמה. בוא נקבע.</span>
+        <p>בחר מועד לפגישת זום של כחצי שעה. הקישור יישלח אליך עם האישור.</p>
+        <div id="bookingSlot"></div>
+      </div>
+
+      <div class="q-step result" data-step="no">
+        <span class="display">תודה. כרגע זה פחות מתאים.</span>
+        <p>שותפות על עסקאות עובדת הכי טוב בעסקאות של מאה אלף ₪ ומעלה ובתקציב פרסום מ-7,000 ₪. הפרטים שלך אצלנו, ואם משהו ישתנה - נשמח לדבר.</p>
+      </div>
+
+      <div class="q-nav" id="qNav">
+        <button type="button" class="q-back" id="qBack"><svg class="ico"><use href="#i-arrow-r"/></svg>חזרה</button>
+        <button type="button" class="btn btn-ink" id="qNext" disabled>המשך<svg class="ico"><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="logo" href="#top">AXIS</a>
+      <nav>
+        <a href="#versus">ההבדל</a>
+        <a href="#model">המודל</a>
+        <a href="#team">מי אנחנו</a>
+        <a href="https://crm.axisdigital.co.il/privacy" target="_blank" rel="noopener">מדיניות פרטיות</a>
+      </nav>
+    </div>
+    <!-- השורה המשפטית חייבת להישאר (אימות Meta). -->
+    <p class="legal">AXIS מופעלת על ידי ניב גבאי, AXIS Digital Agency, עוסק מורשה, ישראל · © 2026</p>
+  </div>
+</footer>
+
+<script>
+/* ===== הגדרות — למלא לפני עלייה לאוויר ===== */
+const CONFIG = {
+  VSL_URL: '',        // YouTube / Vimeo embed URL או קובץ mp4. ריק = פוסטר "הסרטון בדרך"
+  BOOKING_URL: '',    // קישור לדף תיאום ב-Google Calendar (Appointment schedule). ריק = "נחזור אליך"
+  CRM_FORM_KEY: '',   // מפתח הטופס הציבורי ב-AXIS CRM (חשבון אקסיס → הגדרות → טפסים)
+  CRM_API: 'https://crm.axisdigital.co.il/api/public/forms/',
+};
+
+/* header */
+const hdr = document.getElementById('hdr');
+const onScroll = () => hdr.classList.toggle('scrolled', scrollY > 20);
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* reveal */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rev').forEach(el => {
+  const sibs = Array.from(el.parentElement.children).filter(c => c.classList.contains('rev'));
+  el.style.transitionDelay = (sibs.length > 1 ? (sibs.indexOf(el) % 4) * 70 : 0) + 'ms';
+  io.observe(el);
+});
+
+/* VSL */
+const poster = document.getElementById('vslPoster');
+if (CONFIG.VSL_URL) { document.documentElement.classList.add('has-vsl'); document.getElementById('vslSoon').remove(); }
+poster.addEventListener('click', () => {
+  if (!CONFIG.VSL_URL) return;
+  const box = document.getElementById('vsl');
+  if (/\.mp4($|\?)/.test(CONFIG.VSL_URL)) {
+    box.innerHTML = '<video src="'+CONFIG.VSL_URL+'" controls autoplay playsinline></video>';
+  } else {
+    const u = CONFIG.VSL_URL + (CONFIG.VSL_URL.includes('?') ? '&' : '?') + 'autoplay=1';
+    box.innerHTML = '<iframe src="'+u+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="סרטון AXIS"></iframe>';
+  }
+  track('vsl_play');
+});
+
+/* analytics hook (Pixel/GA4 יתחברו כאן) */
+function track(name, data){ try{ if (window.fbq) fbq('trackCustom', name, data||{}); if (window.gtag) gtag('event', name, data||{}); }catch(e){} }
+
+/* questionnaire */
+const q = document.getElementById('q');
+const steps = ['1','2','3','4'];
+const answers = {};
+let cur = 0;
+const nextBtn = document.getElementById('qNext'), backBtn = document.getElementById('qBack');
+const stepEl = s => q.querySelector('[data-step="'+s+'"]');
+
+function show(s){
+  q.querySelectorAll('.q-step').forEach(el => el.classList.toggle('on', el.dataset.step === s));
+  const i = steps.indexOf(s);
+  if (i >= 0){
+    cur = i;
+    document.getElementById('qCount').textContent = 'שאלה '+(i+1)+' מתוך 4';
+    document.getElementById('qBar').style.width = ((i+1)/4*100)+'%';
+    backBtn.classList.toggle('show', i > 0);
+    nextBtn.innerHTML = (i === 3 ? 'שליחה' : 'המשך') + '<svg class="ico"><use href="#i-arrow"/></svg>';
+    nextBtn.disabled = i < 3 ? !answers[stepEl(s).dataset.key] : false;
+  } else {
+    document.getElementById('qCount').textContent = 'סיימנו';
+    document.getElementById('qBar').style.width = '100%';
+    document.getElementById('qNav').style.display = 'none';
+  }
+}
+
+q.querySelectorAll('.chips').forEach(group => {
+  group.addEventListener('click', e => {
+    const chip = e.target.closest('.chip'); if (!chip) return;
+    group.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'));
+    const step = chip.closest('.q-step');
+    answers[step.dataset.key] = chip.textContent.trim();
+    if (chip.dataset.ok !== undefined) answers[step.dataset.key + 'Ok'] = chip.dataset.ok === '1';
+    nextBtn.disabled = false;
+    setTimeout(() => { if (steps[cur] === step.dataset.step) go(1); }, 260);
+  });
+});
+
+function go(dir){
+  if (dir > 0 && cur === 3) return submit();
+  const n = Math.min(Math.max(cur + dir, 0), 3);
+  show(steps[n]);
+  if (n === 3) setTimeout(() => document.getElementById('fName').focus({preventScroll:true}), 300);
+}
+nextBtn.addEventListener('click', () => go(1));
+backBtn.addEventListener('click', () => go(-1));
+document.getElementById('qForm').addEventListener('submit', e => { e.preventDefault(); submit(); });
+
+async function submit(){
+  const err = document.getElementById('qErr');
+  const name = document.getElementById('fName'), phone = document.getElementById('fPhone');
+  name.removeAttribute('aria-invalid'); phone.removeAttribute('aria-invalid'); err.textContent = '';
+  if (name.value.trim().length < 2){ name.setAttribute('aria-invalid','true'); err.textContent = 'נא למלא שם מלא'; name.focus(); return; }
+  const digits = phone.value.replace(/\D/g,'');
+  if (digits.length < 9 || digits.length > 12){ phone.setAttribute('aria-invalid','true'); err.textContent = 'מספר הטלפון לא נראה תקין'; phone.focus(); return; }
+
+  const qualified = !!(answers.dealOk && answers.budgetOk);
+  nextBtn.disabled = true; nextBtn.textContent = 'שולח...';
+  try { await sendToCrm({ name:name.value.trim(), phone:phone.value.trim(), business:document.getElementById('fBiz').value.trim(), qualified }); }
+  catch(e){ console.warn('[AXIS] CRM submit failed', e); }
+  track('Lead', { qualified });
+  if (qualified){ renderBooking(); show('ok'); } else { show('no'); }
+  q.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+/* שליחה ל-AXIS CRM: לפי מפתח השדה, ולפי מילה בתווית כגיבוי */
+let formCfg = null;
+async function sendToCrm(p){
+  if (!CONFIG.CRM_FORM_KEY) { console.info('[AXIS] CRM_FORM_KEY ריק - הליד לא נשלח', p, answers); return; }
+  const base = CONFIG.CRM_API + encodeURIComponent(CONFIG.CRM_FORM_KEY);
+  if (!formCfg) formCfg = await fetch(base).then(r => r.ok ? r.json() : null);
+  const fields = (formCfg && formCfg.fields) || [];
+  const byKey = { industry: answers.industry, deal: answers.deal, budget: answers.budget,
+    business: p.business, fit: p.qualified ? 'מתאים' : 'לא מתאים' };
+  const byLabel = [
+    [/תחום/, byKey.industry], [/עסקה/, byKey.deal], [/תקציב/, byKey.budget],
+    [/שם העסק/, byKey.business], [/התאמה|מתאים/, byKey.fit]
+  ];
+  const values = {};
+  for (const f of fields){
+    if (f.type === 'name') { values[f.key] = p.name; continue; }
+    if (f.type === 'phone') { values[f.key] = p.phone; continue; }
+    let v = byKey[f.key];
+    if (v === undefined) { const hit = byLabel.find(([re]) => re.test(f.label || '')); v = hit && hit[1]; }
+    if (!v) continue;
+    if (f.options && f.options.length && !f.options.includes(v)) continue;
+    values[f.key] = v;
+  }
+  const params = Object.fromEntries(new URLSearchParams(location.search));
+  const res = await fetch(base + '/submit', { method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ values, website: document.getElementById('fHp').value, context:{ pageUrl: location.href, params } }) });
+  if (!res.ok) throw new Error('CRM ' + res.status);
+}
+
+function renderBooking(){
+  const slot = document.getElementById('bookingSlot');
+  if (CONFIG.BOOKING_URL){
+    slot.innerHTML = '<div class="booking"><iframe src="'+CONFIG.BOOKING_URL+'" title="תיאום פגישת זום" loading="lazy"></iframe></div>';
+  } else {
+    slot.previousElementSibling.textContent = 'נעבור יחד על העסק והמספרים, ובסוף נגיד לך בכנות אם ואיך נכון לעבוד ביחד.';
+    slot.innerHTML = '<div class="booking-fallback"><span class="dot-ico"><svg class="ico"><use href="#i-phone"/></svg></span><span><b>הפרטים אצלנו.</b><br>נחזור אליך תוך יום עסקים לתיאום הזום.</span></div>';
+  }
+}
+</script>
 </body>
 </html>
