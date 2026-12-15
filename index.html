@@ -635,7 +635,7 @@ footer nav a:hover{color:#fff}
       <details class="rev"><summary>למה דווקא עסקאות מ-100,000 ₪?<svg class="ico"><use href="#i-plus"/></svg></summary><div class="a">כי בעסקה כזאת ליד אחד נכון שווה יותר מחודש שלם של קליקים, ושם המודל שלנו יוצר הכי הרבה ערך לשני הצדדים. בעסקאות קטנות יותר, שותפות על אחוזים פשוט לא מחזיקה.</div></details>
       <details class="rev"><summary>מה אני צריך לתת מהצד שלי?<svg class="ico"><use href="#i-plus"/></svg></summary><div class="a">תקציב פרסום, מישהו שסוגר את העסקאות, ופתיחות לנתונים: כמה פגישות, כמה הצעות, כמה נסגרו. את כל השאר - מההצעה ועד המעקב - אנחנו בונים.</div></details>
       <details class="rev"><summary>תוך כמה זמן רואים תוצאות?<svg class="ico"><use href="#i-plus"/></svg></summary><div class="a">תלוי במחזור המכירה שלך. בעסקה של מאה אלף ₪ החלטה לא נסגרת בשבוע. לכן בפגישת ההתאמה מגדירים יחד מה מודדים בחודש הראשון - פניות איכותיות, פגישות, הצעות - ומה מודדים ברבעון: עסקאות.</div></details>
-      <details class="rev"><summary>מה קורה בפגישת ההתאמה?<svg class="ico"><use href="#i-plus"/></svg></summary><div class="a">שיחת זום של כחצי שעה. עוברים על העסק, המספרים ותהליך המכירה, ובסופה אומרים לך בכנות אם זה מתאים. אם לא - תצא עם כיוון ברור, גם בלי לעבוד איתנו.</div></details>
+      <details class="rev"><summary>מה קורה בפגישת ההתאמה?<svg class="ico"><use href="#i-plus"/></svg></summary><div class="a">שיחת וידאו של כחצי שעה. עוברים על העסק, המספרים ותהליך המכירה, ובסופה אומרים לך בכנות אם זה מתאים. אם לא - תצא עם כיוון ברור, גם בלי לעבוד איתנו.</div></details>
     </div>
   </div>
 </section>
@@ -645,11 +645,11 @@ footer nav a:hover{color:#fff}
   <div class="wrap check-grid">
     <div>
       <div class="eyebrow rev">בדיקת התאמה</div>
-      <h2 class="rev">ארבע שאלות. ואז נקבע זום.</h2>
-      <p class="lead rev">השאלון עוזר לשנינו לא לבזבז זמן. אם יש התאמה - תבחר מועד ביומן מיד בסוף.</p>
+      <h2 class="rev">ארבע שאלות. ואז קובעים שיחה.</h2>
+      <p class="lead rev">ארבע שאלות קצרות, ובסוף תבחר מועד ביומן שמתאים לך.</p>
       <ul class="check-points rev">
         <li><svg class="ico"><use href="#i-clock"/></svg>שתי דקות, בלי טפסים ארוכים</li>
-        <li><svg class="ico"><use href="#i-cal"/></svg>פגישת זום של כחצי שעה, בלי עלות</li>
+        <li><svg class="ico"><use href="#i-cal"/></svg>שיחת וידאו של כחצי שעה, בלי עלות</li>
         <li><svg class="ico"><use href="#i-shield"/></svg>הפרטים נשארים אצלנו ולא עוברים לאף אחד</li>
       </ul>
     </div>
@@ -695,7 +695,7 @@ footer nav a:hover{color:#fff}
 
       <form class="q-step" data-step="4" id="qForm" novalidate>
         <span class="display">איך נחזור אליך?</span>
-        <p class="hint">אחרי זה - בחירת מועד לזום.</p>
+        <p class="hint">אחרי זה - בחירת מועד לשיחה.</p>
         <div class="field"><label for="fName">שם מלא</label><input id="fName" name="name" autocomplete="name" required></div>
         <div class="field"><label for="fPhone">טלפון</label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right" required></div>
         <div class="field"><label for="fBiz">שם העסק</label><input id="fBiz" name="business" autocomplete="organization"></div>
@@ -705,8 +705,8 @@ footer nav a:hover{color:#fff}
       </form>
 
       <div class="q-step result" data-step="ok">
-        <span class="display">יש התאמה. בוא נקבע.</span>
-        <p>בחר מועד לפגישת זום של כחצי שעה. הקישור יישלח אליך עם האישור.</p>
+        <span class="display">מעולה. בוא נקבע שיחה.</span>
+        <p>בחר מועד לשיחת וידאו של כחצי שעה. הקישור יישלח אליך עם האישור.</p>
         <div id="bookingSlot"></div>
       </div>
 
@@ -841,7 +841,9 @@ async function submit(){
   try { await sendToCrm({ name:name.value.trim(), phone:phone.value.trim(), business:document.getElementById('fBiz').value.trim(), qualified }); }
   catch(e){ console.warn('[AXIS] CRM submit failed', e); }
   track('Lead', { qualified });
-  if (qualified){ renderBooking(); show('ok'); } else { show('no'); }
+  // בינתיים בלי סינון (ניב 15/12): כולם ממשיכים ליומן. ההתאמה עדיין נרשמת ב-CRM בשדה 'התאמה'.
+  const FILTER = false;
+  if (qualified || !FILTER){ renderBooking(); show('ok'); } else { show('no'); }
   q.scrollIntoView({behavior:'smooth', block:'center'});
 }
 
@@ -877,10 +879,10 @@ async function sendToCrm(p){
 function renderBooking(){
   const slot = document.getElementById('bookingSlot');
   if (CONFIG.BOOKING_URL){
-    slot.innerHTML = '<div class="booking"><iframe src="'+CONFIG.BOOKING_URL+'" title="תיאום פגישת זום" loading="lazy"></iframe></div>';
+    slot.innerHTML = '<div class="booking"><iframe src="'+CONFIG.BOOKING_URL+'" title="תיאום שיחת וידאו" loading="lazy"></iframe></div>';
   } else {
     slot.previousElementSibling.textContent = 'נעבור יחד על העסק והמספרים, ובסוף נגיד לך בכנות אם ואיך נכון לעבוד ביחד.';
-    slot.innerHTML = '<div class="booking-fallback"><span class="dot-ico"><svg class="ico"><use href="#i-phone"/></svg></span><span><b>הפרטים אצלנו.</b><br>נחזור אליך תוך יום עסקים לתיאום הזום.</span></div>';
+    slot.innerHTML = '<div class="booking-fallback"><span class="dot-ico"><svg class="ico"><use href="#i-phone"/></svg></span><span><b>הפרטים אצלנו.</b><br>נחזור אליך תוך יום עסקים לתיאום השיחה.</span></div>';
   }
 }
 </script>
