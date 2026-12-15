@@ -206,6 +206,10 @@ header.scrolled{background:rgba(244,242,238,.92);backdrop-filter:saturate(1.4) b
 .portrait img{width:100%;height:100%;object-fit:cover}
 .portrait .mono{font-family:var(--f-display);font-size:120px;line-height:1;color:rgba(217,195,165,.22)}
 html:not(.has-vsl) .vsl-only{display:none!important}
+.vsl-sec{padding:110px 0 120px}
+.vsl-sec h2{max-width:900px}
+.vsl-sec .vsl{margin-top:44px}
+@media (max-width:720px){.vsl-sec{padding:64px 0 72px}.vsl-sec .vsl{margin-top:28px}}
 .person:nth-child(2){margin-top:56px}
 .person .name{margin-top:16px;font-size:19px;font-weight:700}
 .person .role-t{font-size:14.5px;color:var(--bronze-on-ink)}
@@ -436,7 +440,7 @@ footer nav a:hover{color:#fff}
         <p class="lead rev">אנחנו בונים ומפעילים את כל מערך השיווק שלך - מההצעה, דרך המודעה ועד השיחה שסוגרת. והתגמול שלנו מגיע מהעסקאות שנסגרו. כשאתה לא מרוויח, גם אנחנו לא.</p>
         <div class="hero-cta rev">
           <a class="btn btn-ink" href="#check">לבדיקת התאמה<svg class="ico"><use href="#i-arrow"/></svg></a>
-          <a class="btn btn-ghost vsl-only" href="#vsl"><svg class="ico"><use href="#i-play"/></svg>לצפות בסרטון</a>
+          <a class="btn btn-ghost vsl-only" href="#watch"><svg class="ico"><use href="#i-play"/></svg>לצפות בסרטון</a>
           <small>4 שאלות · 2 דקות · בלי התחייבות</small>
         </div>
       </div>
@@ -454,16 +458,6 @@ footer nav a:hover{color:#fff}
       </div>
     </div>
 
-    <div class="vsl vsl-only rev" id="vsl">
-      <!-- VSL: מגדירים CONFIG.VSL_URL בתחתית העמוד והפוסטר מתחלף בנגן -->
-      <button class="vsl-poster" id="vslPoster" type="button" aria-label="לצפות בסרטון">
-        <span class="play"><svg class="ico"><use href="#i-play"/></svg></span>
-        <span class="t">איך עובדים על עסקאות ולא על קליקים</span>
-        <span class="s">ניב גבאי ודולב הרוש, השותפים של AXIS</span>
-        <span class="badge" id="vslSoon">הסרטון בדרך</span>
-      </button>
-    </div>
-
     <div class="trust rev">
       <div><span class="dot-ico"><svg class="ico"><use href="#i-scale"/></svg></span><span><b>תגמול לפי עסקאות</b>אנחנו מרוויחים כשאתה סוגר, לא כשאתה מוציא.</span></div>
       <div><span class="dot-ico"><svg class="ico"><use href="#i-eye"/></svg></span><span><b>הכול שקוף</b>כל ליד וכל עסקה מול העיניים שלך.</span></div>
@@ -479,6 +473,24 @@ footer nav a:hover{color:#fff}
     <span aria-hidden="true">שיפוצים ובנייה</span><span class="o" aria-hidden="true">אלומיניום ופרגולות</span><span aria-hidden="true">מטבחים ונגרות</span><span class="o" aria-hidden="true">אנרגיה סולארית</span><span aria-hidden="true">נדל"ן ויזמות</span><span class="o" aria-hidden="true">בנייה פרטית</span>
   </div>
 </div>
+
+<!-- 1.5 VSL (ניב 15/12): מעל "אם זה נשמע לך מוכר". מוסתר עד שיש CONFIG.VSL_URL -->
+<section class="vsl-sec vsl-only" id="watch">
+  <div class="wrap">
+    <div class="eyebrow rev">לפני שממשיכים</div>
+    <h2 class="rev">כמה דקות. <span class="dim">ותדע אם אנחנו בשבילך.</span></h2>
+    <div class="vsl rev" id="vsl">
+      <!-- VSL: מגדירים CONFIG.VSL_URL בתחתית העמוד והפוסטר מתחלף בנגן -->
+      <button class="vsl-poster" id="vslPoster" type="button" aria-label="לצפות בסרטון">
+        <span class="play"><svg class="ico"><use href="#i-play"/></svg></span>
+        <span class="t">מהמודעה ועד החתימה - איך זה עובד</span>
+        <span class="s">ניב גבאי ודולב הרוש, השותפים של AXIS</span>
+        <span class="badge" id="vslSoon">הסרטון בדרך</span>
+      </button>
+    </div>
+
+  </div>
+</section>
 
 <!-- 2. PAIN -->
 <section class="gap on-ink">
@@ -761,7 +773,7 @@ footer nav a:hover{color:#fff}
 /* ===== הגדרות — למלא לפני עלייה לאוויר ===== */
 const CONFIG = {
   VSL_URL: '',        // YouTube / Vimeo embed URL או קובץ mp4. ריק = פוסטר "הסרטון בדרך"
-  BOOKING_URL: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ2_u9gnjHmf8W2MWvWGLbCQX_66EDd-Eg7cHElUDuqtkX7giHKTVUZhS425Jlm9dbc32UTbf4WN?gv=true&hl=iw',    // קישור לדף תיאום ב-Google Calendar (Appointment schedule). ריק = "נחזור אליך"
+  BOOKING_URL: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ12NYa2o_hCyCZBmswoB53S8WxR6iA7rqMya0abYX3AJD7W3HtZC5g4WueV5s0OtuM0_XzLwNLk?gv=true&hl=iw',    // קישור לדף תיאום ב-Google Calendar (Appointment schedule). ריק = "נחזור אליך"
   CRM_FORM_KEY: 'e8otuGWkf4j8BgKhsbw6INxT',   // מפתח הטופס הציבורי ב-AXIS CRM (חשבון אקסיס → הגדרות → טפסים)
   CRM_API: 'https://crm.axisdigital.co.il/api/public/forms/',
 };
