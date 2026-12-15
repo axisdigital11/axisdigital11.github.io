@@ -115,7 +115,7 @@ header.scrolled{background:rgba(244,242,238,.92);backdrop-filter:saturate(1.4) b
 .vsl-poster .play{width:96px;height:96px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;transition:transform .4s var(--ease);box-shadow:0 0 0 14px rgba(255,255,255,.08)}
 .vsl-poster .play .ico{width:34px;height:34px;fill:var(--ink);stroke:none;margin-inline-start:-4px}
 .vsl-poster:hover .play{transform:scale(1.06)}
-.vsl-poster .t{font-family:var(--f-display);font-size:clamp(34px,4vw,56px);line-height:.95}
+.vsl-poster .t{font-family:var(--f-display);font-size:clamp(34px,4vw,56px);line-height:.95;text-wrap:balance}
 .vsl-poster .s{color:var(--text-on-ink);font-size:16px}
 .badge{display:inline-block;font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;background:var(--sand);color:var(--bronze)}
 .trust{display:grid;grid-template-columns:repeat(3,1fr);margin-top:44px;border-top:1px solid var(--line)}
@@ -206,10 +206,49 @@ header.scrolled{background:rgba(244,242,238,.92);backdrop-filter:saturate(1.4) b
 .portrait img{width:100%;height:100%;object-fit:cover}
 .portrait .mono{font-family:var(--f-display);font-size:120px;line-height:1;color:rgba(217,195,165,.22)}
 html:not(.has-vsl) .vsl-only{display:none!important}
+/* VSL section (ניב 15/12): גלוי תמיד; בלי סרטון = מצב "בקרוב" */
 .vsl-sec{padding:110px 0 120px}
+.vsl-head{display:block}
 .vsl-sec h2{max-width:900px}
+.vsl-head p{max-width:640px;color:var(--text-2);font-size:18px;margin-top:18px}
 .vsl-sec .vsl{margin-top:44px}
-@media (max-width:720px){.vsl-sec{padding:64px 0 72px}.vsl-sec .vsl{margin-top:28px}}
+.vsl-top{position:absolute;top:26px;inset-inline:30px;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--text-on-ink)}
+.vsl-top .brand{font-family:var(--f-num);font-weight:700;letter-spacing:.18em;font-size:13px;color:rgba(255,255,255,.55)}
+.vsl-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.vsl-chip .ico{width:15px;height:15px}
+.vsl-soon{color:var(--bronze-on-ink)}
+.vsl-soon i{width:8px;height:8px;border-radius:50%;background:var(--bronze-on-ink);box-shadow:0 0 0 0 rgba(217,195,165,.6);animation:vslPulse 2s infinite}
+@keyframes vslPulse{70%{box-shadow:0 0 0 9px rgba(217,195,165,0)}100%{box-shadow:0 0 0 0 rgba(217,195,165,0)}}
+.vsl.is-soon .play{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55);box-shadow:0 0 0 14px rgba(255,255,255,.05)}
+.vsl.is-soon .play .ico{fill:#fff}
+.vsl-poster .go{display:none;font-size:15px;font-weight:600;color:#fff;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:3px}
+.vsl.is-soon .go{display:inline-flex;align-items:center;gap:8px}
+.vsl-poster .go .ico{width:16px;height:16px}
+.vsl-bar{position:absolute;bottom:26px;inset-inline:30px;display:flex;align-items:center;gap:16px;font-family:var(--f-num);font-size:13px;color:rgba(255,255,255,.5);direction:ltr}
+.vsl-bar .trk{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.14);position:relative}
+.vsl-bar .trk b{position:absolute;top:-3px;width:2px;height:10px;border-radius:2px;background:rgba(217,195,165,.7)}
+.vsl-ch{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:34px;border-top:1px solid var(--line)}
+.vsl-ch li{padding:22px 24px 0 24px;display:flex;flex-direction:column;gap:6px;font-size:16.5px;line-height:1.45;color:var(--text-2)}
+.vsl-ch li+li{border-inline-start:1px solid var(--line)}
+.vsl-ch li:first-child{padding-inline-start:0}
+.vsl-ch .n{font-size:14px;font-weight:600;color:var(--bronze)}
+.vsl-ch b{color:var(--ink);font-weight:600}
+@media (max-width:720px){
+  .vsl-sec{padding:64px 0 72px}.vsl-sec .vsl{margin-top:28px}
+  .vsl-top{top:14px;inset-inline:16px;font-size:12px}.vsl-top .brand{display:none}
+  .vsl-chip{padding:5px 11px}
+  .vsl-bar{bottom:14px;inset-inline:16px;font-size:11px;gap:10px}
+  .vsl-poster .go{font-size:13.5px}
+  .vsl.is-soon{aspect-ratio:1/1}
+  .vsl-poster .play{flex-shrink:0}
+  .vsl:not(.is-soon) .vsl-bar{display:none}
+  .vsl:not(.is-soon) .vsl-poster .t{font-size:24px}
+  .vsl-ch{grid-template-columns:1fr 1fr;margin-top:22px}
+  .vsl-ch li,.vsl-ch li:first-child{padding:16px 0 14px;border-inline-start:0!important;font-size:15px}
+  .vsl-ch li:nth-child(odd){padding-inline-end:14px}
+  .vsl-ch li:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (prefers-reduced-motion:reduce){.vsl-soon i{animation:none}}
 .person:nth-child(2){margin-top:56px}
 .person .name{margin-top:16px;font-size:19px;font-weight:700}
 .person .role-t{font-size:14.5px;color:var(--bronze-on-ink)}
@@ -360,6 +399,7 @@ footer nav a:hover{color:#fff}
   .vsl{margin-top:44px;border-radius:20px}
   .vsl-poster .play{width:70px;height:70px;box-shadow:0 0 0 9px rgba(255,255,255,.08)}
   .vsl-poster .s,.vsl-poster .badge{display:none}
+  .vsl-poster{gap:12px}.vsl-poster .t{font-size:30px}
   .trust{grid-template-columns:1fr}
   .trust div,.trust div+div{padding:20px 0;border-inline-start:0;border-bottom:1px solid var(--line)}
   .marquee{padding:18px 0}
@@ -474,21 +514,36 @@ footer nav a:hover{color:#fff}
   </div>
 </div>
 
-<!-- 1.5 VSL (ניב 15/12): מעל "אם זה נשמע לך מוכר". מוסתר עד שיש CONFIG.VSL_URL -->
-<section class="vsl-sec vsl-only" id="watch">
+<!-- 1.5 VSL (ניב 15/12): מעל "אם זה נשמע לך מוכר". גלוי תמיד; בלי CONFIG.VSL_URL מוצג מצב "בקרוב" -->
+<section class="vsl-sec" id="watch">
   <div class="wrap">
-    <div class="eyebrow rev">לפני שממשיכים</div>
-    <h2 class="rev">כמה דקות. <span class="dim">ותדע אם אנחנו בשבילך.</span></h2>
-    <div class="vsl rev" id="vsl">
+    <div class="vsl-head">
+      <div>
+        <div class="eyebrow rev">לפני שממשיכים</div>
+        <h2 class="rev">כמה דקות. <span class="dim">ותדע אם אנחנו בשבילך.</span></h2>
+      </div>
+      <p class="rev">ניב ודולב עוברים איתך על כל הדרך, מהמודעה הראשונה ועד החתימה על העסקה. בלי סיסמאות, עם הסבר מלא איך זה עובד.</p>
+    </div>
+    <div class="vsl rev is-soon" id="vsl">
       <!-- VSL: מגדירים CONFIG.VSL_URL בתחתית העמוד והפוסטר מתחלף בנגן -->
       <button class="vsl-poster" id="vslPoster" type="button" aria-label="לצפות בסרטון">
+        <span class="vsl-top">
+          <span class="vsl-chip vsl-soon" id="vslSoon"><i></i>הסרטון עולה בקרוב</span>
+          <span class="brand">AXIS</span>
+        </span>
         <span class="play"><svg class="ico"><use href="#i-play"/></svg></span>
         <span class="t">מהמודעה ועד החתימה - איך זה עובד</span>
         <span class="s">ניב גבאי ודולב הרוש, השותפים של AXIS</span>
-        <span class="badge" id="vslSoon">הסרטון בדרך</span>
+        <span class="go">בינתיים, ארבע שאלות קצרות ושיחה איתנו<svg class="ico"><use href="#i-arrow"/></svg></span>
+        <span class="vsl-bar" aria-hidden="true"><span>0:00</span><span class="trk"><b style="left:24%"></b><b style="left:49%"></b><b style="left:74%"></b></span><span class="vsl-chip"><svg class="ico"><use href="#i-clock"/></svg>כ-3 דקות</span></span>
       </button>
     </div>
-
+    <ol class="vsl-ch">
+      <li class="rev"><span class="n num">01</span><b>למה לידים לא הופכים לעסקאות</b>ואיפה הכסף באמת נופל</li>
+      <li class="rev"><span class="n num">02</span><b>איך זה עובד אצלנו</b>ארבעה שלבים, מההצעה ועד המעקב</li>
+      <li class="rev"><span class="n num">03</span><b>למה מרוויחים רק כשאתה סוגר</b>המודל שמיישר בינינו</li>
+      <li class="rev"><span class="n num">04</span><b>למי זה מתאים, ולמי לא</b>בכנות, לפני שקובעים שיחה</li>
+    </ol>
   </div>
 </section>
 
@@ -793,9 +848,10 @@ document.querySelectorAll('.rev').forEach(el => {
 
 /* VSL */
 const poster = document.getElementById('vslPoster');
-if (CONFIG.VSL_URL) { document.documentElement.classList.add('has-vsl'); document.getElementById('vslSoon').remove(); }
+if (CONFIG.VSL_URL) { document.documentElement.classList.add('has-vsl'); document.getElementById('vsl').classList.remove('is-soon'); document.getElementById('vslSoon').remove(); }
+else { poster.setAttribute('aria-label','הסרטון עולה בקרוב. בינתיים לשאלון הקצר'); }
 poster.addEventListener('click', () => {
-  if (!CONFIG.VSL_URL) return;
+  if (!CONFIG.VSL_URL) { document.getElementById('check').scrollIntoView({behavior:'smooth'}); track('vsl_soon_click'); return; }
   const box = document.getElementById('vsl');
   if (/\.mp4($|\?)/.test(CONFIG.VSL_URL)) {
     box.innerHTML = '<video src="'+CONFIG.VSL_URL+'" controls autoplay playsinline></video>';
