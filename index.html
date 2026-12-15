@@ -154,10 +154,10 @@ header.scrolled,header.open{background:rgba(244,242,238,.94);backdrop-filter:sat
 .focus-head{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;margin-bottom:56px}
 .focus-head h2{margin-bottom:0;font-size:clamp(40px,4.4vw,64px)}
 .focus-head .lead{max-width:none}
-.marquee{background:var(--bronze);color:#fff;padding:26px 0;overflow:hidden}
+.marquee{background:linear-gradient(90deg,#6B64F2 0%,#A257F7 50%,#E34AA7 100%);color:#fff;padding:26px 0;overflow:hidden}
 .marquee .track{display:flex;width:max-content;animation:marq 38s linear infinite}
 .marquee span{font-family:var(--f-display);font-size:clamp(40px,4.6vw,64px);line-height:1;padding:0 26px;white-space:nowrap;display:flex;align-items:center;gap:52px}
-.marquee span::after{content:"";width:10px;height:10px;transform:rotate(45deg);background:var(--sand);display:block}
+.marquee span::after{content:"";width:10px;height:10px;transform:rotate(45deg);background:#fff;display:block}
 .marquee span.o{color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.75)}
 @keyframes marq{to{transform:translateX(50%)}}
 
