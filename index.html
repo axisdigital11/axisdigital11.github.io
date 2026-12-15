@@ -268,6 +268,8 @@ html:not(.has-vsl) .vsl-only{display:none!important}
 .field input{font:inherit;font-size:17px;padding:15px 18px;border:1px solid var(--line-2);border-radius:14px;background:#fff;color:var(--ink);transition:border-color .2s}
 .field input:focus{outline:none;border-color:var(--ink)}
 .field input[aria-invalid="true"]{border-color:#B4432F}
+.other-field{margin-top:16px;margin-bottom:0}
+.other-field[hidden]{display:none}
 .err{color:#B4432F;font-size:14px;min-height:20px}
 .q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:24px}
 .q-back{font-size:15px;color:var(--text-3);display:inline-flex;gap:6px;align-items:center;visibility:hidden}
@@ -667,7 +669,11 @@ footer nav a:hover{color:#fff}
           <button type="button" class="chip" aria-pressed="false">מטבחים ונגרות</button>
           <button type="button" class="chip" aria-pressed="false">אנרגיה וסולארי</button>
           <button type="button" class="chip" aria-pressed="false">נדל"ן ויזמות</button>
-          <button type="button" class="chip" aria-pressed="false">תחום אחר</button>
+          <button type="button" class="chip" aria-pressed="false" data-other="1">תחום אחר</button>
+        </div>
+        <div class="field other-field" id="otherWrap" hidden>
+          <label for="fOther">איזה תחום?</label>
+          <input id="fOther" maxlength="80" autocomplete="off" placeholder="למשל: בריכות, מיזוג אוויר, ריהוט">
         </div>
       </div>
 
@@ -798,7 +804,7 @@ function show(s){
     document.getElementById('qBar').style.width = ((i+1)/4*100)+'%';
     backBtn.classList.toggle('show', i > 0);
     nextBtn.innerHTML = (i === 3 ? 'שליחה' : 'המשך') + '<svg class="ico"><use href="#i-arrow"/></svg>';
-    nextBtn.disabled = i < 3 ? !answers[stepEl(s).dataset.key] : false;
+    nextBtn.disabled = i < 3 ? !stepReady(s) : false;
   } else {
     document.getElementById('qCount').textContent = 'סיימנו';
     document.getElementById('qBar').style.width = '100%';
@@ -813,10 +819,27 @@ q.querySelectorAll('.chips').forEach(group => {
     const step = chip.closest('.q-step');
     answers[step.dataset.key] = chip.textContent.trim();
     if (chip.dataset.ok !== undefined) answers[step.dataset.key + 'Ok'] = chip.dataset.ok === '1';
+    if (step.dataset.key === 'industry'){
+      const isOther = chip.dataset.other === '1';
+      answers.otherPicked = isOther;
+      otherWrap.hidden = !isOther;
+      if (isOther){ nextBtn.disabled = !stepReady('1'); setTimeout(() => otherInput.focus(), 50); return; }
+    }
     nextBtn.disabled = false;
     setTimeout(() => { if (steps[cur] === step.dataset.step) go(1); }, 260);
   });
 });
+
+/* "תחום אחר" - שדה כתיבה חופשית */
+const otherWrap = document.getElementById('otherWrap'), otherInput = document.getElementById('fOther');
+function stepReady(s){
+  const key = stepEl(s).dataset.key;
+  if (!answers[key]) return false;
+  if (key === 'industry' && answers.otherPicked) return (answers.industryOther || '').length >= 2;
+  return true;
+}
+otherInput.addEventListener('input', () => { answers.industryOther = otherInput.value.trim(); if (steps[cur] === '1') nextBtn.disabled = !stepReady('1'); });
+otherInput.addEventListener('keydown', e => { if (e.key === 'Enter' && stepReady('1')) { e.preventDefault(); go(1); } });
 
 function go(dir){
   if (dir > 0 && cur === 3) return submit();
@@ -854,10 +877,11 @@ async function sendToCrm(p){
   const base = CONFIG.CRM_API + encodeURIComponent(CONFIG.CRM_FORM_KEY);
   if (!formCfg) formCfg = await fetch(base).then(r => r.ok ? r.json() : null);
   const fields = (formCfg && formCfg.fields) || [];
-  const byKey = { industry: answers.industry, deal: answers.deal, budget: answers.budget,
+  const byKey = { industry: answers.industry, industry_other: answers.otherPicked ? answers.industryOther : '',
+    deal: answers.deal, budget: answers.budget,
     business: p.business, fit: p.qualified ? 'מתאים' : 'לא מתאים' };
   const byLabel = [
-    [/תחום/, byKey.industry], [/עסקה/, byKey.deal], [/תקציב/, byKey.budget],
+    [/תחום \(אחר\)|איזה תחום/, byKey.industry_other], [/תחום/, byKey.industry], [/עסקה/, byKey.deal], [/תקציב/, byKey.budget],
     [/שם העסק/, byKey.business], [/התאמה|מתאים/, byKey.fit]
   ];
   const values = {};
