@@ -483,7 +483,7 @@ footer nav a:hover{color:#fff}
   .m-col:nth-child(n+3){border-top:1px solid var(--line);padding-top:32px}
   .ab-grid{grid-template-columns:1fr}
   .ab-arrow span{transform:rotate(-90deg)}
-  .tech-stage .screen-col{order:-1}
+  .tabs .screen-col{margin:4px 0 16px}
   .leg{grid-template-columns:1fr;gap:8px}
   .sys{max-width:560px}
 }
@@ -543,7 +543,8 @@ footer nav a:hover{color:#fff}
   .tab{padding:14px 14px;grid-template-columns:32px 1fr}
   .tab b{font-size:17px}
   .tab span.p{font-size:14.5px}
-  .viewport{aspect-ratio:4/3.4}
+  .viewport{aspect-ratio:1/1}
+  .shot>img{object-position:72% top}
   .shot.phones{gap:12px}
   .shot.phones img{border-radius:16px}
   .ab{padding:28px 22px}
@@ -1048,14 +1049,12 @@ footer nav a:hover{color:#fff}
   </div>
   <div class="wrap check-grid">
     <div>
-      <p class="lead rev">אם יש לך עסק טוב, יכולת מכירה ורצון אמיתי לגדול, נשמח להכיר אותך.</p>
       <p class="lead rev">נתחיל בכמה שאלות קצרות, נבין את העסק שלך ונבדוק אם יש בינינו בסיס לשותפות עסקית.</p>
       <ul class="check-points rev">
         <li><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>כמה שאלות קצרות, בלי טפסים ארוכים</li>
         <li><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg>בסוף בוחרים מועד לשיחת וידאו של כחצי שעה</li>
         <li><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>הפרטים משמשים רק לבדיקת ההתאמה</li>
       </ul>
-      <a class="btn btn-light m-only" href="#q" id="mStart">לבדיקת התאמה לשותפות<svg class="ico"><use href="#i-arrow"/></svg></a>
       <p class="short rev">בדיקת התאמה קצרה · ללא התחייבות</p>
     </div>
 
@@ -1262,14 +1261,23 @@ function selectTab(t, focus){
   if (focus) t.focus();
   track('tech_tab', {tab: t.id});
 }
+/* במובייל: התמונה נפתחת מתחת ללשונית שנבחרה */
+const techMQ = matchMedia('(max-width:1000px)'), scol = $('.screen-col'), tstage = $('.tech-stage');
+function placeShot(t){
+  t = t || tabs.find(x => x.getAttribute('aria-selected') === 'true');
+  if (techMQ.matches) { if (t.nextElementSibling !== scol) t.after(scol); }
+  else if (scol.parentElement !== tstage) tstage.appendChild(scol);
+}
+placeShot();
+techMQ.addEventListener('change', () => placeShot());
 tabs.forEach((t, i) => {
-  t.addEventListener('click', () => selectTab(t));
+  t.addEventListener('click', () => { selectTab(t); placeShot(t); if (techMQ.matches) { const r = t.getBoundingClientRect(); if (r.top < 90) window.scrollBy({top: r.top - 90, behavior: 'smooth'}); } });
   t.addEventListener('keydown', e => {
     const k = e.key; let n = null;
     if (k === 'ArrowDown' || k === 'ArrowLeft') n = tabs[(i+1) % tabs.length];
     if (k === 'ArrowUp' || k === 'ArrowRight') n = tabs[(i-1+tabs.length) % tabs.length];
     if (k === 'Home') n = tabs[0]; if (k === 'End') n = tabs[tabs.length-1];
-    if (n){ e.preventDefault(); selectTab(n, true); }
+    if (n){ e.preventDefault(); selectTab(n, true); placeShot(n); }
   });
 });
 
@@ -1313,7 +1321,7 @@ if (CONFIG.CASES.length){
   near.observe($('#check')); near.observe($('footer'));
 })();
 $$('a[href="#check"]').forEach(a => a.addEventListener('click', () => { const s = a.closest('section,header,.mcta'); track('cta_click', {from: s ? (s.id || s.className.split(' ')[0]) : ''}); }));
-$('#mStart').addEventListener('click', e => { e.preventDefault(); $('#q').scrollIntoView({behavior:'smooth', block:'start'}); setTimeout(() => $('#q').focus({preventScroll:true}), 400); });
+$('#mStart')?.addEventListener('click', e => { e.preventDefault(); $('#q').scrollIntoView({behavior:'smooth', block:'start'}); setTimeout(() => $('#q').focus({preventScroll:true}), 400); });
 
 /* ===== questionnaire ===== */
 const q = $('#q');
