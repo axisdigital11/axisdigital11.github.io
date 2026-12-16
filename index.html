@@ -85,7 +85,10 @@ h3{font-size:21px;font-weight:700;line-height:1.35;margin-bottom:8px}
 header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .28s var(--ease),box-shadow .28s var(--ease)}
 header.scrolled,header.open{background:rgba(244,242,238,.94);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:78px;gap:24px}
-.logo{text-decoration:none;font-family:var(--f-num);font-weight:700;font-size:22px;letter-spacing:.22em;direction:ltr}
+.logo{display:inline-flex;flex-direction:column;align-items:flex-start;text-decoration:none;font-family:var(--f-num);font-weight:700;font-size:24px;letter-spacing:.22em;direction:ltr;line-height:1}
+.logo .lw{white-space:nowrap}
+.logo .la{display:inline-block;height:.7em;width:.636em;margin-right:.22em;fill:currentColor;vertical-align:baseline}
+.logo .ls{font-size:.42em;font-weight:500;letter-spacing:.14em;opacity:.62;margin-top:.45em;white-space:nowrap}
 .nav ul{display:flex;gap:30px;list-style:none;font-size:16px;font-weight:500}
 .nav ul a{text-decoration:none;color:var(--text-2);transition:color .2s}
 .nav ul a:hover{color:var(--ink)}
@@ -616,7 +619,7 @@ footer nav a:hover{color:#fff}
 
 <header id="hdr">
   <nav class="wrap nav" aria-label="ניווט ראשי">
-    <a class="logo" href="#top" aria-label="AXIS - לראש העמוד">AXIS</a>
+    <a class="logo" href="#top" aria-label="AXIS digital agency - לראש העמוד"><span class="lw"><svg class="la" viewBox="0 0 80 88" aria-hidden="true"><path d="M0 88 31 0h18l31 88H62L40 22 18 88z"/><rect x="33" y="0" width="14" height="88"/></svg>XIS</span><span class="ls">digital agency</span></a>
     <ul id="navList">
       <li><a href="#method">הפתרון שלנו</a></li>
       <li><a href="#tech">הטכנולוגיה</a></li>
@@ -1098,7 +1101,7 @@ footer nav a:hover{color:#fff}
 <footer>
   <div class="wrap">
     <div class="foot">
-      <a class="logo" href="#top">AXIS</a>
+      <a class="logo" href="#top" aria-label="AXIS digital agency - לראש העמוד"><span class="lw"><svg class="la" viewBox="0 0 80 88" aria-hidden="true"><path d="M0 88 31 0h18l31 88H62L40 22 18 88z"/><rect x="33" y="0" width="14" height="88"/></svg>XIS</span><span class="ls">digital agency</span></a>
       <nav aria-label="ניווט תחתון">
         <a href="#method">הפתרון שלנו</a>
         <a href="#tech">הטכנולוגיה</a>
@@ -1109,7 +1112,7 @@ footer nav a:hover{color:#fff}
       </nav>
     </div>
     <!-- השורה המשפטית חייבת להישאר (אימות Meta). -->
-    <p class="legal">AXIS מופעלת על ידי ניב גבאי, AXIS Digital Agency, עוסק מורשה, ישראל · © 2026</p>
+    <p class="legal">AXIS מופעלת על ידי ניב גבאי, AXIS Digital Agency, ישראל · © 2026</p>
   </div>
 </footer>
 
