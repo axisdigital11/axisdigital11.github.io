@@ -171,8 +171,6 @@ header.scrolled,header.open{background:rgba(244,242,238,.94);backdrop-filter:sat
 .pain .n{font-family:var(--f-display);font-size:60px;line-height:.8;color:var(--bronze-on-ink)}
 .pain h3{font-size:clamp(22px,2vw,27px);line-height:1.3;margin-bottom:12px}
 .pain p{color:var(--text-on-ink);font-size:17.5px}
-.pains-close{margin-top:96px;padding-top:64px;border-top:1px solid var(--line-on-ink);font-family:var(--f-display);font-size:clamp(44px,5.4vw,82px);line-height:.95;max-width:1100px;text-wrap:balance}
-.pains-close span{color:rgba(255,255,255,.42)}
 /* מחשב: הכאבים בפריסה רוחבית - 3 למעלה, 2 למטה (ניב 15/12) */
 @media (min-width:1001px){
   .pains-grid{grid-template-columns:1fr;gap:56px;margin-top:28px}
@@ -525,7 +523,6 @@ footer nav a:hover{color:#fff}
   .pain{grid-template-columns:52px 1fr;gap:14px;padding:28px 0}
   .pain .n{font-size:46px}
   .pain p{font-size:16px}
-  .pains-close{margin-top:56px;padding-top:40px}
   .vsl{border-radius:20px;margin-top:32px}
   .vsl-poster .play{width:70px;height:70px}
   .vsl-poster .s{display:none}
@@ -709,7 +706,6 @@ footer nav a:hover{color:#fff}
         <article class="pain rev"><span class="n" aria-hidden="true">05</span><div><h3>אתה מרגיש שהאחריות על ההצלחה נמצאת רק אצלך.</h3><p>אתה משלם על הפרסום ועל ניהול הקמפיינים, נושא בסיכון ומנסה לגרום לכל החלקים לעבוד יחד.</p></div></article>
       </div>
     </div>
-    <p class="pains-close rev"><span>הפתרון הוא לא בהכרח להביא יותר לידים.</span> הפתרון הוא לבנות מערך שיודע להפיק מהם יותר.</p>
   </div>
 </section>
 
@@ -1181,7 +1177,7 @@ $$('.rev').forEach(el => {
 });
 
 /* כותרות: לכל היותר שתי שורות (ניב 15/12). אם כותרת גולשת לשלוש - מקטינים אותה בהדרגה */
-const HEADS = 'h1, h2, .pains-close, .fit-close, .f-quote';
+const HEADS = 'h1, h2, .fit-close, .f-quote';
 function lineCount(el){
   const r = document.createRange(); r.selectNodeContents(el);
   const fs = parseFloat(getComputedStyle(el).fontSize);
