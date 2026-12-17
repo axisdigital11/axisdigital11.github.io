@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Meta domain verification — חייב להישאר בשורש axisdigital.co.il. אל תמחק. -->
 <meta name="facebook-domain-verification" content="3to3ffike16u37vhuhyy231w4ipfsh" />
-<title>AXIS | שותפי צמיחה לעסקים – שיווק דיגיטלי, CRM ו-AI</title>
-<meta name="description" content="AXIS בונה לעסקים מערכי צמיחה המשלבים שיווק דיגיטלי, מערכות CRM, סוכני AI ואוטומציות עם מודל תגמול המחובר לתוצאות העסקיות.">
+<title>AXIS | מערכי צמיחה לחברות אלומיניום, מבנים יבילים, ממ״דים ופיתוח חוץ</title>
+<meta name="description" content="AXIS בונה מערכי צמיחה לחברות מבוססות שמוכרות פרויקטים גדולים: אסטרטגיה שיווקית, קמפיינים, CRM ואוטומציות, עם מודל תגמול שמחובר לעסקאות שהשיווק מייצר.">
 <link rel="canonical" href="https://axisdigital.co.il/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta property="og:site_name" content="AXIS">
-<meta property="og:title" content="AXIS | שותפי צמיחה לעסקים – שיווק דיגיטלי, CRM ו-AI">
-<meta property="og:description" content="AXIS בונה לעסקים מערכי צמיחה המשלבים שיווק דיגיטלי, מערכות CRM, סוכני AI ואוטומציות עם מודל תגמול המחובר לתוצאות העסקיות.">
+<meta property="og:title" content="AXIS | מערכי צמיחה לחברות אלומיניום, מבנים יבילים, ממ״דים ופיתוח חוץ">
+<meta property="og:description" content="AXIS בונה מערכי צמיחה לחברות מבוססות שמוכרות פרויקטים גדולים: אסטרטגיה שיווקית, קמפיינים, CRM ואוטומציות, עם מודל תגמול שמחובר לעסקאות שהשיווק מייצר.">
 <meta property="og:url" content="https://axisdigital.co.il/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F4F2EE">
@@ -441,6 +441,56 @@ html:not(.has-vsl) .vsl-only{display:none!important}
   .check.booking-on .booking iframe{height:640px}
 }
 
+/* ===== מיצוב 12/2026: תוספות ===== */
+/* פתיח: שורת בידול ושורת התאמה */
+.hero .diff{margin-top:18px;font-size:clamp(17px,1.5vw,19px);font-weight:700;color:var(--ink)}
+.hero .fitline{margin-top:16px;font-size:15px;color:var(--text-3)}
+.vsl-cta{margin-top:32px}
+/* ארבעת התחומים */
+.domains{padding-bottom:40px}
+.dom-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px}
+.dom{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:32px 28px 30px;box-shadow:var(--shadow-card);display:flex;flex-direction:column;gap:12px}
+.dom .n{font-family:var(--f-display);font-size:48px;line-height:.8;color:var(--bronze)}
+.dom h3{font-family:var(--f-display);font-size:40px;line-height:.95;margin:6px 0 0}
+.dom p{color:var(--text-2);font-size:16.5px}
+/* שיטת העבודה: 5 שלבים */
+.m-rail.five{grid-template-columns:repeat(5,1fr)}
+.m-rail.five::before{inset-inline-end:calc(20% - 51px)}
+.m-rail.five .m-col{padding:0 26px 36px}
+.m-rail.five .m-col h3{font-size:20px}
+.m-rail.five .m-col p{font-size:16px}
+.model-copy{margin-top:22px}
+.model-copy p{color:var(--text-on-ink);font-size:clamp(18px,1.6vw,20px);max-width:780px}
+.model-copy p+p{margin-top:12px}
+.model-copy p.strong{color:#fff;font-weight:600}
+.fit-note{margin-top:22px;color:var(--text-2);font-size:16.5px;max-width:760px}
+.fit-card .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--bronze);margin-bottom:6px}
+/* שאלון: שתי שאלות באותו שלב, הסכמה */
+.q-sub{font-size:17px;font-weight:700;margin:22px 0 12px}
+.q-sub:first-of-type{margin-top:0}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--text-2);margin:4px 0 10px;cursor:pointer}
+.consent input{width:20px;height:20px;margin-top:2px;accent-color:var(--ink);flex:none}
+.consent[aria-invalid="true"]{color:#B4432F}
+.result .retry{margin-top:6px}
+/* תצוגת אישור: ?preview=1 מציג תוכן שממתין לאישור, עם סימון */
+html:not(.preview) [data-pending]{display:none!important}
+html.preview [data-pending]{outline:2px dashed #E34AA7;outline-offset:6px;position:relative}
+.case:not(:has(.case-media)){grid-template-columns:1fr}
+html.preview [data-pending]::before{content:"ממתין לאישור";position:absolute;top:10px;inset-inline-end:10px;background:#E34AA7;color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;z-index:3}
+@media (max-width:1000px){
+  .dom-grid{grid-template-columns:1fr 1fr}
+  .m-rail.five{grid-template-columns:1fr 1fr}
+  .m-rail.five .m-col:nth-child(5){border-inline-start:0}
+}
+@media (max-width:720px){
+  .dom-grid{grid-template-columns:1fr;gap:12px;margin-top:32px}
+  .dom{padding:24px 22px}
+  .dom h3{font-size:34px}
+  .m-rail.five{grid-template-columns:1fr}
+  .m-rail.five .m-col{padding:0 20px 30px}
+  .hero .diff,.hero .fitline{text-align:center}
+}
+
 /* footer */
 footer{background:var(--ink);color:var(--text-on-ink);padding:56px 0 46px;border-top:1px solid var(--line-on-ink);font-size:14.5px}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
@@ -644,7 +694,7 @@ footer nav a:hover{color:#fff}
 }
 @media (prefers-reduced-motion:reduce){.stage-glow,.play-dot::after{animation:none}.note{transition:none}}
 /* במובייל/טאבלט: הכפתור יורד מתחת לתמונה של ניב ודולב */
-@media (max-width:1000px){.hero-grid{display:flex;flex-direction:column;gap:0}.hero-grid>div:first-child{display:contents}.hero .stage{order:2;margin:40px auto 0}.hero .cta-row{order:3;margin-top:56px}}
+@media (max-width:1000px){.hero-grid{display:flex;flex-direction:column;gap:0}.hero-grid>div:first-child{display:contents}.hero .stage{order:2;margin:40px auto 0}.hero .cta-row{order:3;margin-top:56px}.hero .diff{order:4;margin-top:22px}.hero .fitline{order:5;margin-top:8px}}
 </style>
 </head>
 <body>
@@ -679,7 +729,7 @@ footer nav a:hover{color:#fff}
   <nav class="wrap nav" aria-label="ניווט ראשי">
     <a class="logo" href="#top" aria-label="AXIS digital agency - לראש העמוד"><span class="lw"><svg class="la" viewBox="0 0 80 88" aria-hidden="true"><path d="M0 88 31 0h18l31 88H62L40 22 18 88z"/><rect x="18" y="48" width="44" height="12"/></svg>XIS</span><span class="ls">digital agency</span></a>
     <ul id="navList">
-      <li><a href="#method">הפתרון שלנו</a></li>
+      <li><a href="#method">שיטת העבודה</a></li>
       <li><a href="#tech">הטכנולוגיה</a></li>
       <li data-hide data-if-results><a href="#results">התוצאות</a></li>
       <li><a href="#model">מודל השותפות</a></li>
@@ -700,12 +750,15 @@ footer nav a:hover{color:#fff}
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <h1 class="rev" id="h1"><span class="l1">השיווק שלך צריך לייצר עסקאות.</span><span class="l2">לא רק לידים.</span></h1>
-        <p class="lead rev">אנחנו בונים לעסק שלך מערך צמיחה שמחבר בין שיווק מדויק, מערכות AI ותהליך מכירה מדיד. מהרגע שהלקוח נחשף אליך ועד הרגע שבו הצוות שלך סוגר את העסקה.</p>
+        <h1 class="rev" id="h1"><span class="l1">החברה שלכם יודעת לבצע פרויקטים גדולים.</span><span class="l2">השיווק שלכם צריך להביא לכם יותר מהם.</span></h1>
+        <p class="lead rev">אנחנו בונים מערכי צמיחה לחברות מבוססות בענפי הבנייה, האלומיניום, המבנים היבילים ופיתוח החוץ, באמצעות אסטרטגיה שיווקית, טכנולוגיה ומודל תגמול המבוסס על העסקאות שהשיווק שלנו מייצר.</p>
         <div class="cta-row rev">
-          <a class="btn btn-ink" href="#check">לבדיקת התאמה לשותפות<svg class="ico"><use href="#i-arrow"/></svg></a>
-          <small>בדיקת התאמה קצרה · ללא התחייבות</small>
+          <a class="btn btn-ink" href="#watch">הכירו את שיטת העבודה שלנו<svg class="ico"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="#check">בדקו התאמה לשותפות</a>
         </div>
+        <!-- שורת בידול: ממתינה לאישור ניב ודולב שזה עדיין המודל (סעיף 8 באפיון) -->
+        <p class="diff rev">ללא ריטיינר חודשי קבוע על ניהול השיווק. אינטרס עסקי משותף.</p>
+        <p class="fitline rev">לחברות עם מחזור חודשי של 100,000 ₪ ומעלה ועסקאות מעל 30,000 ₪.</p>
       </div>
 
       <!-- פתיח: ניב ודולב + פיד התראות (המחשה של המסע של ליד אחד) -->
@@ -714,11 +767,11 @@ footer nav a:hover{color:#fff}
         <figure class="pcard pcard-a"><img src="img/founders/dolev.webp" alt="דולב הרוש, שותף מייסד ב-AXIS" width="900" height="900" fetchpriority="high"><figcaption>דולב הרוש</figcaption></figure>
         <figure class="pcard pcard-b"><img src="img/founders/niv-studio.webp" alt="ניב גבאי, שותף מייסד ב-AXIS" width="900" height="900" fetchpriority="high"><figcaption>ניב גבאי</figcaption></figure>
         <a class="play vsl-only" href="#watch" aria-label="לצפות בסרטון ההיכרות שלנו"><span class="play-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="play-txt">צפו בסרטון שלנו</span></a>
-        <div class="feed" id="feed" role="img" aria-label="המחשה: פנייה חדשה מוואטסאפ, הסוכן עונה ומסנן, נקבעת פגישה, והצוות שלך סוגר את העסקה.">
+        <div class="feed" id="feed" role="img" aria-label="המחשה: פנייה חדשה מוואטסאפ, מענה ראשוני וסינון, נקבעת פגישה, והצוות שלכם סוגר את העסקה.">
           <div class="note" data-k="wa"><span class="ni"><svg viewBox="0 0 24 24"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2Z"/><path d="M9 8.6c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .5.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6c.6 1.1 1.5 2 2.6 2.6l.6-.5c.2-.2.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.5c0 .3 0 .5-.4.7-.5.3-1.2.4-1.8.2a8 8 0 0 1-5.1-5.1c-.2-.6-.1-1.3.2-1.8Z"/></svg></span><span class="nt"><b>פנייה חדשה מוואטסאפ</b><small>מתעניין בפרגולה · עכשיו</small></span></div>
           <div class="note" data-k="ai"><span class="ni"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/></svg></span><span class="nt"><b>AXIS AI ענה ושאל שאלות סינון</b><small>ליד רלוונטי · מועבר לתיאום</small></span></div>
           <div class="note" data-k="cal"><span class="ni"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="3"/><path d="M8 3.5v4M16 3.5v4M4 10h16"/></svg></span><span class="nt"><b>נקבעה פגישה</b><small>יום שלישי · 18:00 · נשלחה תזכורת</small></span></div>
-          <div class="note" data-k="win"><span class="ni"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span><span class="nt"><b>העסקה נסגרה</b><small>הצוות שלך סגר · הנתונים חוזרים לשיווק</small></span></div>
+          <div class="note" data-k="win"><span class="ni"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span><span class="nt"><b>העסקה נסגרה</b><small>הצוות שלכם סגר · הנתונים חוזרים לשיווק</small></span></div>
         </div>
         <span class="stage-note" aria-hidden="true">המחשה</span>
       </div>
@@ -727,82 +780,178 @@ footer nav a:hover{color:#fff}
   </div>
 </section>
 
-<!-- ===== 02 INDUSTRIES (סרט נע בלבד) ===== -->
+<!-- ===== 02 התחומים (סרט נע) ===== -->
 <section class="focus" aria-label="תחומי התמחות">
-  <div class="marquee" role="img" aria-label="תחומי התמחות: שיפוצים ובנייה, אלומיניום ופרגולות, מטבחים ונגרות, אנרגיה סולארית, נדל״ן ויזמות, בנייה פרטית">
+  <div class="marquee" role="img" aria-label="תחומי התמחות: אלומיניום, פרגולות, גדרות ושערים, מבנים יבילים, בנייה מודולרית, ממ״דים, פיתוח חוץ והקמת גינות">
     <div class="track" aria-hidden="true">
-      <span>שיפוצים ובנייה</span><span class="o">אלומיניום ופרגולות</span><span>מטבחים ונגרות</span><span class="o">אנרגיה סולארית</span><span>נדל"ן ויזמות</span><span class="o">בנייה פרטית</span>
-      <span>שיפוצים ובנייה</span><span class="o">אלומיניום ופרגולות</span><span>מטבחים ונגרות</span><span class="o">אנרגיה סולארית</span><span>נדל"ן ויזמות</span><span class="o">בנייה פרטית</span>
+      <span>אלומיניום ופרגולות</span><span class="o">גדרות ושערים</span><span>מבנים יבילים</span><span class="o">בנייה מודולרית</span><span>ממ״דים</span><span class="o">פיתוח חוץ והקמת גינות</span>
+      <span>אלומיניום ופרגולות</span><span class="o">גדרות ושערים</span><span>מבנים יבילים</span><span class="o">בנייה מודולרית</span><span>ממ״דים</span><span class="o">פיתוח חוץ והקמת גינות</span>
     </div>
   </div>
 </section>
 
-<!-- ===== 03 PAINS ===== -->
-<section class="pains on-ink" aria-labelledby="painsH">
-  <div class="wrap">
-    <h2 class="rev" id="painsH"><span class="l">העסק שלך יודע למכור.</span><span class="l">אז למה השיווק לא מצליח לקחת אותו לשלב הבא?</span></h2>
-    <div class="pains-grid">
-      <div class="pains-head">
-        <p class="lead rev">יש לך מוצר טוב, ניסיון, לקוחות מרוצים ויכולת לספק הרבה יותר עבודה. אבל בין הכסף שאתה משקיע בפרסום לבין העסקאות שנכנסות בפועל, משהו בדרך מתפספס.</p>
-      </div>
-      <div class="pains-list">
-        <article class="pain rev"><span class="n" aria-hidden="true">01</span><div><h3>אתה משלם על לידים שלא באמת מתאימים לך.</h3><p>אנשים משאירים פרטים, אבל לא מבינים את המחיר, לא בשלים לעסקה או בכלל מחפשים משהו אחר. בסוף אתה מוצא את עצמך משקיע זמן באנשים שלא באמת רלוונטיים לעסק שלך.</p></div></article>
-        <article class="pain rev"><span class="n" aria-hidden="true">02</span><div><h3>אתה משקיע אלפי שקלים ולא באמת יודע מה הם הכניסו לך.</h3><p>בכל חודש אתה מקבל דוחות, גרפים ונתונים. אבל כשאתה שואל כמה כסף העסק באמת הכניס בעקבות הפרסום, אין לך תשובה ברורה.</p></div></article>
-        <article class="pain rev"><span class="n" aria-hidden="true">03</span><div><h3>אתה יודע שחלק מהלקוחות פשוט נופלים בין הכיסאות.</h3><p>פניות שלא קיבלו מענה בזמן, לקוחות שלא חזרו אליהם והצעות מחיר שלא בוצע אחריהן מעקב. כל הזדמנות כזאת יכולה להיות עסקה שהעסק שלך פספס.</p></div></article>
-        <article class="pain rev"><span class="n" aria-hidden="true">04</span><div><h3>ככל שנכנסות יותר פניות, העסק שלך הופך לעמוס יותר.</h3><p>במקום להתמקד בניהול העסק ובפגישות עם לקוחות רלוונטיים, אתה מוצא את עצמך או את הצוות שלך עסוקים במענה, בסינון ובמרדף אחר פניות.</p></div></article>
-        <article class="pain rev"><span class="n" aria-hidden="true">05</span><div><h3>אתה מרגיש שהאחריות על ההצלחה נמצאת רק אצלך.</h3><p>אתה משלם על הפרסום ועל ניהול הקמפיינים, נושא בסיכון ומנסה לגרום לכל החלקים לעבוד יחד.</p></div></article>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 04 VSL — מוסתר באתר עד שמגדירים CONFIG.VSL_URL (קומפוננטה נשמרת) ===== -->
+<!-- ===== 03 VSL ===== -->
 <section class="vsl-sec vsl-only" id="watch" aria-labelledby="vslH">
   <div class="wrap">
-    <h2 class="rev" id="vslH">לפני שנדבר על שיווק, בוא נדבר על העסק שלך.</h2>
-    <p class="lead rev">בכמה דקות נסביר לך למה הגדלת כמות הלידים לא בהכרח מגדילה את ההכנסות, מה אנחנו עושים אחרת ואיך בנינו מודל שבו ההצלחה של העסק שלך היא גם ההצלחה שלנו.</p>
+    <h2 class="rev" id="vslH">לפני שמדברים על שיווק, צריך להבין את החברה.</h2>
+    <p class="lead rev">בכמה דקות נסביר איך אנחנו ניגשים לחברה שמוכרת פרויקטים גדולים, למה עוד פניות לא בהכרח מביאות עוד עסקאות, ואיך בנינו מודל תגמול שמחובר לעסקאות שאתם סוגרים.</p>
     <div class="vsl rev" id="vsl">
       <button class="vsl-poster" id="vslPoster" type="button" aria-label="צפייה בסרטון ההיכרות עם ניב ודולב">
         <span class="play"><svg class="ico"><use href="#i-play"/></svg></span>
         <span class="s">ניב גבאי ודולב הרוש, המייסדים של AXIS</span>
       </button>
     </div>
+    <div class="cta-row vsl-cta rev">
+      <a class="btn btn-ink" href="#check">בדקו התאמה לשותפות<svg class="ico"><use href="#i-arrow"/></svg></a>
+      <small>שאלון קצר · אם יש התאמה, קובעים שיחה ביומן</small>
+    </div>
   </div>
 </section>
 
-<!-- ===== 05 THE AXIS METHOD ===== -->
-<section class="method" id="method" aria-labelledby="methodH">
+<!-- ===== 04 ארבעת התחומים ===== -->
+<section class="domains" id="domains" aria-labelledby="domH">
   <div class="wrap">
-    <h2 class="rev" id="methodH"><span class="l">אנחנו לא בונים לך עוד קמפיין.</span><span class="l dim">אנחנו בונים לך מערך צמיחה.</span></h2>
-    <p class="lead rev">כדי שעסק יגדל, השיווק, הטכנולוגיה והמכירות צריכים לעבוד יחד. בדיוק בשביל זה הקמנו את AXIS.</p>
+    <h2 class="rev" id="domH">ארבעה תחומים. מיקוד אחד.</h2>
+    <p class="lead rev">אנחנו עובדים עם חברות שבהן כל עסקה היא פרויקט: ביקור, תכנון, הצעת מחיר, פגישה וצוות ביצוע. בשביל זה בחרנו להתמקד בארבעה ענפים.</p>
+    <div class="dom-grid">
+      <article class="dom rev"><span class="n" aria-hidden="true">01</span><h3>אלומיניום</h3><p>פרגולות, גדרות ושערים בפרויקטים גדולים.</p></article>
+      <article class="dom rev"><span class="n" aria-hidden="true">02</span><h3>מבנים יבילים</h3><p>בנייה מודולרית ומבנים בהתאמה אישית.</p></article>
+      <article class="dom rev"><span class="n" aria-hidden="true">03</span><h3>ממ״דים</h3><p>חברות שמבצעות פרויקטים מלאים בתחום.</p></article>
+      <article class="dom rev"><span class="n" aria-hidden="true">04</span><h3>פיתוח והקמת גינות</h3><p>פרויקטים מקיפים ופיתוח חוץ. לא גינון תחזוקתי.</p></article>
+    </div>
+  </div>
+</section>
 
-    <div class="m-panel rev">
-      <div class="m-rail">
-        <div class="m-col"><span class="m-node">01</span><div><span class="m-kind">אסטרטגיה</span><h3>אסטרטגיה שמתחילה מהעסק שלך</h3><p>לפני שאנחנו משקיעים שקל בפרסום, אנחנו לומדים את העסק שלך. את המוצר, הרווחיות, קהל היעד ותהליך המכירה, כדי להבין אילו לקוחות ואילו עסקאות נכון להביא לעסק.</p></div></div>
-        <div class="m-col"><span class="m-node">02</span><div><span class="m-kind">שיווק</span><h3>שיווק שמייצר הזדמנויות מכירה</h3><p>אנחנו בונים מסרים, קריאייטיב, קמפיינים ודפי נחיתה בהתאם לעסק שלך ולקהל שבאמת רלוונטי עבורך. המטרה היא לא להציג לך כמה שיותר לידים, אלא לייצר הזדמנויות מכירה איכותיות יותר.</p></div></div>
-        <div class="m-col"><span class="m-node">03</span><div><span class="m-kind">טכנולוגיה</span><h3>טכנולוגיה שעובדת גם כשאתה עסוק</h3><p>מערכת CRM חכמה, סוכן AI ואוטומציות שמנהלים את המענה הראשוני, מסננים פניות, שולחים מידע ומתאמים פגישות בהתאם לתהליך העסקי שלך.</p></div></div>
-        <div class="m-col"><span class="m-node">04</span><div><span class="m-kind">נתונים</span><h3>אופטימיזציה שמבוססת על התוצאות העסקיות</h3><p>אנחנו לא מסתפקים בעלות לליד. אנחנו מנתחים את מה שקורה לאחר כניסת הפנייה, מבינים מה מתקדם לעסקאות ומשפרים את השיווק בהתאם.</p></div></div>
+<!-- ===== 05 PAINS ===== -->
+<section class="pains on-ink" aria-labelledby="painsH">
+  <div class="wrap">
+    <h2 class="rev" id="painsH"><span class="l">בניתם חברה מצליחה.</span><span class="l">מה מונע ממנה להפוך לחברה גדולה יותר?</span></h2>
+    <div class="pains-grid">
+      <div class="pains-head">
+        <p class="lead rev">יש לכם ניסיון, צוות מקצועי, לקוחות מרוצים ויכולת לבצע פרויקטים משמעותיים. אבל אתם יודעים שהחברה שלכם עדיין לא מממשת את מלוא הפוטנציאל שלה.</p>
       </div>
-      <div class="m-foot">
-        <p><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg>כל החלקים מחוברים למטרה אחת — להגדיל את פוטנציאל ההכנסות של העסק שלך.</p>
-        <a class="btn btn-light" href="#check">לבדיקת התאמה לשותפות<svg class="ico"><use href="#i-arrow"/></svg></a>
+      <div class="pains-list">
+        <article class="pain rev"><span class="n" aria-hidden="true">01</span><div><h3>חוסר ודאות.</h3><p>אתם לא תמיד יודעים איך ייראה יומן הפרויקטים שלכם בעוד חודשיים.</p></div></article>
+        <article class="pain rev"><span class="n" aria-hidden="true">02</span><div><h3>תחרות על מחיר.</h3><p>השקעתם שנים בבניית חברה איכותית, אבל עדיין משווים אתכם למתחרים זולים יותר.</p></div></article>
+        <article class="pain rev"><span class="n" aria-hidden="true">03</span><div><h3>סוג הפרויקטים.</h3><p>אתם מסוגלים לבצע עבודות גדולות, אבל מבזבזים זמן על פניות ועבודות קטנות.</p></div></article>
+        <article class="pain rev"><span class="n" aria-hidden="true">04</span><div><h3>תקרת הכנסות.</h3><p>החברה מצליחה, אבל כבר תקופה ארוכה לא מצליחה לפרוץ למספרים הבאים.</p></div></article>
+        <article class="pain rev"><span class="n" aria-hidden="true">05</span><div><h3>חוסר שליטה.</h3><p>ככל שהחברה גדלה, קשה יותר לעקוב אחר כל הפניות, הפגישות והצעות המחיר.</p></div></article>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== 06 AXIS TECHNOLOGY ===== -->
+<!-- ===== 06 שיטת העבודה (איחוד של "הפתרון" ו"התהליך") ===== -->
+<section class="method" id="method" aria-labelledby="methodH">
+  <div class="wrap">
+    <h2 class="rev" id="methodH"><span class="l">אנחנו לא בונים לכם עוד קמפיין.</span><span class="l dim">אנחנו בונים מערך צמיחה.</span></h2>
+    <p class="lead rev">השיווק, הטכנולוגיה והמכירות צריכים לעבוד יחד, ולהיות מכוונים לפרויקטים שהחברה שלכם באמת רוצה לקבל.</p>
+
+    <div class="m-panel rev">
+      <div class="m-rail five">
+        <div class="m-col"><span class="m-node">01</span><div><span class="m-kind">אפיון</span><h3>מבינים את החברה לעומק</h3><p>הרווחיות, שירותי הליבה, קהל היעד והפרויקטים שאתם רוצים לקדם.</p></div></div>
+        <div class="m-col"><span class="m-node">02</span><div><span class="m-kind">אסטרטגיה</span><h3>מסר שמבדל אתכם</h3><p>אסטרטגיה ומסרים לפי הערך שלכם וההבדל בינכם לבין המתחרים, לא לפי המחיר.</p></div></div>
+        <div class="m-col"><span class="m-node">03</span><div><span class="m-kind">ביצוע</span><h3>קמפיינים לפרויקטים יקרים</h3><p>קריאייטיב, קמפיינים, דפי נחיתה ופאנלים שמתאימים לתהליך רכישה של פרויקט גדול.</p></div></div>
+        <div class="m-col"><span class="m-node">04</span><div><span class="m-kind">מערכות</span><h3>CRM ואוטומציות</h3><p>סינון ראשוני, מעקבים ותיאום פגישות לפי ההגדרות שלכם, מחוברים למערכת אחת.</p></div></div>
+        <div class="m-col"><span class="m-node">05</span><div><span class="m-kind">מדידה</span><h3>אופטימיזציה לפי עסקאות</h3><p>משפרים לפי פניות, פגישות, הצעות מחיר ועסקאות מתועדות. לא רק לפי עלות לליד.</p></div></div>
+      </div>
+      <div class="m-foot">
+        <p><svg class="ico" aria-hidden="true"><use href="#i-handshake"/></svg>שיחות המכירה, הפגישות, הצעות המחיר והסגירה נשארות אצל הצוות שלכם. אנחנו לא מחליפים אותו ולא מבטיחים לסגור עבורו.</p>
+        <a class="btn btn-light" href="#check">בדקו התאמה לשותפות<svg class="ico"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 07 RESULTS: מקרי בוחן מ-CONFIG.CASES. מוצגים רק מה שמסומן approved ===== -->
+<section class="results" id="results" aria-labelledby="resultsH" hidden>
+  <div class="wrap">
+    <h2 class="rev" id="resultsH">ככה נראה שיווק שמחובר לחברה.</h2>
+    <p class="lead rev">כל חברה מגיעה עם אתגר אחר. הנה חלק מהעבודה שבנינו, עם הנכסים והנתונים שאושרו לפרסום.</p>
+    <div class="cases" id="cases"></div>
+    <div class="closing"><span></span><a class="btn btn-ink" href="#check">בדקו התאמה לשותפות<svg class="ico"><use href="#i-arrow"/></svg></a></div>
+  </div>
+</section>
+
+<!-- ===== 08 מודל התגמול ===== -->
+<section class="partner on-ink" id="model" aria-labelledby="modelH">
+  <div class="wrap">
+    <h2 class="rev" id="modelH"><span class="l">אנחנו לא רוצים להרוויח מזה שאתם מפרסמים.</span><span class="l">אנחנו רוצים להרוויח מזה שאתם מוכרים.</span></h2>
+    <div class="model-copy rev">
+      <p>רצינו לבנות מודל עבודה שבו האינטרס שלנו ושל הלקוחות שלנו הוא באמת אותו אינטרס.</p>
+      <p>במקום לגבות ריטיינר חודשי קבוע על ניהול השיווק, התגמול שלנו מחובר לעסקאות שהפעילות השיווקית שלנו מייצרת עבורכם.</p>
+      <p>אתם מממנים את תקציב הפרסום, אנחנו בונים ומנהלים את המערך השיווקי והטכנולוגי, וכשהשיווק מייצר עסקאות לפי תנאי השותפות, אנחנו מתוגמלים בהתאם.</p>
+      <p class="strong">כשהחברה שלכם גדלה, גם אנחנו גדלים איתכם.</p>
+    </div>
+
+    <div class="resp rev" role="group" aria-label="חלוקת אחריות">
+      <div class="ours">
+        <h3>האחריות שלנו</h3>
+        <ul>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>אסטרטגיה שיווקית.</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>קמפיינים וקריאייטיב.</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>דפי נחיתה ופאנלים.</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>מערכת CRM ומענה אוטומטי.</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>אוטומציות.</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>מדידה ואופטימיזציה.</li>
+        </ul>
+      </div>
+      <div class="yours">
+        <h3>האחריות שלכם</h3>
+        <ul>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>תקציב המדיה.</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>שיחות המכירה.</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>פגישות מקצועיות.</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>הצעות מחיר.</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>סגירת העסקאות.</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>תיעוד העסקאות במערכת.</li>
+        </ul>
+      </div>
+      <span class="resp-mid" aria-hidden="true"><svg class="ico"><use href="#i-handshake"/></svg></span>
+    </div>
+    <p class="terms-note rev"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>תקציב הפרסום משולם ישירות לפלטפורמות הפרסום ואינו חלק מהתגמול של AXIS. מערכת ה-CRM והחיבור לוואטסאפ כרוכים בדמי שימוש חודשיים נפרדים, שמוצגים מראש. תנאי התגמול, אופן ייחוס העסקאות וכל עלות נוספת מוסכמים מראש ובכתב.</p>
+
+    <div class="closing">
+      <p class="rev">כל צד עושה את מה שהוא יודע לעשות הכי טוב. ביחד בונים תהליך שנועד להגדיל את ההכנסות של החברה.</p>
+      <a class="btn btn-light rev" href="#check">בדקו התאמה לשותפות<svg class="ico"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 09 ההשוואה (חלק מטיעון המודל) ===== -->
+<section class="compare" aria-labelledby="cmpH">
+  <div class="wrap">
+    <h2 class="rev" id="cmpH"><span class="l">ההבדל הוא לא רק בשיווק.</span><span class="l dim">הוא במודל כולו.</span></h2>
+    <p class="lead rev">הערך של השיווק נמדד בחיבור שלו למה שקורה בתוך החברה: פגישות, הצעות מחיר ועסקאות.</p>
+    <div class="cmp-wrap rev">
+      <table class="cmp">
+        <caption class="hp">השוואה בין ניהול קמפיינים בלבד לבין AXIS</caption>
+        <thead><tr><th class="old" scope="col">ניהול קמפיינים בלבד</th><th class="ax" scope="col">AXIS</th></tr></thead>
+        <tbody>
+          <tr><td class="old"><span>התמקדות בניהול פעילות הפרסום.</span></td><td class="ax"><span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>מערך צמיחה משולב.</span></td></tr>
+          <tr><td class="old"><span>מדידת לידים ועלויות.</span></td><td class="ax"><span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>מדידת פניות, פגישות ועסקאות בהתאם לנתונים המתועדים.</span></td></tr>
+          <tr><td class="old"><span>העברת הפניות לחברה.</span></td><td class="ax"><span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>מערכת לניהול הפניות, הפגישות והצעות המחיר.</span></td></tr>
+          <tr><td class="old"><span>אופטימיזציה לפי נתוני הפרסום.</span></td><td class="ax"><span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>אופטימיזציה המבוססת גם על נתוני המכירות.</span></td></tr>
+          <tr><td class="old"><span>ריטיינר קבוע בדרך כלל.</span></td><td class="ax"><span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>תגמול שמחובר לעסקאות שהשיווק מייצר.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 10 TECHNOLOGY ===== -->
 <section class="tech on-ink" id="tech" aria-labelledby="techH">
   <div class="wrap">
-    <h2 class="rev" id="techH">מה קורה ללידים שלך אחרי שהם נכנסים?</h2>
+    <h2 class="rev" id="techH"><span class="l">ככל שהחברה שלכם גדלה,</span><span class="l">גם המערכות שמנהלות אותה צריכות לגדול איתה.</span></h2>
+    <p class="lead rev">הטכנולוגיה היא האמצעי. השליטה בחברה היא התועלת. זה מה שאתם יודעים כשהכול מחובר:</p>
 
     <div class="tech-stage">
-      <div class="tabs rev" role="tablist" aria-label="יכולות המערכת" aria-orientation="vertical">
-        <button class="tab" role="tab" id="t1" aria-controls="s1" aria-selected="true"><span class="n">01</span><b>כל הפניות שלך במקום אחד</b><span class="p">כל הפניות שמגיעות מהפעילות השיווקית מתועדות במערכת מסודרת, עם מקור הפנייה, היסטוריית ההתכתבות והסטטוס שלה בתהליך המכירה.</span></button>
-        <button class="tab" role="tab" id="t2" aria-controls="s2" aria-selected="false" tabindex="-1"><span class="n">02</span><b>סוכן AI שמותאם לעסק שלך</b><span class="p">סוכן חכם שמכיר את העסק, נותן מענה ראשוני ללקוחות, שואל שאלות רלוונטיות, שולח מידע ומקדם את הפנייה לשלב הבא בהתאם לתהליך שהוגדר.</span></button>
-        <button class="tab" role="tab" id="t3" aria-controls="s3" aria-selected="false" tabindex="-1"><span class="n">03</span><b>פחות התעסקות, יותר זמן למכירות</b><span class="p">המערכת עוזרת לבצע פעולות חוזרות באופן אוטומטי, כך שאתה והצוות שלך יכולים להתמקד בלקוחות שדורשים את תשומת הלב המקצועית שלכם.</span></button>
-        <button class="tab" role="tab" id="t4" aria-controls="s4" aria-selected="false" tabindex="-1"><span class="n">04</span><b>שליטה אמיתית בתהליך</b><span class="p">לדעת כמה פניות נכנסו, מי קיבל מענה, אילו פניות התקדמו, אילו פגישות נקבעו ואילו עסקאות נסגרו בהתאם לנתונים שהעסק מעדכן.</span></button>
-        <button class="tab" role="tab" id="t5" aria-controls="s5" aria-selected="false" tabindex="-1"><span class="n">05</span><b>שיווק שמבוסס על מידע אמיתי</b><span class="p">המידע שנאסף לאורך תהליך המכירה מאפשר לנו להבין אילו קמפיינים, מסרים וקהלים מייצרים הזדמנויות עסקיות טובות יותר.</span></button>
+      <div class="tabs rev" role="tablist" aria-label="מה המערכת מאפשרת לדעת" aria-orientation="vertical">
+        <button class="tab" role="tab" id="t1" aria-controls="s1" aria-selected="true"><span class="n">01</span><b>אילו פרויקטים והצעות מחיר נמצאים בתהליך</b><span class="p">כל פנייה מתועדת עם המקור שלה, היסטוריית השיחה והשלב שבו היא נמצאת, מהפנייה הראשונה ועד הצעת המחיר.</span></button>
+        <button class="tab" role="tab" id="t2" aria-controls="s2" aria-selected="false" tabindex="-1"><span class="n">02</span><b>אילו פגישות נקבעו, גם כשאתם בשטח</b><span class="p">מענה ראשוני, שאלות סינון, שליחת מידע ותיאום פגישה לפי ההגדרות שלכם. שיחת המכירה נשארת אצל הצוות שלכם.</span></button>
+        <button class="tab" role="tab" id="t3" aria-controls="s3" aria-selected="false" tabindex="-1"><span class="n">03</span><b>אילו פעולות חוזרות קורות לבד</b><span class="p">מעקבים, תזכורות והודעות חוזרות מתבצעים אוטומטית, כדי שהצוות יתפנה ללקוחות שצריכים אותו.</span></button>
+        <button class="tab" role="tab" id="t4" aria-controls="s4" aria-selected="false" tabindex="-1"><span class="n">04</span><b>כמה עולה פגישה, וכמה עולה לקוח משלם</b><span class="p">עלות לפנייה, לפגישה ולסגירה, ואיפה הזדמנויות נתקעות או מתפספסות בדרך. לפי הנתונים שמתועדים במערכת.</span></button>
+        <button class="tab" role="tab" id="t5" aria-controls="s5" aria-selected="false" tabindex="-1"><span class="n">05</span><b>אילו קמפיינים ומסרים הביאו עסקאות</b><span class="p">כל פנייה נשמרת עם הקמפיין שממנו הגיעה, כך שאפשר לראות אילו מסרים מובילים לעסקאות שניתן לייחס לשיווק, ולחזק אותם.</span></button>
       </div>
 
       <div class="screen-col rev">
@@ -822,147 +971,59 @@ footer nav a:hover{color:#fff}
     </div>
 
     <div class="closing">
-      <p class="rev">אתה והצוות שלך מתמקדים במכירות. המערכת עוזרת לך לנהל את כל מה שקורה בדרך.</p>
-      <a class="btn btn-light rev" href="#check">לבדיקת התאמה לשותפות<svg class="ico"><use href="#i-arrow"/></svg></a>
+      <p class="rev">המדידה טובה כמו התיעוד: היא נשענת על עדכון עקבי של הצוות ועל כללי ייחוס שמוסכמים מראש.</p>
+      <a class="btn btn-light rev" href="#check">בדקו התאמה לשותפות<svg class="ico"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
 </section>
 
-<!-- ===== 07 A → B ===== -->
+<!-- ===== 11 A → B ===== -->
 <section class="shift" aria-labelledby="shiftH">
   <div class="wrap">
-    <h2 class="rev" id="shiftH">תדמיין איך העסק שלך יכול להתנהל כשכל החלקים עובדים יחד.</h2>
+    <h2 class="rev" id="shiftH"><span class="l">מאיפה החברה שלכם יוצאת.</span><span class="l dim">ולאן אנחנו בונים אותה.</span></h2>
 
     <div class="ab-grid">
       <div class="ab a rev">
         <span class="pt">נקודה A</span>
-        <h3>המציאות שהעסק שלך חווה היום</h3>
+        <h3>המציאות של הרבה חברות מבוססות היום</h3>
         <div class="ab-vis" aria-hidden="true">
           <span class="bit" style="top:16px;right:18px;--r:-4deg"><svg class="ico"><use href="#i-msg"/></svg>וואטסאפ: "כמה זה עולה?"</span>
           <span class="bit w" style="top:62px;left:20px;--r:5deg"><svg class="ico"><use href="#i-phone"/></svg>שיחה שלא נענתה</span>
-          <span class="bit" style="top:104px;right:40px;--r:3deg"><svg class="ico"><use href="#i-mail"/></svg>מייל שמחכה לתשובה</span>
+          <span class="bit" style="top:104px;right:40px;--r:3deg"><svg class="ico"><use href="#i-mail"/></svg>בקשה לעבודה קטנה</span>
           <span class="bit" style="top:150px;left:44px;--r:-6deg"><svg class="ico"><use href="#i-file"/></svg>פתק: "לחזור אליו"</span>
           <span class="bit w" style="top:180px;right:14px;--r:-2deg"><svg class="ico"><use href="#i-file"/></svg>הצעת מחיר בלי מעקב</span>
           <span class="bit" style="top:20px;left:28px;--r:7deg"><svg class="ico"><use href="#i-chart"/></svg>דוח קמפיין</span>
         </div>
         <ul>
-          <li>פניות מפוזרות בין הטלפון, הוואטסאפ והמייל.</li>
-          <li>זמן שמתבזבז על פניות לא מתאימות.</li>
-          <li>לקוחות שלא מקבלים מענה בזמן.</li>
-          <li>חוסר ודאות לגבי החזר ההשקעה בפרסום.</li>
-          <li>הזדמנויות מכירה שנופלות בין הכיסאות.</li>
-          <li>עומס תפעולי על בעל העסק וצוות המכירות.</li>
+          <li>תיק עבודות וצוות מקצועי, אבל לא תמיד סוג הפרויקטים שאתם רוצים.</li>
+          <li>זמן שמתבזבז על פניות שלא מתאימות.</li>
+          <li>הצעות מחיר פתוחות שקשה לעקוב אחריהן.</li>
+          <li>קשה לזהות מה באמת מכניס את ההכנסות.</li>
+          <li>אין תמונה ברורה של החודשים הבאים.</li>
         </ul>
       </div>
       <div class="ab-arrow" aria-hidden="true"><span><svg class="ico"><use href="#i-arrow"/></svg></span></div>
       <div class="ab b rev">
         <span class="pt">נקודה B</span>
-        <h3>המציאות שאנחנו שואפים לבנות איתך</h3>
+        <h3>היעד שאנחנו בונים איתכם</h3>
         <div class="ab-vis" aria-hidden="true">
           <div class="lane"><span>פנייה חדשה</span><i class="card-mini"></i><i class="card-mini"></i><i class="card-mini"></i></div>
-          <div class="lane"><span>בבירור</span><i class="card-mini"></i><i class="card-mini"></i></div>
+          <div class="lane"><span>הצעת מחיר</span><i class="card-mini"></i><i class="card-mini"></i></div>
           <div class="lane"><span>פגישה נקבעה</span><i class="card-mini ok"></i><i class="card-mini ok"></i></div>
         </div>
         <ul>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>כל הפניות מרוכזות במקום אחד.</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>מענה ראשוני וסינון אוטומטי בהתאם לצורכי העסק.</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>תהליך מכירה מסודר עם מעקב ברור.</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>יותר זמן להתמקד בפגישות ובמכירות.</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>תמונה ברורה יותר של התוצאות העסקיות.</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>שיווק שמשתפר על בסיס נתוני אמת.</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>זרם הזדמנויות שמתאים יותר לפרויקטים שאתם רוצים.</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>מסר שמעביר את האיכות של החברה, לא רק את המחיר.</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>תהליך מסחרי מתועד, מהפנייה ועד ההצעה.</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>מעקב אחר פגישות ועסקאות.</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>החלטות צמיחה לפי נתונים ולפי הקיבולת של החברה.</li>
         </ul>
       </div>
     </div>
 
     <div class="closing">
-      <p class="rev">כשהשיווק, הטכנולוגיה והמכירות עובדים יחד, הצמיחה הופכת מתהליך שקשה לנהל לתהליך שאפשר למדוד ולשפר.</p>
+      <p class="rev">זה יעד עבודה משותף, לא הבטחה לתוצאה מסוימת. תהליך שאפשר למדוד, ללמוד ממנו ולשפר.</p>
     </div>
-  </div>
-</section>
-
-<!-- ===== 08 RESULTS — מוסתר עד שיש מקרי בוחן מאושרים ב-CONFIG.CASES ===== -->
-<section class="results" id="results" aria-labelledby="resultsH" hidden>
-  <div class="wrap">
-    <h2 class="rev" id="resultsH">ככה נראה שיווק שמחובר לעסק.</h2>
-    <p class="lead rev">כל עסק מגיע אלינו עם אתגר אחר. אנחנו בוחנים את התמונה המלאה, בונים פתרון שמתאים לצרכים שלו ומשתמשים בנתונים כדי לשפר את הפעילות לאורך הדרך.</p>
-    <div class="cases" id="cases"></div>
-    <div class="closing"><span></span><a class="btn btn-ink" href="#check">לבדיקת התאמה לשותפות<svg class="ico"><use href="#i-arrow"/></svg></a></div>
-  </div>
-</section>
-
-<!-- ===== 09 PARTNERSHIP MODEL ===== -->
-<section class="partner on-ink" id="model" aria-labelledby="modelH">
-  <div class="wrap">
-    <h2 class="rev" id="modelH"><span class="l">יש לנו אינטרס אחד משותף.</span><span class="l">שהעסק שלך ימכור יותר.</span></h2>
-    <p class="lead part-lead rev">לא רצינו לבנות עוד סוכנות שבה ההצלחה של הסוכנות וההצלחה של הלקוח נמדדות בצורה שונה. לכן בנינו מודל שבו התגמול שלנו מחובר לעסקאות שהפעילות השיווקית שלנו מייצרת עבורך.</p>
-
-    <div class="resp rev" role="group" aria-label="חלוקת אחריות">
-      <div class="ours">
-        <h3>האחריות שלנו</h3>
-        <ul>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>אסטרטגיה שיווקית.</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>ניהול מערך הפרסום.</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>קריאייטיב ודפי נחיתה בהתאם לצורך.</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>מערכת CRM וסוכני AI.</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>אוטומציות.</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>מדידה ואופטימיזציה.</li>
-        </ul>
-      </div>
-      <div class="yours">
-        <h3>האחריות שלך</h3>
-        <ul>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>תקציב הפרסום.</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>שיחות המכירה.</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>פגישות וייעוץ מקצועי.</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>הצעות מחיר.</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>סגירת עסקאות.</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>שקיפות בנתוני המכירות.</li>
-        </ul>
-      </div>
-      <span class="resp-mid" aria-hidden="true"><svg class="ico"><use href="#i-handshake"/></svg></span>
-    </div>
-    <!-- הבחנה בין תקציב הפרסום לתגמול של AXIS. ניסוח מתוך האתר הקודם; ממתין לאישור ניב -->
-    <p class="terms-note rev"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>תקציב הפרסום משולם ישירות לפלטפורמות הפרסום ואינו חלק מהתגמול של AXIS. תנאי התגמול נסגרים בכתב לפני שמתחילים.</p>
-
-    <div class="closing">
-      <p class="rev">כל אחד מאיתנו עושה את מה שהוא יודע לעשות הכי טוב. ביחד אנחנו בונים תהליך שנועד להגדיל את ההכנסות של העסק.</p>
-      <a class="btn btn-light rev" href="#check">לבדיקת התאמה לשותפות<svg class="ico"><use href="#i-arrow"/></svg></a>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 10 COMPARISON ===== -->
-<section class="compare" aria-labelledby="cmpH">
-  <div class="wrap">
-    <h2 class="rev" id="cmpH"><span class="l">ההבדל הוא לא רק בשיווק.</span><span class="l dim">הוא במודל כולו.</span></h2>
-    <p class="lead rev">אנחנו מאמינים שהערך האמיתי של השיווק נמדד בחיבור שלו למה שקורה בתוך העסק.</p>
-    <div class="cmp-wrap rev">
-      <table class="cmp">
-        <caption class="hp">השוואה בין ניהול קמפיינים בלבד לבין AXIS</caption>
-        <thead><tr><th class="old" scope="col">ניהול קמפיינים בלבד</th><th class="ax" scope="col">AXIS</th></tr></thead>
-        <tbody>
-          <tr><td class="old"><span>התמקדות בניהול פעילות הפרסום.</span></td><td class="ax"><span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>מערך צמיחה משולב.</span></td></tr>
-          <tr><td class="old"><span>מדידת לידים ועלויות.</span></td><td class="ax"><span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>מדידת פניות, פגישות ועסקאות בהתאם לנתונים הזמינים.</span></td></tr>
-          <tr><td class="old"><span>העברת הפניות לעסק.</span></td><td class="ax"><span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>מערכת חכמה לניהול הפניות.</span></td></tr>
-          <tr><td class="old"><span>אופטימיזציה לפי נתוני הפרסום.</span></td><td class="ax"><span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>אופטימיזציה המבוססת גם על נתוני המכירות.</span></td></tr>
-          <tr><td class="old"><span>מודל תשלום קבוע בדרך כלל.</span></td><td class="ax"><span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>מודל תגמול המחובר לתוצאות העסקיות.</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 11 PROCESS ===== -->
-<section class="process" id="process" aria-labelledby="procH">
-  <div class="wrap">
-    <h2 class="rev" id="procH">איך הופכים את הפוטנציאל של העסק שלך למערך צמיחה?</h2>
-    <p class="lead rev">לכל עסק יש צרכים שונים, אבל העיקרון שלנו נשאר זהה: להבין לעומק, לבנות נכון, למדוד ולשפר.</p>
-    <ol class="road-list" style="list-style:none">
-      <li class="leg rev"><div><span class="when">שלב 01</span><h3>מכירים את העסק שלך לעומק</h3></div><p>לומדים את השירותים, המספרים, הרווחיות, הלקוחות ותהליך המכירה. מזהים איפה נמצאות הזדמנויות הצמיחה ואיפה העסק מאבד אותן.</p></li>
-      <li class="leg rev"><div><span class="when">שלב 02</span><h3>בונים אסטרטגיה ותשתית</h3></div><p>מפתחים את ההצעה השיווקית, המסרים, הקריאייטיב והקמפיינים, ומחברים את מערכת ה-CRM לתהליך העבודה של העסק.</p></li>
-      <li class="leg rev"><div><span class="when">שלב 03</span><h3>יוצאים לדרך</h3></div><p>מעלים את הקמפיינים, מתחילים לייצר הזדמנויות מכירה ומפעילים את מערך המענה והמעקב בהתאם לתהליך שהוגדר.</p></li>
-      <li class="leg end rev"><div><span class="when">שלב 04</span><h3>מודדים, לומדים ומשפרים</h3></div><p>בוחנים את איכות הפניות, הפגישות, הצעות המחיר והעסקאות בהתאם למידע שהעסק מספק. משתמשים בנתונים כדי לקבל החלטות טובות יותר ולהגדיל את פוטנציאל הצמיחה.</p></li>
-    </ol>
   </div>
 </section>
 
@@ -976,11 +1037,10 @@ footer nav a:hover{color:#fff}
     <div class="f-grid">
       <div class="f-story">
         <p class="first rev">אנחנו ניב גבאי ודולב הרוש, המייסדים של AXIS.</p>
-        <p class="rev">אחרי שנים בעולם השיווק, הבנו שהבעיה של הרבה עסקים היא לא בהכרח חוסר בלקוחות פוטנציאליים. הבעיה היא שאין מספיק חיבור בין השיווק, ניהול הפניות ותהליך המכירה.</p>
-        <p class="rev">במקום להקים עוד סוכנות שמנהלת קמפיינים, החלטנו לבנות משהו אחר.</p>
-        <p class="rev">שילבנו את הידע והניסיון שלנו בשיווק עם פיתוח מערכות AI, אוטומציות וטכנולוגיה, כדי לייצר לעסקים תשתית שמחברת בין כל החלקים.</p>
-        <p class="rev">אצלנו אתה עובד ישירות מול האנשים שבנו את AXIS. אנחנו מכירים את העסק שלך, מעורבים בהחלטות ומלווים את התהליך באופן אישי.</p>
-        <blockquote class="f-quote rev">אנחנו מאמינים ששותפות עסקית טובה מתחילה בזה ששני הצדדים רוצים להגיע לאותה תוצאה.</blockquote>
+        <p class="rev">אחרי שנים בעולם השיווק, הבנו שהבעיה של הרבה חברות היא לא בהכרח חוסר בפניות. הבעיה היא שאין מספיק חיבור בין השיווק, ניהול הפניות ותהליך המכירה.</p>
+        <p class="rev">לכן אנחנו משלבים חשיבה ואסטרטגיה שיווקית עם בניית מערכות, אוטומציות ומדידה, כדי לייצר תשתית שמחברת בין כל החלקים.</p>
+        <p class="rev">אצלנו אתם עובדים ישירות מול האנשים שבנו את AXIS. אנחנו מכירים את החברה שלכם, מעורבים בהחלטות ומלווים את התהליך באופן אישי.</p>
+        <blockquote class="f-quote rev">שותפות עסקית טובה מתחילה בזה ששני הצדדים רוצים להגיע לאותה תוצאה.</blockquote>
       </div>
       <div class="f-people">
         <article class="f-person rev" data-founder="niv">
@@ -997,31 +1057,30 @@ footer nav a:hover{color:#fff}
 <!-- ===== 13 FIT ===== -->
 <section class="fit" id="fit" aria-labelledby="fitH">
   <div class="wrap">
-    <h2 class="rev" id="fitH">אנחנו מחפשים עסקים טובים שרוצים להפוך לעסקים גדולים.</h2>
-    <p class="lead rev">מודל העבודה שלנו מבוסס על שותפות לטווח ארוך. לכן חשוב לנו לבחור עסקים שיש להם מוצר מוכח, יכולת מכירה ופוטנציאל צמיחה שאנחנו מאמינים בו.</p>
+    <h2 class="rev" id="fitH"><span class="l">אנחנו לא מחפשים לעבוד עם כמה שיותר עסקים.</span><span class="l dim">אנחנו מחפשים את החברות הנכונות.</span></h2>
+    <p class="lead rev">השותפות שלנו נבנית לטווח ארוך, והתגמול שלנו מחובר לעסקאות. לכן אנחנו בודקים התאמה לפני שמתחילים.</p>
     <div class="fit-grid">
       <div class="fit-card yes rev">
-        <h3>אנחנו מתאימים לך אם:</h3>
+        <span class="tag">תנאי הסף</span>
+        <h3>השותפות מתאימה לחברות עם:</h3>
         <ul>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>יש לך עסק פעיל עם מוצר או שירות מוכח.</span></li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>כל עסקה מייצרת הכנסה משמעותית לעסק.</span></li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>יש לך יכולת לטפל בהזדמנויות מכירה ולסגור עסקאות.</span></li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>יש לך יכולת לספק עבודה נוספת.</span></li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>אתה מוכן להשקיע בצמיחה.</span></li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>אתה פתוח למדידה, שקיפות ושיפור מתמשך.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>מחזור חודשי של 100,000 ₪ ומעלה.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>עסקאות מעל 30,000 ₪.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>תקציב פרסום חודשי של 7,000 ₪ ומעלה, בנפרד מהתגמול שלנו.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>מוצר או שירות מוכח עם לקוחות משלמים.</span></li>
         </ul>
       </div>
       <div class="fit-card no rev">
-        <h3>אנחנו פחות מתאימים לך אם:</h3>
+        <span class="tag">נבדוק יחד בשיחה</span>
+        <h3>מה עוד חשוב לנו:</h3>
         <ul>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span>העסק עדיין לא הוכיח יכולת מכירה.</span></li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span>אין מי שיטפל בהזדמנויות המכירה.</span></li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span>אתה מחפש פתרון זמני או תוצאות מובטחות באופן מיידי.</span></li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span>אתה לא מעוניין למדוד את התוצאות העסקיות.</span></li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span>אין לך יכולת לספק עבודה נוספת.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>יכולת מכירה וביצוע של פרויקטים נוספים.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>גורם אחראי שמטפל בפניות ובהצעות המחיר.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>נכונות לשקיפות, למדידה ולתיעוד המכירות ב-CRM.</span></li>
         </ul>
       </div>
     </div>
+    <p class="fit-note rev">חברה שעדיין לא עומדת ברף הזה יכולה להיות עסק מצוין. המודל שלנו פשוט בנוי לשלב אחר.</p>
   </div>
 </section>
 
@@ -1030,16 +1089,18 @@ footer nav a:hover{color:#fff}
   <div class="wrap">
     <h2 class="rev" id="faqH">כל מה שחשוב לדעת לפני שמתחילים.</h2>
     <div class="faq-list">
-      <details class="rev"><summary>איך אתם מרוויחים?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">מודל התגמול שלנו מבוסס על עסקאות שנסגרו בעקבות הפעילות השיווקית שלנו. תנאי התגמול, אופן ייחוס העסקאות ועלויות נוספות ככל שקיימות, מוגדרים מראש ובשקיפות.</div></details>
-      <details class="rev"><summary>אתם גם סוגרים עבורי את העסקאות?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">לא. אנחנו אחראים על מערך השיווק, התשתית הטכנולוגית, המענה האוטומטי, ניהול הפניות והאופטימיזציה. שיחות המכירה המקצועיות, הפגישות, הצעות המחיר וסגירת העסקאות מתבצעות על ידך או על ידי צוות המכירות שלך.</div></details>
-      <details class="rev"><summary>מה קורה אם נכנסים לידים לא רלוונטיים?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">אנחנו משתמשים בנתוני מערכת ה-CRM ובמשוב מצוות המכירות שלך כדי להבין אילו פניות רלוונטיות ואילו פחות, ומשפרים את המסרים, הסינון והקמפיינים בהתאם.</div></details>
-      <details class="rev"><summary>למה אני צריך את מערכת ה-CRM שלכם?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">כדי שנוכל לחבר בין נתוני הפרסום לתוצאות העסקיות, לנהל פניות בצורה מסודרת, לבצע אוטומציות ולקבל החלטות על בסיס מידע אמיתי.</div></details>
-      <details class="rev"><summary>האם סוכן ה-AI מחליף את אנשי המכירות שלי?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">לא. הסוכן נועד לסייע בשלבים המקדימים והחוזרים של התהליך, כמו מענה ראשוני, בירור צרכים, שליחת מידע ותיאום. אנשי המכירות שלך ממשיכים לנהל את שיחות המכירה המקצועיות ואת סגירת העסקאות.</div></details>
-      <details class="rev"><summary>מה קורה אם אני כבר עובד עם מערכת CRM?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">במסגרת בדיקת ההתאמה נבחן את המערכות הקיימות בעסק ואת האפשרויות הטכנולוגיות הרלוונטיות. המטרה היא לבנות תשתית שמתאימה לתהליך העבודה ולדרישות המדידה שלנו.</div></details>
-      <details class="rev"><summary>תוך כמה זמן אפשר לראות תוצאות?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">זה תלוי בתחום, בתקציב, בתהליך המכירה ובמחזור העסקה שלך. בתחילת העבודה נגדיר יחד מדדי הצלחה ריאליים לכל שלב בתהליך.</div></details>
-      <details class="rev"><summary>איך יודעים אילו עסקאות הגיעו דרככם?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">הפניות ומקורות ההגעה שלהן מתועדים במערכת. אופן ייחוס העסקאות וכללי התגמול מוגדרים ומוסכמים מראש.</div></details>
-      <details class="rev"><summary>האם כל עסק יכול לעבוד איתכם?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">לא. אנחנו מחפשים עסקים פעילים עם מוצר או שירות מוכח, פוטנציאל צמיחה ויכולת לטפל בהזדמנויות מכירה. ההתאמה נבדקת לפני תחילת העבודה.</div></details>
-      <details class="rev"><summary>מה קורה בפגישת ההתאמה?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">נכיר את העסק שלך, נבין את המספרים ואת תהליך המכירה ונבדוק האם יש בסיס לשותפות שיכולה לייצר ערך לשני הצדדים.</div></details>
+      <details class="rev"><summary>איך אתם מרוויחים?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">התגמול שלנו מחובר לעסקאות שהפעילות השיווקית שלנו מייצרת, לפי תנאי שותפות שמוסכמים מראש ובכתב. אין ריטיינר חודשי קבוע על ניהול השיווק.</div></details>
+      <details class="rev"><summary>מה משולם בנפרד מהתגמול שלכם?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">תקציב הפרסום משולם על ידכם ישירות לפלטפורמות הפרסום, והוא לא חלק מהתגמול שלנו. מערכת ה-CRM והחיבור לוואטסאפ כרוכים בדמי שימוש חודשיים נפרדים. אם יש עלויות נוספות, למשל צילום או הקמה, הן מוצגות לכם מראש ונכנסות להסכם בכתב. השיווק לא חינמי, הוא פשוט בנוי כך שנרוויח כשאתם מוכרים.</div></details>
+      <details class="rev"><summary>אתם גם סוגרים עבורנו את העסקאות?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">לא. אנחנו אחראים על האסטרטגיה, הקמפיינים, הקריאייטיב, הפאנלים, ה-CRM, המענה האוטומטי והמדידה. שיחות המכירה, הפגישות המקצועיות, הצעות המחיר והסגירה נשארות אצל הצוות שלכם.</div></details>
+      <details class="rev"><summary>איך יודעים אילו עסקאות הגיעו דרככם?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">כל פנייה נכנסת למערכת עם המקור שלה. פניות שמגיעות מהערוצים שאנחנו מפעילים נחשבות לפי כללי הייחוס שבהסכם, כולל פניות אורגניות לעמודים ולוואטסאפ שהחשיפה בקמפיינים מניעה. כללי הייחוס, כולל לקוחות קיימים, פניות שהגיעו מכמה ערוצים, ביטולים והחזרים, מוגדרים מראש בהסכם. בשביל זה חשוב שהעסקאות יתועדו במערכת.</div></details>
+      <details class="rev"><summary>למה צריך לעבוד עם CRM?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">כי בלי תיעוד אי אפשר לחבר בין הפרסום לבין העסקאות. המערכת מרכזת את הפניות, הפגישות והצעות המחיר, מפעילה את האוטומציות ומאפשרת לשפר את השיווק לפי מה שקורה בפועל.</div></details>
+      <details class="rev"><summary>מה אם אנחנו כבר עובדים עם מערכת CRM?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">בשיחת ההתאמה נבחן את המערכות שכבר קיימות אצלכם ונבנה יחד תשתית שמתאימה לתהליך העבודה שלכם ולדרישות המדידה של השותפות.</div></details>
+      <details class="rev"><summary>האוטומציה מחליפה את אנשי המכירות שלנו?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">לא. היא מטפלת בשלבים המקדימים והחוזרים: מענה ראשוני, בירור צרכים, שליחת מידע ותיאום. אנשי המכירות שלכם ממשיכים לנהל את השיחות המקצועיות ואת הסגירה.</div></details>
+      <details class="rev"><summary>מה קורה אם נכנסות פניות לא רלוונטיות?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">משתמשים בנתוני ה-CRM ובמשוב של הצוות שלכם כדי להבין אילו פניות מתאימות, ומשפרים את המסרים, הסינון והקמפיינים בהתאם.</div></details>
+      <details class="rev"><summary>תוך כמה זמן רואים תוצאות?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">זה משתנה בין תחומים, תקציבים ומחזורי מכירה, ולכן לא נבטיח מועד. בתחילת העבודה נגדיר יחד מדדים ריאליים לכל שלב בתהליך.</div></details>
+      <details class="rev"><summary>למה יש תנאי סף?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">כי התגמול שלנו מחובר לעסקאות, והמודל עובד כשיש לחברה מחזור של 100,000 ₪ ומעלה בחודש, עסקאות מעל 30,000 ₪, תקציב פרסום מ-7,000 ₪ בחודש ומוצר מוכח עם לקוחות משלמים. זה לא שיפוט של העסק, זו ההגדרה של השותפות.</div></details>
+      <details class="rev"><summary>החברה שלנו לא באחד מארבעת התחומים. אפשר לבדוק התאמה?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">כן. מלאו את השאלון ובחרו "תחום אחר". אם החברה עומדת בתנאי הסף, נבחן את ההתאמה באופן אישי ונחזור אליכם.</div></details>
+      <details class="rev"><summary>מה קורה בשיחת ההתאמה?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">שיחת וידאו של כחצי שעה. נכיר את החברה, נבין את המספרים ואת תהליך המכירה, ונבדוק אם יש בסיס לשותפות שמייצרת ערך לשני הצדדים.</div></details>
     </div>
   </div>
 </section>
@@ -1047,93 +1108,133 @@ footer nav a:hover{color:#fff}
 <!-- ===== 15 ACTION + QUESTIONNAIRE ===== -->
 <section class="check on-ink" id="check" aria-labelledby="checkH">
   <div class="wrap">
-    <h2 class="rev" id="checkH">בוא נבין כמה רחוק העסק שלך יכול להגיע.</h2>
+    <h2 class="rev" id="checkH">בדקו אם החברה שלכם מתאימה לשותפות.</h2>
   </div>
   <div class="wrap check-grid">
     <div>
-      <p class="lead rev">נתחיל בכמה שאלות קצרות, נבין את העסק שלך ונבדוק אם יש בינינו בסיס לשותפות עסקית.</p>
+      <p class="lead rev">כמה שאלות קצרות על החברה. אם יש התאמה, תוכלו לקבוע איתנו שיחת וידאו ישירות ביומן.</p>
       <ul class="check-points rev">
-        <li><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>כמה שאלות קצרות, בלי טפסים ארוכים</li>
-        <li><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg>בסוף בוחרים מועד לשיחת וידאו של כחצי שעה</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>כ-2 דקות, בלי טפסים ארוכים</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg>חברות מתאימות בוחרות מועד לשיחה של כחצי שעה</li>
         <li><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>הפרטים משמשים רק לבדיקת ההתאמה</li>
       </ul>
       <p class="short rev">בדיקת התאמה קצרה · ללא התחייבות</p>
     </div>
 
     <div class="q rev" id="q" aria-live="polite" tabindex="-1">
-      <div class="q-top"><span id="qCount">שאלה 1 מתוך 5</span><span>כ-2 דקות</span></div>
-      <div class="q-bar" role="progressbar" aria-label="התקדמות בשאלון" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" id="qProg"><i id="qBar"></i></div>
+      <div class="q-top"><span id="qCount">שאלה 1 מתוך 7</span><span>כ-2 דקות</span></div>
+      <div class="q-bar" role="progressbar" aria-label="התקדמות בשאלון" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1" id="qProg"><i id="qBar"></i></div>
 
-      <div class="q-step on" data-step="1" data-key="industry">
-        <span class="display">באיזה תחום העסק?</span>
-        <p class="hint">בחר את הקרוב ביותר.</p>
-        <div class="chips" role="group" aria-label="תחום העסק">
-          <button type="button" class="chip" aria-pressed="false">שיפוצים ובנייה</button>
-          <button type="button" class="chip" aria-pressed="false">אלומיניום ופרגולות</button>
-          <button type="button" class="chip" aria-pressed="false">מטבחים ונגרות</button>
-          <button type="button" class="chip" aria-pressed="false">אנרגיה וסולארי</button>
-          <button type="button" class="chip" aria-pressed="false">נדל"ן ויזמות</button>
+      <div class="q-step on" data-step="1">
+        <span class="display">באיזה תחום החברה?</span>
+        <p class="hint">בחרו את הקרוב ביותר.</p>
+        <div class="chips" role="group" aria-label="תחום החברה" data-key="industry">
+          <button type="button" class="chip" aria-pressed="false">אלומיניום (פרגולות, גדרות ושערים)</button>
+          <button type="button" class="chip" aria-pressed="false">מבנים יבילים</button>
+          <button type="button" class="chip" aria-pressed="false">ממ״דים</button>
+          <button type="button" class="chip" aria-pressed="false">פיתוח והקמת גינות</button>
           <button type="button" class="chip" aria-pressed="false" data-other="1">תחום אחר</button>
         </div>
         <div class="field other-field" id="otherWrap" hidden>
           <label for="fOther">איזה תחום?</label>
-          <input id="fOther" maxlength="80" autocomplete="off" placeholder="למשל: בריכות, מיזוג אוויר, ריהוט">
+          <input id="fOther" maxlength="80" autocomplete="off" placeholder="פרטו בכמה מילים">
         </div>
       </div>
 
-      <div class="q-step" data-step="2" data-key="deal">
-        <span class="display">מה העסקה הממוצעת?</span>
-        <p class="hint">הערכה מספיקה. לפני מע"מ.</p>
-        <div class="chips" role="group" aria-label="עסקה ממוצעת">
-          <button type="button" class="chip" aria-pressed="false" data-ok="0">עד 50,000 ₪</button>
-          <button type="button" class="chip" aria-pressed="false" data-ok="0">50,000-100,000 ₪</button>
-          <button type="button" class="chip" aria-pressed="false" data-ok="1">100,000-250,000 ₪</button>
+      <div class="q-step" data-step="2">
+        <span class="display">מה המחזור החודשי הממוצע?</span>
+        <p class="hint">ממוצע בחודשים האחרונים, לפני מע״מ. הערכה מספיקה.</p>
+        <div class="chips" role="group" aria-label="מחזור חודשי ממוצע" data-key="revenue">
+          <button type="button" class="chip" aria-pressed="false" data-ok="0">פחות מ-100,000 ₪</button>
+          <button type="button" class="chip" aria-pressed="false" data-ok="1">100,000 עד פחות מ-250,000 ₪</button>
+          <button type="button" class="chip" aria-pressed="false" data-ok="1">250,000 עד פחות מ-500,000 ₪</button>
+          <button type="button" class="chip" aria-pressed="false" data-ok="1">500,000 עד פחות ממיליון ₪</button>
+          <button type="button" class="chip" aria-pressed="false" data-ok="1">מיליון ₪ ומעלה</button>
+        </div>
+      </div>
+
+      <div class="q-step" data-step="3">
+        <span class="display">מה השווי הטיפוסי של פרויקט?</span>
+        <p class="hint">של הפרויקטים שתרצו לקדם בקמפיין, לא עסקת שיא חד-פעמית. לפני מע״מ.</p>
+        <div class="chips" role="group" aria-label="שווי פרויקט טיפוסי" data-key="deal">
+          <button type="button" class="chip" aria-pressed="false" data-ok="0">עד 30,000 ₪ (כולל)</button>
+          <button type="button" class="chip" aria-pressed="false" data-ok="1">מעל 30,000 ועד 50,000 ₪</button>
+          <button type="button" class="chip" aria-pressed="false" data-ok="1">מעל 50,000 ועד 100,000 ₪</button>
+          <button type="button" class="chip" aria-pressed="false" data-ok="1">מעל 100,000 ועד 250,000 ₪</button>
           <button type="button" class="chip" aria-pressed="false" data-ok="1">מעל 250,000 ₪</button>
         </div>
       </div>
 
-      <div class="q-step" data-step="3" data-key="budget">
-        <span class="display">כמה אתה משקיע בפרסום בחודש?</span>
-        <p class="hint">או כמה אתה מוכן להשקיע, אם עוד לא התחלת.</p>
-        <div class="chips" role="group" aria-label="תקציב פרסום חודשי">
-          <button type="button" class="chip" aria-pressed="false" data-ok="0">עד 3,000 ₪</button>
-          <button type="button" class="chip" aria-pressed="false" data-ok="0">3,000-7,000 ₪</button>
-          <button type="button" class="chip" aria-pressed="false" data-ok="1">7,000-15,000 ₪</button>
-          <button type="button" class="chip" aria-pressed="false" data-ok="1">מעל 15,000 ₪</button>
+      <div class="q-step" data-step="4">
+        <span class="display">מה תקציב המדיה החודשי הזמין?</span>
+        <p class="hint">תקציב לפרסום בלבד, בנפרד מהתגמול שלנו.</p>
+        <div class="chips" role="group" aria-label="תקציב מדיה חודשי" data-key="budget">
+          <button type="button" class="chip" aria-pressed="false" data-ok="0">פחות מ-7,000 ₪</button>
+          <button type="button" class="chip" aria-pressed="false" data-ok="1">7,000 עד פחות מ-15,000 ₪</button>
+          <button type="button" class="chip" aria-pressed="false" data-ok="1">15,000 עד פחות מ-30,000 ₪</button>
+          <button type="button" class="chip" aria-pressed="false" data-ok="1">30,000 ₪ ומעלה</button>
         </div>
       </div>
 
-      <div class="q-step" data-step="4" data-key="sales_owner">
-        <span class="display">מי אחראי היום על שיחות המכירה וסגירת העסקאות בעסק?</span>
-        <div class="chips" role="group" aria-label="אחריות על המכירות">
+      <div class="q-step" data-step="5">
+        <span class="display">יש לחברה לקוחות משלמים על המוצר או השירות?</span>
+        <p class="hint">כלומר, מוצר או שירות שכבר הוכיח את עצמו בשוק.</p>
+        <div class="chips" role="group" aria-label="מוצר מוכח עם לקוחות משלמים" data-key="proven">
+          <button type="button" class="chip" aria-pressed="false" data-ok="1">כן, יש לנו לקוחות משלמים</button>
+          <button type="button" class="chip" aria-pressed="false" data-ok="0">עדיין לא</button>
+        </div>
+      </div>
+
+      <div class="q-step" data-step="6">
+        <span class="display">מכירות וביצוע</span>
+        <p class="q-sub" id="qsSales">מי מטפל היום בשיחות המכירה ובסגירה?</p>
+        <div class="chips" role="group" aria-labelledby="qsSales" data-key="sales_owner">
           <button type="button" class="chip" aria-pressed="false">אני באופן אישי</button>
           <button type="button" class="chip" aria-pressed="false">יש לי איש מכירות</button>
           <button type="button" class="chip" aria-pressed="false">יש לי צוות מכירות</button>
           <button type="button" class="chip" aria-pressed="false">אין כרגע תהליך מכירה מסודר</button>
         </div>
+        <p class="q-sub" id="qsCap">החברה יכולה לקלוט עוד פרויקטים בחודשים הקרובים?</p>
+        <div class="chips" role="group" aria-labelledby="qsCap" data-key="capacity">
+          <button type="button" class="chip" aria-pressed="false">כן, יש מקום לעוד פרויקטים</button>
+          <button type="button" class="chip" aria-pressed="false">כן, עם היערכות קצרה</button>
+          <button type="button" class="chip" aria-pressed="false">כרגע אנחנו בתפוסה מלאה</button>
+        </div>
       </div>
 
-      <form class="q-step" data-step="5" id="qForm" novalidate>
-        <span class="display">איך נחזור אליך?</span>
-        <p class="hint">אחרי זה - בחירת מועד לשיחה.</p>
+      <form class="q-step" data-step="7" id="qForm" novalidate>
+        <span class="display">איך נחזור אליכם?</span>
+        <p class="hint">אם יש התאמה, בשלב הבא תבחרו מועד לשיחה.</p>
         <div class="field"><label for="fName">שם מלא</label><input id="fName" name="name" autocomplete="name" required></div>
         <div class="field"><label for="fPhone">טלפון</label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right" required></div>
-        <div class="field"><label for="fBiz">שם העסק</label><input id="fBiz" name="business" autocomplete="organization"></div>
+        <div class="field"><label for="fBiz">שם החברה</label><input id="fBiz" name="business" autocomplete="organization" required></div>
+        <div class="field"><label for="fSite">אתר החברה <span class="dim">(לא חובה)</span></label><input id="fSite" name="site_url" type="url" inputmode="url" autocomplete="url" dir="ltr" style="text-align:right" placeholder="www.example.co.il"></div>
         <div class="hp" aria-hidden="true"><label>אתר<input tabindex="-1" autocomplete="off" name="website" id="fHp"></label></div>
+        <label class="consent" id="consentWrap"><input type="checkbox" id="fConsent" required><span>אני מאשר/ת ש-AXIS תיצור איתי קשר בנוגע לפנייה. <a href="https://crm.axisdigital.co.il/privacy" target="_blank" rel="noopener">מדיניות פרטיות</a></span></label>
         <div class="err" id="qErr" role="alert"></div>
-        <p class="privacy-note">השליחה מאשרת שניצור איתך קשר בנוגע לפנייה. <a href="https://crm.axisdigital.co.il/privacy" target="_blank" rel="noopener">מדיניות פרטיות</a></p>
       </form>
 
       <div class="q-step result" data-step="ok">
-        <span class="display">מעולה. בוא נקבע שיחה.</span>
-        <p>בחר מועד לשיחת וידאו של כחצי שעה. הקישור יישלח אליך עם האישור.</p>
-        <p class="warn" id="qWarn" hidden>לא הצלחנו לשמור את הפרטים אצלנו בגלל תקלה זמנית. אפשר לקבוע את השיחה כאן כרגיל.</p>
+        <span class="display">יש התאמה. בואו נקבע שיחה.</span>
+        <p>בחרו מועד לשיחת וידאו של כחצי שעה. הקישור יישלח אליכם עם האישור.</p>
+        <p class="warn" id="qWarn" hidden>לא הצלחנו לשמור את הפרטים אצלנו בגלל תקלה זמנית. כדי שלא תפספסו, אפשר לקבוע את השיחה כאן כרגיל.</p>
         <div id="bookingSlot"></div>
       </div>
 
+      <div class="q-step result" data-step="review">
+        <span class="display">תודה. קיבלנו את הפרטים.</span>
+        <p>החברה שלכם עומדת בתנאי הסף, והתחום שלה לא בין ארבעת התחומים שאנחנו מתמחים בהם. נבחן את ההתאמה באופן אישי ונחזור אליכם.</p>
+      </div>
+
+      <div class="q-step result" data-step="fail">
+        <span class="display">משהו השתבש בשליחה.</span>
+        <p>לא הצלחנו לשמור את הפרטים בגלל תקלה זמנית, והם לא נשמרו אצלנו. אפשר לנסות שוב בעוד כמה דקות.</p>
+        <button type="button" class="btn btn-ink retry" id="qRetry">לנסות שוב<svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+      </div>
+
       <div class="q-step result" data-step="no">
-        <span class="display">תודה. כרגע זה פחות מתאים.</span>
-        <p>שותפות על עסקאות עובדת הכי טוב בעסקאות של מאה אלף ₪ ומעלה ובתקציב פרסום מ-7,000 ₪. הפרטים שלך אצלנו, ואם משהו ישתנה - נשמח לדבר.</p>
+        <span class="display">תודה על ההתעניינות.</span>
+        <p>כרגע מודל השותפות שלנו מיועד לחברות עם מחזור חודשי של 100,000 ₪ ומעלה, עסקאות מעל 30,000 ₪ ותקציב פרסום חודשי החל מ-7,000 ₪, שלהן מוצר או שירות מוכח. נשמח לשוחח בעתיד אם התנאים ישתנו.</p>
       </div>
 
       <div class="q-nav" id="qNav">
@@ -1153,7 +1254,7 @@ footer nav a:hover{color:#fff}
     <div class="foot">
       <a class="logo" href="#top" aria-label="AXIS digital agency - לראש העמוד"><span class="lw"><svg class="la" viewBox="0 0 80 88" aria-hidden="true"><path d="M0 88 31 0h18l31 88H62L40 22 18 88z"/><rect x="18" y="48" width="44" height="12"/></svg>XIS</span><span class="ls">digital agency</span></a>
       <nav aria-label="ניווט תחתון">
-        <a href="#method">הפתרון שלנו</a>
+        <a href="#method">שיטת העבודה</a>
         <a href="#tech">הטכנולוגיה</a>
         <a href="#model">מודל השותפות</a>
         <a href="#team">מי אנחנו</a>
@@ -1174,10 +1275,30 @@ const CONFIG = {
   BOOKING_URL: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ12NYa2o_hCyCZBmswoB53S8WxR6iA7rqMya0abYX3AJD7W3HtZC5g4WueV5s0OtuM0_XzLwNLk?gv=true&hl=iw',
   CRM_FORM_KEY: 'e8otuGWkf4j8BgKhsbw6INxT',   // טופס "שאלון התאמה - אתר הסוכנות" בחשבון אקסיס
   CRM_API: 'https://crm.axisdigital.co.il/api/public/forms/',
-  /* מקרי בוחן — רק אחרי אימות ואישור הלקוח. ריק = מקטע 08 והקישור בתפריט מוסתרים.
-     { name, industry, title, challenge, insight, solution, change,
+  /* סינון בשאלון (אפיון 12/2026): true = רק מי שעומד בכל ארבעת תנאי הסף מגיע ליומן.
+     false = כולם מגיעים ליומן (המצב מ-15/12). ההתאמה נרשמת ב-CRM בשדה 'התאמה' בכל מקרה. */
+  FILTER: true,
+  /* "תחום אחר" שעומד בתנאי הסף: 'review' = בדיקה ידנית בלי יומן, 'book' = מגיע ליומן כמו ארבעת התחומים */
+  OTHER_INDUSTRY: 'review',
+  /* מקרי בוחן. מוצג באתר רק מה שמסומן approved:true (אחרי אישור ניב/דולב והלקוח).
+     approved:false מוצג רק בתצוגת אישור: ?preview=1
+     { approved, name, industry, title, challenge, insight, solution, change,
        stats:[{n:'', l:''}], image:'', video:'', alt:'', quote:{text:'', who:''} } */
-  CASES: [],
+  CASES: [
+    { approved: true, name: 'LAYHER', industry: 'פיגומים גרמניים ותשתיות בנייה',
+      title: 'איכות גרמנית במקום מלחמת מחירים',
+      challenge: 'כניסה לשוק תחרותי מול מתחרים מוכרים ומבוססים, וחלקם מציעים פתרונות זולים יותר.',
+      insight: 'השאלה הראשונה הייתה איזה לקוח באמת משתלם: בעל מקצוע שרוכש פריט או שניים, או חברת בנייה שמנהלת כמה פרויקטים במקביל ויכולה להפוך ללקוח קבוע.',
+      solution: 'פנייה לקבלנים שיודעים להעריך איכות גרמנית, ליווי הנדסי, זמינות ומעטפת מקצועית, במקום להתחרות רק על מחיר.',
+      change: '',
+      stats: [{ n: 'כ-2.2 מיליון ₪', l: 'מחזור מכירות בתוך פחות משנה של עבודה משותפת' }] },
+    { approved: true, name: 'CONTAIN', industry: 'מבנים יבילים',
+      title: 'מסע שמקדם מתעניינים לאולם התצוגה',
+      challenge: 'לייצר תהליך שמקדם מתעניינים רלוונטיים להיכרות עם המוצר ולביקור באולם התצוגה.',
+      insight: '',
+      solution: 'עמוד נחיתה אחד שמדבר לכמה קהלים שונים, עם הצעת כניסה של בדיקת היתכנות לבנייה ומסלול שמוביל לפגישה.',
+      change: '', stats: [] },
+  ],
   /* המייסדים — תמונות אמיתיות בלבד (לא AI). שדה ריק לא מוצג. */
   FOUNDERS: {
     shared: '', sharedAlt: 'ניב גבאי ודולב הרוש, המייסדים של AXIS',
@@ -1189,6 +1310,10 @@ const CONFIG = {
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* תצוגת אישור: ?preview=1 מציג תוכן שממתין לאישור (מספרי התגמול, מקרי בוחן) עם סימון */
+const PREVIEW = new URLSearchParams(location.search).get('preview') === '1';
+if (PREVIEW) document.documentElement.classList.add('preview');
 
 /* analytics hook (Pixel/GA4 יתחברו כאן) */
 function track(name, data){ try{ if (window.fbq) fbq('trackCustom', name, data||{}); if (window.gtag) gtag('event', name, data||{}); }catch(e){} }
@@ -1284,12 +1409,13 @@ tabs.forEach((t, i) => {
 });
 
 /* 08 מקרי בוחן — נבנה רק מחומר מאושר */
-if (CONFIG.CASES.length){
-  $('#cases').innerHTML = CONFIG.CASES.map(c => {
+const CASES = CONFIG.CASES.filter(c => c.approved || PREVIEW);
+if (CASES.length){
+  $('#cases').innerHTML = CASES.map(c => {
     const row = (k, v) => v ? '<div><dt>'+k+'</dt><dd>'+esc(v)+'</dd></div>' : '';
     const stats = (c.stats||[]).filter(s => s.n).map(s => '<div><b>'+esc(s.n)+'</b><small>'+esc(s.l)+'</small></div>').join('');
     const media = c.video ? '<video src="'+esc(c.video)+'" controls playsinline preload="metadata"></video>' : c.image ? '<img src="'+esc(c.image)+'" alt="'+esc(c.alt||c.name)+'" loading="lazy">' : '';
-    return '<article class="case rev"><div class="case-body"><div class="case-meta">'+esc([c.name, c.industry].filter(Boolean).join(' · '))+'</div><h3>'+esc(c.title)+'</h3><dl>'
+    return '<article class="case rev"'+(c.approved ? '' : ' data-pending')+'><div class="case-body"><div class="case-meta">'+esc([c.name, c.industry].filter(Boolean).join(' · '))+'</div><h3>'+esc(c.title)+'</h3><dl>'
       + row('האתגר', c.challenge) + row('מה זיהינו', c.insight) + row('הפתרון שבנינו', c.solution) + row('מה השתנה', c.change) + '</dl>'
       + (stats ? '<div class="case-stats">'+stats+'</div>' : '') + '</div>'
       + (media ? '<div class="case-media">'+media+'</div>' : '')
@@ -1325,12 +1451,15 @@ if (CONFIG.CASES.length){
 $$('a[href="#check"]').forEach(a => a.addEventListener('click', () => { const s = a.closest('section,header,.mcta'); track('cta_click', {from: s ? (s.id || s.className.split(' ')[0]) : ''}); }));
 $('#mStart')?.addEventListener('click', e => { e.preventDefault(); $('#q').scrollIntoView({behavior:'smooth', block:'start'}); setTimeout(() => $('#q').focus({preventScroll:true}), 400); });
 
-/* ===== questionnaire ===== */
+/* ===== questionnaire (אפיון 12/2026) =====
+   שלב = .q-step, ובתוכו קבוצה אחת או יותר של .chips[data-key]. השלב מוכן כשכל הקבוצות נענו.
+   התאמה אוטומטית: מחזור >= 100,000 · פרויקט טיפוסי > 30,000 · תקציב >= 7,000 · לקוחות משלמים.
+   הספים מקודדים ב-data-ok על כל כפתור (1 = עובר). "תחום אחר" לפי CONFIG.OTHER_INDUSTRY. */
 const q = $('#q');
-const steps = ['1','2','3','4','5'];
+const steps = ['1','2','3','4','5','6','7'];
 const LAST = steps.length - 1;
 const answers = {};
-let cur = 0, sending = false;
+let cur = 0, sending = false, failCount = 0, leadTracked = false;
 const nextBtn = $('#qNext'), backBtn = $('#qBack');
 const stepEl = s => q.querySelector('[data-step="'+s+'"]');
 const nextLabel = t => t + '<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>';
@@ -1346,6 +1475,7 @@ function show(s){
     backBtn.classList.toggle('show', i > 0);
     nextBtn.innerHTML = nextLabel(i === LAST ? 'שליחה' : 'המשך');
     nextBtn.disabled = i < LAST ? !stepReady(s) : false;
+    $('#qNav').style.display = '';
   } else {
     $('#qCount').textContent = 'סיימנו';
     $('#qBar').style.width = '100%';
@@ -1354,30 +1484,31 @@ function show(s){
   }
 }
 
-q.querySelectorAll('.chips').forEach(group => {
+q.querySelectorAll('.chips[data-key]').forEach(group => {
   group.addEventListener('click', e => {
     const chip = e.target.closest('.chip'); if (!chip) return;
     group.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'));
-    const step = chip.closest('.q-step');
-    answers[step.dataset.key] = chip.textContent.trim();
-    if (chip.dataset.ok !== undefined) answers[step.dataset.key + 'Ok'] = chip.dataset.ok === '1';
-    if (step.dataset.key === 'industry'){
+    const key = group.dataset.key, step = chip.closest('.q-step');
+    answers[key] = chip.textContent.trim();
+    if (chip.dataset.ok !== undefined) answers[key + 'Ok'] = chip.dataset.ok === '1';
+    if (key === 'industry'){
       const isOther = chip.dataset.other === '1';
       answers.otherPicked = isOther;
       otherWrap.hidden = !isOther;
       if (isOther){ nextBtn.disabled = !stepReady('1'); setTimeout(() => otherInput.focus(), 50); return; }
     }
-    nextBtn.disabled = false;
-    setTimeout(() => { if (steps[cur] === step.dataset.step) go(1); }, 260);
+    const ready = stepReady(step.dataset.step);
+    nextBtn.disabled = !ready;
+    if (ready) setTimeout(() => { if (steps[cur] === step.dataset.step) go(1); }, 260);
   });
 });
 
 /* "תחום אחר" - שדה כתיבה חופשית */
 const otherWrap = $('#otherWrap'), otherInput = $('#fOther');
 function stepReady(s){
-  const key = stepEl(s).dataset.key;
-  if (!answers[key]) return false;
-  if (key === 'industry' && answers.otherPicked) return (answers.industryOther || '').length >= 2;
+  const groups = $$('.chips[data-key]', stepEl(s));
+  if (!groups.every(g => answers[g.dataset.key])) return false;
+  if (s === '1' && answers.otherPicked) return (answers.industryOther || '').length >= 2;
   return true;
 }
 otherInput.addEventListener('input', () => { answers.industryOther = otherInput.value.trim(); if (steps[cur] === '1') nextBtn.disabled = !stepReady('1'); });
@@ -1392,42 +1523,74 @@ function go(dir){
 nextBtn.addEventListener('click', () => go(1));
 backBtn.addEventListener('click', () => go(-1));
 $('#qForm').addEventListener('submit', e => { e.preventDefault(); submit(); });
+$('#qRetry').addEventListener('click', () => { show(steps[LAST]); submit(); });
+
+/* ההחלטה: 'ok' (יומן) · 'review' (תחום אחר, בדיקה ידנית) · 'no' (לא עומד בתנאי הסף) */
+function decide(){
+  const meets = !!(answers.revenueOk && answers.dealOk && answers.budgetOk && answers.provenOk);
+  if (!CONFIG.FILTER) return { meets, outcome: 'ok' };
+  if (!meets) return { meets, outcome: 'no' };
+  if (answers.otherPicked && CONFIG.OTHER_INDUSTRY !== 'book') return { meets, outcome: 'review' };
+  return { meets, outcome: 'ok' };
+}
 
 async function submit(){
   if (sending) return;                       // מונע שליחה כפולה
   const err = $('#qErr');
-  const name = $('#fName'), phone = $('#fPhone');
-  name.removeAttribute('aria-invalid'); phone.removeAttribute('aria-invalid'); err.textContent = '';
+  const name = $('#fName'), phone = $('#fPhone'), biz = $('#fBiz'), consent = $('#fConsent');
+  [name, phone, biz].forEach(el => el.removeAttribute('aria-invalid')); $('#consentWrap').removeAttribute('aria-invalid'); err.textContent = '';
   if (name.value.trim().length < 2){ name.setAttribute('aria-invalid','true'); err.textContent = 'נא למלא שם מלא'; name.focus(); return; }
   const digits = phone.value.replace(/\D/g,'');
   if (digits.length < 9 || digits.length > 12){ phone.setAttribute('aria-invalid','true'); err.textContent = 'מספר הטלפון לא נראה תקין'; phone.focus(); return; }
+  if (biz.value.trim().length < 2){ biz.setAttribute('aria-invalid','true'); err.textContent = 'נא למלא את שם החברה'; biz.focus(); return; }
+  if (!consent.checked){ $('#consentWrap').setAttribute('aria-invalid','true'); err.textContent = 'נא לאשר יצירת קשר'; consent.focus(); return; }
 
   sending = true;
-  const qualified = !!(answers.dealOk && answers.budgetOk);
+  const { meets, outcome } = decide();
   nextBtn.classList.add('busy'); nextBtn.textContent = 'שולח...'; backBtn.classList.remove('show');
   let saved = true;
-  try { await sendToCrm({ name:name.value.trim(), phone:phone.value.trim(), business:$('#fBiz').value.trim(), qualified }); }
-  catch(e){ saved = false; console.warn('[AXIS] CRM submit failed', e); track('lead_save_error'); }
-  track('Lead', { qualified });
-  // בינתיים בלי סינון (ניב 15/12): כולם ממשיכים ליומן. ההתאמה עדיין נרשמת ב-CRM בשדה 'התאמה'.
-  const FILTER = false;
-  if (qualified || !FILTER){ renderBooking(); $('#qWarn').hidden = saved; show('ok'); $('#check').classList.add('booking-on'); } else { show('no'); }
+  try { await sendToCrm({ name:name.value.trim(), phone:phone.value.trim(), business:biz.value.trim(), site:$('#fSite').value.trim(), meets, outcome }); }
+  catch(e){ saved = false; failCount++; console.warn('[AXIS] CRM submit failed', e); track('lead_save_error', {attempt: failCount}); }
+  sending = false; nextBtn.classList.remove('busy');
+
+  /* תקלה בשמירה: לא אומרים שהפרטים נשמרו, ולא פותחים יומן למי שלא עומד בתנאים.
+     מתאים - מקבל יומן עם הודעה כנה (גוגל יומן אוסף את הטלפון שלו).
+     לא מתאים - הודעת אי-ההתאמה הרגילה (היא לא טוענת ששמרנו).
+     בדיקה ידנית - בלי שמירה אין מה לבדוק, אז מציעים לנסות שוב. */
+  if (!saved && outcome === 'review'){ show('fail'); return; }
+  if (!leadTracked){ leadTracked = true; track('Lead', { qualified: meets, outcome }); }
+  if (outcome === 'ok'){ renderBooking(saved); $('#qWarn').hidden = saved; show('ok'); $('#check').classList.add('booking-on'); }
+  else show(outcome);
   q.scrollIntoView({behavior:'smooth', block:'center'});
 }
 
-/* שליחה ל-AXIS CRM: לפי מפתח השדה, ולפי מילה בתווית כגיבוי */
+/* שליחה ל-AXIS CRM: לפי מפתח השדה, ולפי מילה בתווית כגיבוי.
+   שדה select מקבל רק ערך שמופיע באפשרויות שלו בטופס ה-CRM, לכן כל התשובות נשלחות גם כסיכום טקסט
+   (שדה summary) - כך שום תשובה לא הולכת לאיבוד גם אם אפשרות בטופס ה-CRM לא עודכנה. */
 let formCfg = null;
 async function sendToCrm(p){
   if (!CONFIG.CRM_FORM_KEY) { console.info('[AXIS] CRM_FORM_KEY ריק - הליד לא נשלח', p, answers); return; }
   const base = CONFIG.CRM_API + encodeURIComponent(CONFIG.CRM_FORM_KEY);
   if (!formCfg) formCfg = await fetch(base).then(r => r.ok ? r.json() : null);
-  const fields = (formCfg && formCfg.fields) || [];
-  const byKey = { industry: answers.industry, industry_other: answers.otherPicked ? answers.industryOther : '',
-    deal: answers.deal, budget: answers.budget, sales_owner: answers.sales_owner,
-    business: p.business, fit: p.qualified ? 'מתאים' : 'לא מתאים' };
+  if (!formCfg) throw new Error('CRM form config unavailable');
+  const fields = formCfg.fields || [];
+  const fit = p.outcome === 'review' ? 'בדיקה ידנית' : p.meets ? 'מתאים' : 'לא מתאים';
+  const industry = answers.otherPicked ? 'תחום אחר' : answers.industry;
+  const summary = [
+    ['תחום', answers.otherPicked ? 'אחר: ' + (answers.industryOther || '') : answers.industry],
+    ['מחזור חודשי', answers.revenue], ['פרויקט טיפוסי', answers.deal], ['תקציב מדיה', answers.budget],
+    ['לקוחות משלמים', answers.proven], ['מכירות', answers.sales_owner], ['קיבולת', answers.capacity],
+    ['אתר', p.site], ['התאמה', fit]
+  ].filter(([, v]) => v).map(([k, v]) => k + ': ' + v).join(' | ');
+  const byKey = { industry, industry_other: answers.otherPicked ? answers.industryOther : '',
+    revenue: answers.revenue, deal: answers.deal, budget: answers.budget, proven: answers.proven,
+    sales_owner: answers.sales_owner, capacity: answers.capacity,
+    business: p.business, site_url: p.site, fit, summary };
   const byLabel = [
-    [/תחום \(אחר\)|איזה תחום/, byKey.industry_other], [/אחראי|מכירות/, byKey.sales_owner], [/תחום/, byKey.industry], [/עסקה/, byKey.deal], [/תקציב/, byKey.budget],
-    [/שם העסק/, byKey.business], [/התאמה|מתאים/, byKey.fit]
+    [/תחום \(אחר\)|איזה תחום/, byKey.industry_other], [/מחזור/, byKey.revenue], [/לקוחות משלמים|מוכח/, byKey.proven],
+    [/לקלוט|קיבולת|ביצוע/, byKey.capacity], [/אחראי|מכירות/, byKey.sales_owner], [/תחום/, byKey.industry],
+    [/עסקה|פרויקט/, byKey.deal], [/תקציב/, byKey.budget], [/אתר/, byKey.site_url],
+    [/שם העסק|שם החברה/, byKey.business], [/התאמה|מתאים/, byKey.fit], [/סיכום|תשובות/, byKey.summary]
   ];
   const values = {};
   for (const f of fields){
@@ -1436,8 +1599,13 @@ async function sendToCrm(p){
     let v = byKey[f.key];
     if (v === undefined) { const hit = byLabel.find(([re]) => re.test(f.label || '')); v = hit && hit[1]; }
     if (!v) continue;
-    if (f.options && f.options.length && !f.options.includes(v)) continue;
+    if (f.options && f.options.length && !f.options.includes(v)) { console.warn('[AXIS] ערך שלא קיים בטופס ה-CRM', f.key, v); continue; }
     values[f.key] = v;
+  }
+  /* טופס CRM ישן בלי שדה summary: הסיכום נכנס לשדה הטקסט 'תחום (אחר)', כדי שאף תשובה לא תלך לאיבוד */
+  if (!fields.some(f => f.key === 'summary')){
+    const t = fields.find(f => f.key === 'industry_other' && (f.type === 'text' || f.type === 'textarea'));
+    if (t) values[t.key] = ((values[t.key] ? values[t.key] + ' | ' : '') + summary).slice(0, 2000);
   }
   const params = Object.fromEntries(new URLSearchParams(location.search));
   const res = await fetch(base + '/submit', { method:'POST', headers:{'Content-Type':'application/json'},
@@ -1445,12 +1613,13 @@ async function sendToCrm(p){
   if (!res.ok) throw new Error('CRM ' + res.status);
 }
 
-function renderBooking(){
+function renderBooking(saved){
   const slot = $('#bookingSlot');
   if (CONFIG.BOOKING_URL){
     slot.innerHTML = '<div class="booking"><iframe src="'+CONFIG.BOOKING_URL+'" title="תיאום שיחת וידאו" loading="lazy"></iframe></div>';
   } else {
-    slot.innerHTML = '<div class="booking-fallback"><span class="dot-ico"><svg class="ico"><use href="#i-phone"/></svg></span><span><b>הפרטים אצלנו.</b><br>נחזור אליך תוך יום עסקים לתיאום השיחה.</span></div>';
+    slot.innerHTML = '<div class="booking-fallback"><span class="dot-ico"><svg class="ico"><use href="#i-phone"/></svg></span><span>'
+      + (saved ? '<b>הפרטים אצלנו.</b><br>נחזור אליכם לתיאום השיחה.' : '<b>לא הצלחנו לשמור את הפרטים.</b><br>נסו שוב בעוד כמה דקות.') + '</span></div>';
   }
 }
 </script>
