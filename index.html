@@ -1562,7 +1562,9 @@ async function submit(){
      לא מתאים - הודעת אי-ההתאמה הרגילה (היא לא טוענת ששמרנו).
      בדיקה ידנית - בלי שמירה אין מה לבדוק, אז מציעים לנסות שוב. */
   if (!saved && outcome === 'review'){ show('fail'); return; }
-  if (!leadTracked){ leadTracked = true; track('Lead', { qualified: meets, outcome }, leadEventId); }
+  /* למטא מדווחים "ליד" רק על מי שעומד בתנאי הסף, כדי שהקמפיין ילמד להביא עוד כאלה.
+     מי שלא עומד נשמר ב-CRM כרגיל (countAsLead שם למעלה עוצר את הסיגנל גם משם). */
+  if (!leadTracked){ leadTracked = true; if (meets) track('Lead', { qualified: meets, outcome }, leadEventId); else track('LeadNotFit', { outcome }); }
   if (outcome === 'ok'){ renderBooking(saved, ticket); $('#qWarn').hidden = saved; show('ok'); $('#check').classList.add('booking-on'); }
   else show(outcome);
   q.scrollIntoView({behavior:'smooth', block:'center'});
@@ -1610,7 +1612,7 @@ async function sendToCrm(p){
   }
   const params = Object.fromEntries(new URLSearchParams(location.search));
   const res = await fetch(base + '/submit', { method:'POST', headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({ values, website: $('#fHp').value, context:{ pageUrl: location.href, params, eventId: leadEventId } }) });
+    body: JSON.stringify({ values, website: $('#fHp').value, context:{ pageUrl: location.href, params, eventId: leadEventId, countAsLead: p.meets } }) });
   if (!res.ok) throw new Error('CRM ' + res.status);
   const out = await res.json().catch(() => ({}));
   return (out.booking && out.booking.ticket) || null;   // כרטיס אישי לקביעת שעה, רק למי שהשאיר פרטים עכשיו
