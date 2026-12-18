@@ -432,6 +432,20 @@ html:not(.has-vsl) .vsl-only{display:none!important}
 .booking iframe{width:100%;height:780px;border:0;display:block}
 .booking-fallback{padding:24px;display:flex;gap:16px;align-items:flex-start;background:var(--paper);border-radius:18px;font-size:16.5px;color:var(--text-2)}
 .booking-fallback b{color:var(--ink)}
+/* בחירת מועד (השעות הפנויות מגיעות מה-CRM) */
+.pick{display:grid;gap:22px}
+.pick h4{font-size:15.5px;font-weight:600;color:var(--text-2);margin-bottom:10px}
+.pick-days,.pick-times{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.pick .chip{padding:12px 6px;text-align:center;font-size:16px;line-height:1.3;border-radius:14px}
+.pick-days .chip small{display:block;font-size:13.5px;font-weight:400;opacity:.75}
+.pick-times .chip{font-family:var(--f-num)}
+.pick .field{margin:0}
+.pick .btn{justify-self:start}
+.pick-done{padding:24px;background:var(--paper);border-radius:18px}
+.pick-done b{display:block;font-size:22px;color:var(--ink);margin-bottom:6px}
+.result .pick-done p{margin:0 0 6px;font-size:16.5px}
+.pick-done a{color:var(--bronze);font-weight:600}
+@media (max-width:560px){.pick-days,.pick-times{grid-template-columns:repeat(3,1fr)}}
 @media (min-width:1001px){
   .check.booking-on .wrap{max-width:1500px}
   .check.booking-on .check-grid{grid-template-columns:.55fr 1.45fr;gap:48px}
@@ -1246,9 +1260,11 @@ footer nav a:hover{color:#fff}
 const CONFIG = {
   VSL_URL: 'video/axis-vsl.mp4',        // סרטון ההיכרות: YouTube/Vimeo embed או קובץ mp4. ריק = מקטע 04 מוסתר
   VSL_POSTER: 'img/founders/vsl-poster.webp',   // פוסטר: ניב ודולב באולפן
+  /* גיבוי בלבד: מוצג אם ה-CRM לא מחזיר שעות פנויות. פגישה שנקבעת שם לא מזיזה את הכרטיס ב-CRM */
   BOOKING_URL: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ12NYa2o_hCyCZBmswoB53S8WxR6iA7rqMya0abYX3AJD7W3HtZC5g4WueV5s0OtuM0_XzLwNLk?gv=true&hl=iw',
   CRM_FORM_KEY: 'e8otuGWkf4j8BgKhsbw6INxT',   // טופס "שאלון התאמה - אתר הסוכנות" בחשבון אקסיס
   CRM_API: 'https://crm.axisdigital.co.il/api/public/forms/',
+  META_PIXEL: '2150174475780242',   // AXIS Digital pixel. נטען רק בדומיין החי, לא בתצוגות מקומיות
   /* סינון בשאלון (אפיון 12/2026): true = רק מי שעומד בתנאי הסף (שווי פרויקט ותקציב מדיה) מגיע ליומן.
      false = כולם מגיעים ליומן (המצב מ-15/12). ההתאמה נרשמת ב-CRM בשדה 'התאמה' בכל מקרה. */
   FILTER: true,
@@ -1289,8 +1305,21 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp
 const PREVIEW = new URLSearchParams(location.search).get('preview') === '1';
 if (PREVIEW) document.documentElement.classList.add('preview');
 
-/* analytics hook (Pixel/GA4 יתחברו כאן) */
-function track(name, data){ try{ if (window.fbq) fbq('trackCustom', name, data||{}); if (window.gtag) gtag('event', name, data||{}); }catch(e){} }
+/* Meta Pixel */
+if (CONFIG.META_PIXEL && !PREVIEW && ['axisdigital.co.il', 'www.axisdigital.co.il'].includes(location.hostname)){
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', CONFIG.META_PIXEL);
+  fbq('track', 'PageView');
+}
+/* Lead הוא אירוע סטנדרטי של מטא, ולכן קמפיין יכול למטב עליו. ה-eventID נשלח גם ל-CRM,
+   כדי שהפיקסל והסיגנל מה-CRM ייספרו כליד אחד. כל השאר אירועים מותאמים. */
+function track(name, data, eventId){ try{
+  if (window.fbq){
+    if (name === 'Lead') fbq('track', 'Lead', data||{}, eventId ? {eventID: eventId} : {});
+    else fbq('trackCustom', name, data||{});
+  }
+  if (window.gtag) gtag('event', name, data||{});
+}catch(e){} }
 
 /* header + mobile menu */
 const hdr = $('#hdr'), menuBtn = $('#menuBtn');
@@ -1434,6 +1463,7 @@ const steps = ['1','2','3','4','5'];
 const LAST = steps.length - 1;
 const answers = {};
 let cur = 0, sending = false, failCount = 0, leadTracked = false;
+const leadEventId = 'lead-' + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2) + '-axis');
 const nextBtn = $('#qNext'), backBtn = $('#qBack');
 const stepEl = s => q.querySelector('[data-step="'+s+'"]');
 const nextLabel = t => t + '<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>';
@@ -1522,8 +1552,8 @@ async function submit(){
   sending = true;
   const { meets, outcome } = decide();
   nextBtn.classList.add('busy'); nextBtn.textContent = 'שולח...'; backBtn.classList.remove('show');
-  let saved = true;
-  try { await sendToCrm({ name:name.value.trim(), phone:phone.value.trim(), business:biz.value.trim(), site:$('#fSite').value.trim(), meets, outcome }); }
+  let saved = true, ticket = null;
+  try { ticket = await sendToCrm({ name:name.value.trim(), phone:phone.value.trim(), business:biz.value.trim(), site:$('#fSite').value.trim(), meets, outcome }); }
   catch(e){ saved = false; failCount++; console.warn('[AXIS] CRM submit failed', e); track('lead_save_error', {attempt: failCount}); }
   sending = false; nextBtn.classList.remove('busy');
 
@@ -1532,8 +1562,8 @@ async function submit(){
      לא מתאים - הודעת אי-ההתאמה הרגילה (היא לא טוענת ששמרנו).
      בדיקה ידנית - בלי שמירה אין מה לבדוק, אז מציעים לנסות שוב. */
   if (!saved && outcome === 'review'){ show('fail'); return; }
-  if (!leadTracked){ leadTracked = true; track('Lead', { qualified: meets, outcome }); }
-  if (outcome === 'ok'){ renderBooking(saved); $('#qWarn').hidden = saved; show('ok'); $('#check').classList.add('booking-on'); }
+  if (!leadTracked){ leadTracked = true; track('Lead', { qualified: meets, outcome }, leadEventId); }
+  if (outcome === 'ok'){ renderBooking(saved, ticket); $('#qWarn').hidden = saved; show('ok'); $('#check').classList.add('booking-on'); }
   else show(outcome);
   q.scrollIntoView({behavior:'smooth', block:'center'});
 }
@@ -1580,11 +1610,84 @@ async function sendToCrm(p){
   }
   const params = Object.fromEntries(new URLSearchParams(location.search));
   const res = await fetch(base + '/submit', { method:'POST', headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({ values, website: $('#fHp').value, context:{ pageUrl: location.href, params } }) });
+    body: JSON.stringify({ values, website: $('#fHp').value, context:{ pageUrl: location.href, params, eventId: leadEventId } }) });
   if (!res.ok) throw new Error('CRM ' + res.status);
+  const out = await res.json().catch(() => ({}));
+  return (out.booking && out.booking.ticket) || null;   // כרטיס אישי לקביעת שעה, רק למי שהשאיר פרטים עכשיו
 }
 
-function renderBooking(saved){
+/* בחירת מועד: השעות הפנויות והקביעה עוברות דרך ה-CRM, ולכן הפגישה נכנסת ליומן,
+   הכרטיס עובר ל"נקבעה פגישה" והזימון עם קישור Google Meet יוצא מיד. */
+const TZ = 'Asia/Jerusalem';
+const fmt = o => { const f = new Intl.DateTimeFormat('he-IL', { timeZone: TZ, ...o }); return iso => f.format(new Date(iso)); };
+const dayKey = fmt({ year:'numeric', month:'2-digit', day:'2-digit' }), dayName = fmt({ weekday:'long' }),
+      dayShort = fmt({ day:'numeric', month:'numeric' }), hour = fmt({ hour:'2-digit', minute:'2-digit', hour12:false });
+const formApi = path => CONFIG.CRM_API + encodeURIComponent(CONFIG.CRM_FORM_KEY) + path;
+const loadSlots = () => fetch(formApi('/slots')).then(r => r.ok ? r.json() : null).then(d => (d && d.slots) || []);
+
+async function renderBooking(saved, ticket){
+  const slot = $('#bookingSlot');
+  if (!ticket) return renderGoogleBooking(saved);
+  slot.innerHTML = '<div class="booking-fallback" role="status">טוען שעות פנויות...</div>';
+  let slots = [];
+  try { slots = await loadSlots(); } catch(e){ console.warn('[AXIS] slots failed', e); }
+  if (!slots.length) return renderGoogleBooking(saved);
+
+  let day = '', time = '', busy = false;
+  slot.innerHTML = '<div class="pick">'
+    + '<div><h4 id="pkD">באיזה יום נוח לכם?</h4><div class="pick-days" role="group" aria-labelledby="pkD"></div></div>'
+    + '<div><h4 id="pkT">באיזו שעה?</h4><div class="pick-times" role="group" aria-labelledby="pkT"></div></div>'
+    + '<div class="field"><label for="pkMail">לאיזה מייל לשלוח את הזימון וקישור ה-Google Meet?</label><input id="pkMail" type="email" inputmode="email" autocomplete="email" dir="ltr" style="text-align:right" required></div>'
+    + '<div class="err" id="pkErr" role="alert"></div>'
+    + '<button type="button" class="btn btn-ink" id="pkGo">קביעת השיחה</button></div>';
+  const days = $('.pick-days', slot), times = $('.pick-times', slot), err = $('#pkErr'), btn = $('#pkGo'), mail = $('#pkMail');
+  const draw = () => {
+    const byDay = new Map();
+    slots.forEach(s => { const k = dayKey(s); if (byDay.has(k)) byDay.get(k).push(s); else byDay.set(k, [s]); });
+    if (!byDay.has(day)) day = byDay.keys().next().value;
+    if (!byDay.get(day).includes(time)) time = '';
+    days.innerHTML = Array.from(byDay).slice(0, 10).map(([k, list]) => '<button type="button" class="chip" data-day="'+esc(k)+'" aria-pressed="'+(k === day)+'">'+esc(dayName(list[0]))+'<small>'+esc(dayShort(list[0]))+'</small></button>').join('');
+    times.innerHTML = byDay.get(day).map(s => '<button type="button" class="chip" data-time="'+esc(s)+'" aria-pressed="'+(s === time)+'">'+esc(hour(s))+'</button>').join('');
+  };
+  draw();
+  days.addEventListener('click', e => { const b = e.target.closest('[data-day]'); if (b && !busy){ day = b.dataset.day; draw(); $('[data-day="'+day+'"]', days).focus(); } });
+  times.addEventListener('click', e => { const b = e.target.closest('[data-time]'); if (b && !busy){ time = b.dataset.time; err.textContent = ''; $$('.chip', times).forEach(c => c.setAttribute('aria-pressed', c === b)); } });
+  mail.addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); btn.click(); } });
+  btn.addEventListener('click', async () => {
+    if (busy) return;
+    err.textContent = ''; mail.removeAttribute('aria-invalid');
+    if (!time){ err.textContent = 'נא לבחור שעה'; return; }
+    const email = mail.value.trim();
+    if (!mail.checkValidity() || !email.split('@')[1]?.includes('.')){ mail.setAttribute('aria-invalid','true'); err.textContent = 'נא למלא כתובת מייל תקינה'; mail.focus(); return; }
+    busy = true; btn.classList.add('busy'); btn.textContent = 'קובע...';
+    try {
+      const res = await fetch(formApi('/book'), { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ ticket, startAt: time, email }) });
+      const out = await res.json().catch(() => ({}));
+      if (res.ok){ renderBooked(out, email); track('BookingConfirmed'); return; }
+      err.textContent = out.error || 'לא הצלחנו לקבוע את השיחה. נסו שוב.';
+      if (res.status === 409){
+        const fresh = await loadSlots().catch(() => []);
+        if (!fresh.length) return renderGoogleBooking(saved);
+        slots = fresh; time = ''; draw();
+      }
+    } catch(e){ err.textContent = 'אין חיבור לרשת כרגע. נסו שוב.'; }
+    finally { busy = false; btn.classList.remove('busy'); btn.textContent = 'קביעת השיחה'; }
+  });
+}
+
+function renderBooked(b, email){
+  const step = stepEl('ok');
+  $('.display', step).textContent = b.alreadyBooked ? 'כבר קבועה לכם שיחה.' : 'השיחה נקבעה.';
+  $('p', step).hidden = true;
+  /* קישור Meet חוזר רק כשגוגל באמת פתח את האירוע ושלח זימון. בלעדיו לא מבטיחים שנשלח. */
+  $('#bookingSlot').innerHTML = '<div class="pick-done" role="status"><b>'
+    + esc(dayName(b.startAt))+', '+esc(dayShort(b.startAt))+' בשעה '+esc(hour(b.startAt))+'</b>'
+    + (!b.meetUrl ? '<p>נשלח לכם את הקישור לשיחה לפני המועד.</p>'
+      : (b.alreadyBooked ? '' : '<p>הזימון נשלח ל-<span dir="ltr">'+esc(email)+'</span></p>')
+        + '<p><a href="'+esc(b.meetUrl)+'" target="_blank" rel="noopener">קישור ל-Google Meet</a></p>') + '</div>';
+}
+
+function renderGoogleBooking(saved){
   const slot = $('#bookingSlot');
   if (CONFIG.BOOKING_URL){
     slot.innerHTML = '<div class="booking"><iframe src="'+CONFIG.BOOKING_URL+'" title="תיאום שיחת וידאו" loading="lazy"></iframe></div>';
