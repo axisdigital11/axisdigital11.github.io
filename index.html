@@ -1122,8 +1122,8 @@ footer nav a:hover{color:#fff}
     </div>
 
     <div class="q rev" id="q" aria-live="polite" tabindex="-1">
-      <div class="q-top"><span id="qCount">שאלה 1 מתוך 7</span><span>כ-2 דקות</span></div>
-      <div class="q-bar" role="progressbar" aria-label="התקדמות בשאלון" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1" id="qProg"><i id="qBar"></i></div>
+      <div class="q-top"><span id="qCount">שאלה 1 מתוך 5</span><span>כ-2 דקות</span></div>
+      <div class="q-bar" role="progressbar" aria-label="התקדמות בשאלון" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" id="qProg"><i id="qBar"></i></div>
 
       <div class="q-step on" data-step="1">
         <span class="display">באיזה תחום החברה?</span>
@@ -1145,70 +1145,44 @@ footer nav a:hover{color:#fff}
         <span class="display">מה המחזור החודשי הממוצע?</span>
         <p class="hint">ממוצע בחודשים האחרונים, לפני מע״מ. הערכה מספיקה.</p>
         <div class="chips" role="group" aria-label="מחזור חודשי ממוצע" data-key="revenue">
-          <button type="button" class="chip" aria-pressed="false" data-ok="0">פחות מ-100,000 ₪</button>
-          <button type="button" class="chip" aria-pressed="false" data-ok="1">100,000 עד פחות מ-250,000 ₪</button>
-          <button type="button" class="chip" aria-pressed="false" data-ok="1">250,000 עד פחות מ-500,000 ₪</button>
-          <button type="button" class="chip" aria-pressed="false" data-ok="1">500,000 עד פחות ממיליון ₪</button>
-          <button type="button" class="chip" aria-pressed="false" data-ok="1">מיליון ₪ ומעלה</button>
+          <button type="button" class="chip" aria-pressed="false" data-ok="1">100,000₪ ומעלה</button>
+          <button type="button" class="chip" aria-pressed="false" data-ok="1">בין 100,000₪ - 250,000₪</button>
+          <button type="button" class="chip" aria-pressed="false" data-ok="1">בין 250,000₪ - 500,000₪</button>
+          <button type="button" class="chip" aria-pressed="false" data-ok="1">בין 500,000₪ - 1,000,000₪</button>
+          <button type="button" class="chip" aria-pressed="false" data-ok="1">1,000,000₪ ומעלה</button>
         </div>
       </div>
 
       <div class="q-step" data-step="3">
-        <span class="display">מה השווי הטיפוסי של פרויקט?</span>
+        <span class="display">מה השווי הממוצע של פרויקט?</span>
         <p class="hint">של הפרויקטים שתרצו לקדם בקמפיין, לא עסקת שיא חד-פעמית. לפני מע״מ.</p>
-        <div class="chips" role="group" aria-label="שווי פרויקט טיפוסי" data-key="deal">
-          <button type="button" class="chip" aria-pressed="false" data-ok="0">עד 30,000 ₪ (כולל)</button>
-          <button type="button" class="chip" aria-pressed="false" data-ok="1">מעל 30,000 ועד 50,000 ₪</button>
-          <button type="button" class="chip" aria-pressed="false" data-ok="1">מעל 50,000 ועד 100,000 ₪</button>
-          <button type="button" class="chip" aria-pressed="false" data-ok="1">מעל 100,000 ועד 250,000 ₪</button>
-          <button type="button" class="chip" aria-pressed="false" data-ok="1">מעל 250,000 ₪</button>
+        <div class="chips" role="group" aria-label="שווי ממוצע של פרויקט" data-key="deal">
+          <button type="button" class="chip" aria-pressed="false" data-ok="0">עד 30,000₪</button>
+          <button type="button" class="chip" aria-pressed="false" data-ok="1">בין 30,000₪-50,000₪</button>
+          <button type="button" class="chip" aria-pressed="false" data-ok="1">בין 50,000₪-100,000₪</button>
+          <button type="button" class="chip" aria-pressed="false" data-ok="1">בין 100,000₪-250,000₪</button>
+          <button type="button" class="chip" aria-pressed="false" data-ok="1">250,000₪ ומעלה</button>
         </div>
       </div>
 
       <div class="q-step" data-step="4">
-        <span class="display">מה תקציב המדיה החודשי הזמין?</span>
+        <span class="display">מה תקציב המדיה החודשי?</span>
         <p class="hint">תקציב לפרסום בלבד, בנפרד מהתגמול שלנו.</p>
         <div class="chips" role="group" aria-label="תקציב מדיה חודשי" data-key="budget">
-          <button type="button" class="chip" aria-pressed="false" data-ok="0">פחות מ-7,000 ₪</button>
-          <button type="button" class="chip" aria-pressed="false" data-ok="1">7,000 עד פחות מ-15,000 ₪</button>
-          <button type="button" class="chip" aria-pressed="false" data-ok="1">15,000 עד פחות מ-30,000 ₪</button>
-          <button type="button" class="chip" aria-pressed="false" data-ok="1">30,000 ₪ ומעלה</button>
+          <button type="button" class="chip" aria-pressed="false" data-ok="0">עד 7,000₪</button>
+          <button type="button" class="chip" aria-pressed="false" data-ok="1">7,000₪-15,000₪</button>
+          <button type="button" class="chip" aria-pressed="false" data-ok="1">15,000₪-30,000₪</button>
+          <button type="button" class="chip" aria-pressed="false" data-ok="1">30,000₪ ומעלה</button>
         </div>
       </div>
 
-      <div class="q-step" data-step="5">
-        <span class="display">יש לחברה לקוחות משלמים על המוצר או השירות?</span>
-        <p class="hint">כלומר, מוצר או שירות שכבר הוכיח את עצמו בשוק.</p>
-        <div class="chips" role="group" aria-label="מוצר מוכח עם לקוחות משלמים" data-key="proven">
-          <button type="button" class="chip" aria-pressed="false" data-ok="1">כן, יש לנו לקוחות משלמים</button>
-          <button type="button" class="chip" aria-pressed="false" data-ok="0">עדיין לא</button>
-        </div>
-      </div>
-
-      <div class="q-step" data-step="6">
-        <span class="display">מכירות וביצוע</span>
-        <p class="q-sub" id="qsSales">מי מטפל היום בשיחות המכירה ובסגירה?</p>
-        <div class="chips" role="group" aria-labelledby="qsSales" data-key="sales_owner">
-          <button type="button" class="chip" aria-pressed="false">אני באופן אישי</button>
-          <button type="button" class="chip" aria-pressed="false">יש לי איש מכירות</button>
-          <button type="button" class="chip" aria-pressed="false">יש לי צוות מכירות</button>
-          <button type="button" class="chip" aria-pressed="false">אין כרגע תהליך מכירה מסודר</button>
-        </div>
-        <p class="q-sub" id="qsCap">החברה יכולה לקלוט עוד פרויקטים בחודשים הקרובים?</p>
-        <div class="chips" role="group" aria-labelledby="qsCap" data-key="capacity">
-          <button type="button" class="chip" aria-pressed="false">כן, יש מקום לעוד פרויקטים</button>
-          <button type="button" class="chip" aria-pressed="false">כן, עם היערכות קצרה</button>
-          <button type="button" class="chip" aria-pressed="false">כרגע אנחנו בתפוסה מלאה</button>
-        </div>
-      </div>
-
-      <form class="q-step" data-step="7" id="qForm" novalidate>
+      <form class="q-step" data-step="5" id="qForm" novalidate>
         <span class="display">איך נחזור אליכם?</span>
         <p class="hint">אם יש התאמה, בשלב הבא תבחרו מועד לשיחה.</p>
         <div class="field"><label for="fName">שם מלא</label><input id="fName" name="name" autocomplete="name" required></div>
         <div class="field"><label for="fPhone">טלפון</label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right" required></div>
         <div class="field"><label for="fBiz">שם החברה</label><input id="fBiz" name="business" autocomplete="organization" required></div>
-        <div class="field"><label for="fSite">אתר החברה <span class="dim">(לא חובה)</span></label><input id="fSite" name="site_url" type="url" inputmode="url" autocomplete="url" dir="ltr" style="text-align:right" placeholder="www.example.co.il"></div>
+        <div class="field"><label for="fSite">אתר החברה (במידה ויש)</label><input id="fSite" name="site_url" type="url" inputmode="url" autocomplete="url" dir="ltr" style="text-align:right" placeholder="www.example.co.il"></div>
         <div class="hp" aria-hidden="true"><label>אתר<input tabindex="-1" autocomplete="off" name="website" id="fHp"></label></div>
         <label class="consent" id="consentWrap"><input type="checkbox" id="fConsent" required><span>אני מאשר/ת ש-AXIS תיצור איתי קשר בנוגע לפנייה. <a href="https://crm.axisdigital.co.il/privacy" target="_blank" rel="noopener">מדיניות פרטיות</a></span></label>
         <div class="err" id="qErr" role="alert"></div>
@@ -1275,7 +1249,7 @@ const CONFIG = {
   BOOKING_URL: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ12NYa2o_hCyCZBmswoB53S8WxR6iA7rqMya0abYX3AJD7W3HtZC5g4WueV5s0OtuM0_XzLwNLk?gv=true&hl=iw',
   CRM_FORM_KEY: 'e8otuGWkf4j8BgKhsbw6INxT',   // טופס "שאלון התאמה - אתר הסוכנות" בחשבון אקסיס
   CRM_API: 'https://crm.axisdigital.co.il/api/public/forms/',
-  /* סינון בשאלון (אפיון 12/2026): true = רק מי שעומד בכל ארבעת תנאי הסף מגיע ליומן.
+  /* סינון בשאלון (אפיון 12/2026): true = רק מי שעומד בתנאי הסף (שווי פרויקט ותקציב מדיה) מגיע ליומן.
      false = כולם מגיעים ליומן (המצב מ-15/12). ההתאמה נרשמת ב-CRM בשדה 'התאמה' בכל מקרה. */
   FILTER: true,
   /* "תחום אחר" שעומד בתנאי הסף: 'review' = בדיקה ידנית בלי יומן, 'book' = מגיע ליומן כמו ארבעת התחומים */
@@ -1453,10 +1427,10 @@ $('#mStart')?.addEventListener('click', e => { e.preventDefault(); $('#q').scrol
 
 /* ===== questionnaire (אפיון 12/2026) =====
    שלב = .q-step, ובתוכו קבוצה אחת או יותר של .chips[data-key]. השלב מוכן כשכל הקבוצות נענו.
-   התאמה אוטומטית: מחזור >= 100,000 · פרויקט טיפוסי > 30,000 · תקציב >= 7,000 · לקוחות משלמים.
+   התאמה אוטומטית: שווי פרויקט מעל 30,000 · תקציב מדיה מ-7,000. כל תשובות המחזור עוברות (12/2026).
    הספים מקודדים ב-data-ok על כל כפתור (1 = עובר). "תחום אחר" לפי CONFIG.OTHER_INDUSTRY. */
 const q = $('#q');
-const steps = ['1','2','3','4','5','6','7'];
+const steps = ['1','2','3','4','5'];
 const LAST = steps.length - 1;
 const answers = {};
 let cur = 0, sending = false, failCount = 0, leadTracked = false;
@@ -1527,7 +1501,7 @@ $('#qRetry').addEventListener('click', () => { show(steps[LAST]); submit(); });
 
 /* ההחלטה: 'ok' (יומן) · 'review' (תחום אחר, בדיקה ידנית) · 'no' (לא עומד בתנאי הסף) */
 function decide(){
-  const meets = !!(answers.revenueOk && answers.dealOk && answers.budgetOk && answers.provenOk);
+  const meets = !!(answers.revenueOk && answers.dealOk && answers.budgetOk);
   if (!CONFIG.FILTER) return { meets, outcome: 'ok' };
   if (!meets) return { meets, outcome: 'no' };
   if (answers.otherPicked && CONFIG.OTHER_INDUSTRY !== 'book') return { meets, outcome: 'review' };
@@ -1578,17 +1552,14 @@ async function sendToCrm(p){
   const industry = answers.otherPicked ? 'תחום אחר' : answers.industry;
   const summary = [
     ['תחום', answers.otherPicked ? 'אחר: ' + (answers.industryOther || '') : answers.industry],
-    ['מחזור חודשי', answers.revenue], ['פרויקט טיפוסי', answers.deal], ['תקציב מדיה', answers.budget],
-    ['לקוחות משלמים', answers.proven], ['מכירות', answers.sales_owner], ['קיבולת', answers.capacity],
+    ['מחזור חודשי', answers.revenue], ['שווי ממוצע של פרויקט', answers.deal], ['תקציב מדיה', answers.budget],
     ['אתר', p.site], ['התאמה', fit]
-  ].filter(([, v]) => v).map(([k, v]) => k + ': ' + v).join(' | ');
+  ].filter(([, v]) => v).map(([k, v]) => k + ': ' + v).join('\n');
   const byKey = { industry, industry_other: answers.otherPicked ? answers.industryOther : '',
-    revenue: answers.revenue, deal: answers.deal, budget: answers.budget, proven: answers.proven,
-    sales_owner: answers.sales_owner, capacity: answers.capacity,
+    revenue: answers.revenue, deal: answers.deal, budget: answers.budget,
     business: p.business, site_url: p.site, fit, summary };
   const byLabel = [
-    [/תחום \(אחר\)|איזה תחום/, byKey.industry_other], [/מחזור/, byKey.revenue], [/לקוחות משלמים|מוכח/, byKey.proven],
-    [/לקלוט|קיבולת|ביצוע/, byKey.capacity], [/אחראי|מכירות/, byKey.sales_owner], [/תחום/, byKey.industry],
+    [/תחום \(אחר\)|איזה תחום/, byKey.industry_other], [/מחזור/, byKey.revenue], [/תחום/, byKey.industry],
     [/עסקה|פרויקט/, byKey.deal], [/תקציב/, byKey.budget], [/אתר/, byKey.site_url],
     [/שם העסק|שם החברה/, byKey.business], [/התאמה|מתאים/, byKey.fit], [/סיכום|תשובות/, byKey.summary]
   ];
@@ -1605,7 +1576,7 @@ async function sendToCrm(p){
   /* טופס CRM ישן בלי שדה summary: הסיכום נכנס לשדה הטקסט 'תחום (אחר)', כדי שאף תשובה לא תלך לאיבוד */
   if (!fields.some(f => f.key === 'summary')){
     const t = fields.find(f => f.key === 'industry_other' && (f.type === 'text' || f.type === 'textarea'));
-    if (t) values[t.key] = ((values[t.key] ? values[t.key] + ' | ' : '') + summary).slice(0, 2000);
+    if (t) values[t.key] = ((values[t.key] ? values[t.key] + '\n' : '') + summary).slice(0, 2000);
   }
   const params = Object.fromEntries(new URLSearchParams(location.search));
   const res = await fetch(base + '/submit', { method:'POST', headers:{'Content-Type':'application/json'},
