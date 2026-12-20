@@ -282,7 +282,7 @@ html:not(.has-vsl) .vsl-only{display:none!important}
 .q{background:var(--card);color:var(--ink);border-radius:28px;padding:40px 38px 36px;box-shadow:0 40px 80px -40px rgba(0,0,0,.6);display:flex;flex-direction:column}
 .q-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:17px;color:var(--text-3)}
 .q-bar{height:4px;background:var(--paper-2);border-radius:4px;overflow:hidden;margin-bottom:34px}
-.q-bar i{display:block;height:100%;width:16.66%;background:var(--bronze);border-radius:4px;transition:width .5s var(--ease)}
+.q-bar i{display:block;height:100%;width:14.28%;background:var(--bronze);border-radius:4px;transition:width .5s var(--ease)}
 .q-step{display:none;flex:1;flex-direction:column}
 .q-step.on{display:flex;animation:rise .5s var(--ease)}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -499,7 +499,7 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
 }
 @media (max-width:720px){
   .q-top{font-size:14.5px}.q-step .hint{font-size:15.5px}.chip{font-size:16.5px}.field label,.consent{font-size:15px}.field input{font-size:17px}
-  .err,.q-back{font-size:15px}.result p{font-size:16.5px}.pick h4{font-size:16px}.pick .chip{font-size:16px}.pick-days .chip small{font-size:14px}
+  .err,.q-back{font-size:15px}.result p{font-size:16.5px}.pick-done{padding:20px}.pick-done b{font-size:19px}.pick h4{font-size:16px}.pick .chip{font-size:16px}.pick-days .chip small{font-size:14px}
 }
 
 /* הסרטון בפתיח. במובייל/טאבלט: כותרת, סרטון, כפתורים */
@@ -761,8 +761,8 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
     </div>
 
     <div class="q" id="q" aria-live="polite" tabindex="-1">
-      <div class="q-top"><span id="qCount">שאלה 1 מתוך 6</span><span>כ-2 דקות</span></div>
-      <div class="q-bar" role="progressbar" aria-label="התקדמות בשאלון" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" id="qProg"><i id="qBar"></i></div>
+      <div class="q-top"><span id="qCount">שלב 1 מתוך 7</span><span>כ-2 דקות</span></div>
+      <div class="q-bar" role="progressbar" aria-label="התקדמות בשאלון" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1" id="qProg"><i id="qBar"></i></div>
 
       <div class="q-step on" data-step="1">
         <span class="display">באיזה תחום החברה?</span>
@@ -824,13 +824,19 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
         </div>
       </div>
 
-      <form class="q-step" data-step="6" id="qForm" novalidate>
-        <span class="display">איך נחזור אליכם?</span>
-        <p class="hint">בשלב הבא תבחרו מועד לשיחה.</p>
+      <div class="q-step" data-step="time">
+        <span class="display">מתי נוח לכם לדבר?</span>
+        <p class="hint">שיחת וידאו של כחצי שעה ב-Google Meet.</p>
+        <div class="err" id="pkErr" role="alert"></div>
+        <div id="pick"></div>
+      </div>
+
+      <form class="q-step" data-step="details" id="qForm" novalidate>
+        <span class="display" id="dTitle">למי לשלוח את הזימון?</span>
+        <p class="hint" id="dHint"></p>
         <div class="field"><label for="fName">שם מלא</label><input id="fName" name="name" autocomplete="name" required></div>
         <div class="field"><label for="fPhone">טלפון</label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right" required></div>
-        <div class="field"><label for="fBiz">שם החברה</label><input id="fBiz" name="business" autocomplete="organization" required></div>
-        <div class="field"><label for="fSite">אתר החברה (במידה ויש)</label><input id="fSite" name="site_url" type="url" inputmode="url" autocomplete="url" dir="ltr" style="text-align:right" placeholder="www.example.co.il"></div>
+        <div class="field"><label for="fMail">מייל</label><input id="fMail" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" style="text-align:right" required></div>
         <div class="hp" aria-hidden="true"><label>אתר<input tabindex="-1" autocomplete="off" name="website" id="fHp"></label></div>
         <label class="consent" id="consentWrap"><input type="checkbox" id="fConsent" required><span>אני מאשר/ת ש-AXIS תיצור איתי קשר בנוגע לפנייה. <a href="https://crm.axisdigital.co.il/privacy" target="_blank" rel="noopener">מדיניות פרטיות</a></span></label>
         <div class="err" id="qErr" role="alert"></div>
@@ -1060,10 +1066,10 @@ $$('a[href="#check"]').forEach(a => a.addEventListener('click', () => { const s 
    כל תשובות המחזור עוברות, לפי החלטת ניב מ-18/12/2026. הספים מקודדים ב-data-ok על כל כפתור (1 = עובר).
    data-crm = השם של אותה תשובה בטופס ה-CRM (אותם טווחים, באתר הניסוח בלי חפיפה). "תחום אחר" לפי CONFIG.OTHER_INDUSTRY. */
 const q = $('#q');
-const steps = ['1','2','3','4','5','6'];
+const steps = ['1','2','3','4','5','time','details'];   // העסק, מועד לשיחה, ורק בסוף פרטים אישיים (ניב, 20/12/2026)
 const LAST = steps.length - 1;
 const answers = {};
-let cur = 0, sending = false, failCount = 0, leadTracked = false, quizStarted = false;
+let cur = 0, sending = false, ticket = null, leadSaved = false, slots = [], slotDay = '', slotTime = '', noTime = false, failCount = 0, leadTracked = false, quizStarted = false;
 const leadEventId = 'lead-' + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2) + '-axis');
 const nextBtn = $('#qNext'), backBtn = $('#qBack');
 const stepEl = s => q.querySelector('[data-step="'+s+'"]');
@@ -1074,11 +1080,11 @@ function show(s){
   const i = steps.indexOf(s);
   if (i >= 0){
     cur = i;
-    $('#qCount').textContent = 'שאלה '+(i+1)+' מתוך '+steps.length;
+    $('#qCount').textContent = 'שלב '+(i+1)+' מתוך '+steps.length;
     $('#qBar').style.width = ((i+1)/steps.length*100)+'%';
     $('#qProg').setAttribute('aria-valuenow', i+1);
-    backBtn.classList.toggle('show', i > 0);
-    nextBtn.innerHTML = nextLabel(i === LAST ? 'שליחה' : 'המשך');
+    backBtn.classList.toggle('show', i > 0 && !leadSaved);
+    nextBtn.innerHTML = nextLabel(s === 'details' ? (slotTime ? 'קביעת השיחה' : 'שליחה') : leadSaved ? 'קביעת השיחה' : 'המשך');
     nextBtn.disabled = i < LAST ? !stepReady(s) : false;
     $('#qNav').style.display = '';
   } else {
@@ -1115,6 +1121,7 @@ const otherWrap = $('#otherWrap'), otherInput = $('#fOther');
 function stepReady(s){
   const groups = $$('.chips[data-key]', stepEl(s));
   if (!groups.every(g => answers[g.dataset.key])) return false;
+  if (s === 'time') return !!slotTime;
   if (s === '1' && answers.otherPicked) return (answers.industryOther || '').length >= 2;
   return true;
 }
@@ -1122,15 +1129,29 @@ otherInput.addEventListener('input', () => { answers.industryOther = otherInput.
 otherInput.addEventListener('keydown', e => { if (e.key === 'Enter' && stepReady('1')) { e.preventDefault(); go(1); } });
 
 function go(dir){
-  if (dir > 0 && cur === LAST) return submit();
-  const n = Math.min(Math.max(cur + dir, 0), LAST);
-  show(steps[n]);
-  if (n === LAST) setTimeout(() => { if (!$('.q-step.on').contains(document.activeElement)) $('#fName').focus({preventScroll:true}); }, 300);  // לא חוטפים את הסמן ממי שכבר מקליד
+  const s = steps[cur];
+  if (dir > 0 && (s === 'details' || (s === 'time' && leadSaved))) return submit();
+  let n = Math.min(Math.max(cur + dir, 0), LAST);
+  /* בלי בחירת מועד: כשהסינון דלוק והתשובות לא עוברות, או בחזרה אחורה כשלא היו שעות */
+  if (steps[n] === 'time' && (decide().outcome !== 'ok' || (dir < 0 && noTime))) n += dir;
+  if (steps[n] === '5') getSlots();          // מתחילים לטעון שעות מראש, כדי שלא יחכו
+  if (steps[n] === 'time') return openTime();
+  if (steps[n] === 'details') return openDetails();
+  show(steps[n]); keepCard();
+}
+function openDetails(){
+  const when = decide().outcome === 'ok' ? slotTime : '';
+  if (!when) slotTime = '';
+  $('#dTitle').textContent = when ? 'למי לשלוח את הזימון?' : 'איך נחזור אליכם?';
+  $('#dHint').textContent = when ? 'השיחה: ' + whenText(when) : 'נשתמש בפרטים רק כדי לתאם את השיחה.';
+  show('details'); keepCard();
+  setTimeout(() => { if (!$('.q-step.on').contains(document.activeElement)) $('#fName').focus({preventScroll:true}); }, 300);  // לא חוטפים את הסמן ממי שכבר מקליד
 }
 nextBtn.addEventListener('click', () => go(1));
 backBtn.addEventListener('click', () => go(-1));
 $('#qForm').addEventListener('submit', e => { e.preventDefault(); submit(); });
-$('#qRetry').addEventListener('click', () => { show(steps[LAST]); submit(); });
+$('#qForm').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.field input')){ e.preventDefault(); submit(); } });
+$('#qRetry').addEventListener('click', () => { show('details'); submit(); });
 
 /* ההחלטה: 'ok' (יומן) · 'review' (תחום אחר, בדיקה ידנית) · 'no' (לא עומד בתנאי הסף) */
 function decide(){
@@ -1148,35 +1169,52 @@ function bringCard(){
   window.scrollBy({top: r.top - top, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
 }
 
+/* מעבר בין שלבים: גוללים רק אם ראש הכרטיס יצא מהמסך */
+function keepCard(){ const t = q.getBoundingClientRect().top; if (t < 70 || t > innerHeight * .6) bringCard(); }
+
 async function submit(){
   if (sending) return;                       // מונע שליחה כפולה
   const err = $('#qErr');
-  const name = $('#fName'), phone = $('#fPhone'), biz = $('#fBiz'), consent = $('#fConsent');
-  [name, phone, biz].forEach(el => el.removeAttribute('aria-invalid')); $('#consentWrap').removeAttribute('aria-invalid'); err.textContent = '';
+  const name = $('#fName'), phone = $('#fPhone'), mail = $('#fMail'), consent = $('#fConsent');
+  [name, phone, mail].forEach(el => el.removeAttribute('aria-invalid')); $('#consentWrap').removeAttribute('aria-invalid'); err.textContent = ''; $('#pkErr').textContent = '';
   if (name.value.trim().length < 2){ name.setAttribute('aria-invalid','true'); err.textContent = 'נא למלא שם מלא'; name.focus(); return; }
   const digits = phone.value.replace(/\D/g,'');
   if (digits.length < 9 || digits.length > 12){ phone.setAttribute('aria-invalid','true'); err.textContent = 'מספר הטלפון לא נראה תקין'; phone.focus(); return; }
-  if (biz.value.trim().length < 2){ biz.setAttribute('aria-invalid','true'); err.textContent = 'נא למלא את שם החברה'; biz.focus(); return; }
+  const email = mail.value.trim();
+  if (!mail.checkValidity() || !email.split('@')[1]?.includes('.')){ mail.setAttribute('aria-invalid','true'); err.textContent = 'נא למלא כתובת מייל תקינה'; mail.focus(); return; }
   if (!consent.checked){ $('#consentWrap').setAttribute('aria-invalid','true'); err.textContent = 'נא לאשר יצירת קשר'; consent.focus(); return; }
 
   sending = true;
-  const { meets, outcome } = decide();
-  nextBtn.classList.add('busy'); nextBtn.textContent = 'שולח...'; backBtn.classList.remove('show');
-  let saved = true, ticket = null;
-  try { ticket = await sendToCrm({ name:name.value.trim(), phone:phone.value.trim(), business:biz.value.trim(), site:$('#fSite').value.trim(), meets, outcome }); }
-  catch(e){ saved = false; failCount++; console.warn('[AXIS] CRM submit failed', e); track('lead_save_error', {attempt: failCount}); }
-  sending = false; nextBtn.classList.remove('busy');
+  const { meets, outcome } = decide(), when = outcome === 'ok' ? slotTime : '';
+  nextBtn.classList.add('busy'); nextBtn.textContent = when ? 'קובע...' : 'שולח...'; backBtn.classList.remove('show');
 
-  /* תקלה בשמירה: לא אומרים שהפרטים נשמרו ולא פותחים יומן, אלא מציעים לנסות שוב (התשובות נשמרות בטופס).
-     מי שלא עומד בתנאי הסף מקבל את ההודעה הרגילה, שלא טוענת ששמרנו. */
-  if (!saved && outcome !== 'no'){ show('fail'); bringCard(); return; }
+  /* קודם הליד נשמר ב-CRM, ומיד אחריו נקבעת הפגישה עם הכרטיס שחזר. ליד שכבר נשמר לא נשלח פעם שנייה. */
+  if (!leadSaved){
+    try { ticket = await sendToCrm({ name:name.value.trim(), phone:phone.value.trim(), email, when, meets, outcome }); leadSaved = true; }
+    catch(e){ failCount++; console.warn('[AXIS] CRM submit failed', e); track('lead_save_error', {attempt: failCount}); }
+  }
+  /* תקלה בשמירה: לא אומרים שהפרטים נשמרו, אלא מציעים לנסות שוב (התשובות והמועד נשמרים בטופס).
+     מי שלא עומד בתנאי הסף (כשהסינון דלוק) מקבל את ההודעה הרגילה, שלא טוענת ששמרנו. */
+  if (!leadSaved && outcome !== 'no'){ done(); show('fail'); bringCard(); return; }
   /* למטא מדווחים "ליד" רק על מי שעומד בתנאי הסף, כדי שהקמפיין ילמד להביא עוד כאלה.
      מי שלא עומד נשמר ב-CRM כרגיל (countAsLead שם למעלה עוצר את הסיגנל גם משם). */
   if (!leadTracked){ leadTracked = true; if (meets) track('Lead', { qualified: meets, outcome }, leadEventId); else track('LeadNotFit', { outcome }); }
-  if (outcome === 'ok'){ renderBooking(ticket); show('ok'); $('#check').classList.add('booking-on'); }
-  else show(outcome);
-  bringCard();
+  if (outcome !== 'ok'){ done(); show(outcome); bringCard(); return; }
+  if (!ticket || !when){ done(); renderGoogleBooking(); return; }
+
+  let res = null, out = {};
+  try {
+    res = await fetch(formApi('/book'), { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ ticket, startAt: when, email }) });
+    out = await res.json().catch(() => ({}));
+  } catch(e){ console.warn('[AXIS] booking failed', e); }
+  done();
+  if (res && res.ok){ renderBooked(out, email); track('BookingConfirmed'); return; }
+  if (res && res.status === 409){ slotTime = ''; openTime(true, out.error || 'השעה הזאת נתפסה בינתיים. בחרו שעה אחרת.'); return; }
+  if (res && res.status === 403){ ticket = null; leadSaved = false; }   // הכרטיס פג: הלחיצה הבאה שולחת מחדש
+  const at = steps[cur]; show(at);
+  $(at === 'time' ? '#pkErr' : '#qErr').textContent = 'הפרטים נשמרו, אבל קביעת השיחה לא הושלמה. נסו ללחוץ שוב.';
 }
+function done(){ sending = false; nextBtn.classList.remove('busy'); }
 
 /* שליחה ל-AXIS CRM: לפי מפתח השדה, ולפי מילה בתווית כגיבוי.
    שדה select מקבל רק ערך שמופיע באפשרויות שלו בטופס ה-CRM, לכן כל התשובות נשלחות גם כסיכום טקסט
@@ -1193,20 +1231,21 @@ async function sendToCrm(p){
   const summary = [
     ['תחום', answers.otherPicked ? 'אחר: ' + (answers.industryOther || '') : answers.industry],
     ['מחזור חודשי', answers.revenue], ['שווי ממוצע של פרויקט', answers.deal], ['תקציב מדיה', answers.budget], ['מוצר או שירות מוכח', answers.proven],
-    ['אתר', p.site], ['התאמה', fit]
+    ['מייל', p.email], ['מועד שנבחר', p.when && whenText(p.when)], ['התאמה', fit]
   ].filter(([, v]) => v).map(([k, v]) => k + ': ' + v).join('\n');
   const byKey = { industry, industry_other: answers.otherPicked ? answers.industryOther : '',
     revenue: answers.revenueCrm, deal: answers.dealCrm, budget: answers.budgetCrm,
-    business: p.business, site_url: p.site, fit, summary };
+    fit, summary };
   const byLabel = [
     [/תחום \(אחר\)|איזה תחום/, byKey.industry_other], [/מחזור/, byKey.revenue], [/תחום/, byKey.industry],
-    [/עסקה|פרויקט/, byKey.deal], [/תקציב/, byKey.budget], [/אתר/, byKey.site_url],
-    [/שם העסק|שם החברה/, byKey.business], [/התאמה|מתאים/, byKey.fit], [/סיכום|תשובות/, byKey.summary]
+    [/עסקה|פרויקט/, byKey.deal], [/תקציב/, byKey.budget],
+    [/התאמה|מתאים/, byKey.fit], [/סיכום|תשובות/, byKey.summary]
   ];
   const values = {};
   for (const f of fields){
     if (f.type === 'name') { values[f.key] = p.name; continue; }
     if (f.type === 'phone') { values[f.key] = p.phone; continue; }
+    if (f.type === 'email') { values[f.key] = p.email; continue; }
     let v = byKey[f.key];
     if (v === undefined) { const hit = byLabel.find(([re]) => re.test(f.label || '')); v = hit && hit[1]; }
     if (!v) continue;
@@ -1235,56 +1274,54 @@ const dayKey = fmt({ year:'numeric', month:'2-digit', day:'2-digit' }), dayName 
 const formApi = path => CONFIG.CRM_API + encodeURIComponent(CONFIG.CRM_FORM_KEY) + path;
 const loadSlots = () => fetch(formApi('/slots')).then(r => r.ok ? r.json() : null).then(d => (d && d.slots) || []);
 
-async function renderBooking(ticket){
-  const slot = $('#bookingSlot');
-  if (!ticket) return renderGoogleBooking();
-  slot.innerHTML = '<div class="booking-fallback" role="status">טוען שעות פנויות...</div>';
-  let slots = [];
-  try { slots = await loadSlots(); } catch(e){ console.warn('[AXIS] slots failed', e); }
-  if (!slots.length) return renderGoogleBooking();
+const whenText = iso => dayName(iso) + ', ' + dayShort(iso) + ' בשעה ' + hour(iso);
 
-  let day = '', time = '', busy = false;
-  slot.innerHTML = '<div class="pick">'
-    + '<div><h4 id="pkD">באיזה יום נוח לכם?</h4><div class="pick-days" role="group" aria-labelledby="pkD"></div></div>'
-    + '<div><h4 id="pkT">באיזו שעה?</h4><div class="pick-times" role="group" aria-labelledby="pkT"></div></div>'
-    + '<div class="field"><label for="pkMail">לאיזה מייל לשלוח את הזימון וקישור ה-Google Meet?</label><input id="pkMail" type="email" inputmode="email" autocomplete="email" dir="ltr" style="text-align:right" required></div>'
-    + '<div class="err" id="pkErr" role="alert"></div>'
-    + '<button type="button" class="btn btn-ink" id="pkGo">קביעת השיחה</button></div>';
-  const days = $('.pick-days', slot), times = $('.pick-times', slot), err = $('#pkErr'), btn = $('#pkGo'), mail = $('#pkMail');
-  const draw = () => {
-    const byDay = new Map();
-    slots.forEach(s => { const k = dayKey(s); if (byDay.has(k)) byDay.get(k).push(s); else byDay.set(k, [s]); });
-    if (!byDay.has(day)) day = byDay.keys().next().value;
-    if (!byDay.get(day).includes(time)) time = '';
-    days.innerHTML = Array.from(byDay).slice(0, 10).map(([k, list]) => '<button type="button" class="chip" data-day="'+esc(k)+'" aria-pressed="'+(k === day)+'">'+esc(dayName(list[0]))+'<small>'+esc(dayShort(list[0]))+'</small></button>').join('');
-    times.innerHTML = byDay.get(day).map(s => '<button type="button" class="chip" data-time="'+esc(s)+'" aria-pressed="'+(s === time)+'">'+esc(hour(s))+'</button>').join('');
-  };
-  draw();
-  bringCard();   // הכרטיס גדל אחרי שהשעות נטענו
-  days.addEventListener('click', e => { const b = e.target.closest('[data-day]'); if (b && !busy){ day = b.dataset.day; draw(); $('[data-day="'+day+'"]', days).focus(); } });
-  times.addEventListener('click', e => { const b = e.target.closest('[data-time]'); if (b && !busy){ time = b.dataset.time; err.textContent = ''; $$('.chip', times).forEach(c => c.setAttribute('aria-pressed', c === b)); } });
-  mail.addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); btn.click(); } });
-  btn.addEventListener('click', async () => {
-    if (busy) return;
-    err.textContent = ''; mail.removeAttribute('aria-invalid');
-    if (!time){ err.textContent = 'נא לבחור שעה'; return; }
-    const email = mail.value.trim();
-    if (!mail.checkValidity() || !email.split('@')[1]?.includes('.')){ mail.setAttribute('aria-invalid','true'); err.textContent = 'נא למלא כתובת מייל תקינה'; mail.focus(); return; }
-    busy = true; btn.classList.add('busy'); btn.textContent = 'קובע...';
-    try {
-      const res = await fetch(formApi('/book'), { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ ticket, startAt: time, email }) });
-      const out = await res.json().catch(() => ({}));
-      if (res.ok){ renderBooked(out, email); track('BookingConfirmed'); return; }
-      err.textContent = out.error || 'לא הצלחנו לקבוע את השיחה. נסו שוב.';
-      if (res.status === 409){
-        const fresh = await loadSlots().catch(() => []);
-        if (!fresh.length) return renderGoogleBooking();
-        slots = fresh; time = ''; draw();
-      }
-    } catch(e){ err.textContent = 'אין חיבור לרשת כרגע. נסו שוב.'; }
-    finally { busy = false; btn.classList.remove('busy'); btn.textContent = 'קביעת השיחה'; }
-  });
+/* השעות נטענות פעם אחת ונשמרות שתי דקות. רשימה ריקה לא נשמרת, כדי שניסיון נוסף יבדוק שוב. */
+let slotsReq = null, slotsAt = 0;
+function getSlots(fresh){
+  if (fresh || !slotsReq || Date.now() - slotsAt > 120000){
+    slotsAt = Date.now();
+    slotsReq = loadSlots().catch(e => { console.warn('[AXIS] slots failed', e); return []; }).then(l => { if (!l.length) slotsAt = 0; return l; });
+  }
+  return slotsReq;
 }
+
+async function openTime(fresh, msg){
+  const box = $('#pick'), err = $('#pkErr');
+  noTime = false; err.textContent = msg || '';
+  if (fresh || !slots.length) box.innerHTML = '<div class="booking-fallback" role="status">טוען שעות פנויות...</div>';
+  show('time'); keepCard();
+  const list = await getSlots(fresh);
+  if (!stepEl('time').classList.contains('on')) return;        // חזרו אחורה בינתיים
+  if (!list.length){                                            // אין שעות מה-CRM: לא תוקעים את הפנייה
+    noTime = true; slotTime = '';
+    if (leadSaved) renderGoogleBooking(); else openDetails();
+    return;
+  }
+  slots = list; if (!slots.includes(slotTime)) slotTime = '';
+  box.innerHTML = '<div class="pick">'
+    + '<div><h4 id="pkD">באיזה יום?</h4><div class="pick-days" role="group" aria-labelledby="pkD"></div></div>'
+    + '<div><h4 id="pkT">באיזו שעה?</h4><div class="pick-times" role="group" aria-labelledby="pkT"></div></div></div>';
+  drawSlots(); nextBtn.disabled = !slotTime; keepCard();
+}
+function drawSlots(){
+  const byDay = new Map();
+  slots.forEach(s => { const k = dayKey(s); if (byDay.has(k)) byDay.get(k).push(s); else byDay.set(k, [s]); });
+  if (!byDay.has(slotDay)) slotDay = byDay.keys().next().value;
+  $('.pick-days').innerHTML = Array.from(byDay).slice(0, 10).map(([k, list]) => '<button type="button" class="chip" data-day="'+esc(k)+'" aria-pressed="'+(k === slotDay)+'">'+esc(dayName(list[0]))+'<small>'+esc(dayShort(list[0]))+'</small></button>').join('');
+  $('.pick-times').innerHTML = byDay.get(slotDay).map(s => '<button type="button" class="chip" data-time="'+esc(s)+'" aria-pressed="'+(s === slotTime)+'">'+esc(hour(s))+'</button>').join('');
+}
+$('#pick').addEventListener('click', e => {
+  if (sending) return;
+  const d = e.target.closest('[data-day]'), t = e.target.closest('[data-time]');
+  if (d){ slotDay = d.dataset.day; slotTime = ''; nextBtn.disabled = true; drawSlots(); $('[data-day="'+slotDay+'"]').focus({preventScroll:true}); }
+  if (t){
+    slotTime = t.dataset.time; $('#pkErr').textContent = ''; nextBtn.disabled = false;
+    $$('.pick-times .chip').forEach(c => c.setAttribute('aria-pressed', c === t));
+    /* כמו בשאר השאלות: הבחירה מקדמת לבד. אחרי שהליד כבר נשמר צריך לחיצה, כי היא קובעת את הפגישה */
+    if (!leadSaved) setTimeout(() => { if (steps[cur] === 'time' && slotTime === t.dataset.time) go(1); }, 260);
+  }
+});
 
 function renderBooked(b, email){
   const step = stepEl('ok');
@@ -1292,20 +1329,24 @@ function renderBooked(b, email){
   $('p', step).hidden = true;
   /* קישור Meet חוזר רק כשגוגל באמת פתח את האירוע ושלח זימון. בלעדיו לא מבטיחים שנשלח. */
   $('#bookingSlot').innerHTML = '<div class="pick-done" role="status"><b>'
-    + esc(dayName(b.startAt))+', '+esc(dayShort(b.startAt))+' בשעה '+esc(hour(b.startAt))+'</b>'
+    + esc(whenText(b.startAt))+'</b>'
     + (!b.meetUrl ? '<p>נשלח לכם את הקישור לשיחה לפני המועד.</p>'
       : (b.alreadyBooked ? '' : '<p>הזימון נשלח ל-<span dir="ltr">'+esc(email)+'</span></p>')
         + '<p><a href="'+esc(b.meetUrl)+'" target="_blank" rel="noopener">קישור ל-Google Meet</a></p>') + '</div>';
+  show('ok'); bringCard();
 }
 
+/* גיבוי: הליד נשמר אבל אין שעות מה-CRM. מציגים את דף הפגישות של גוגל */
 function renderGoogleBooking(){
   const slot = $('#bookingSlot');
+  show('ok'); $('#check').classList.add('booking-on');
   if (CONFIG.BOOKING_URL){
     slot.innerHTML = '<div class="booking"><iframe src="'+CONFIG.BOOKING_URL+'" title="תיאום שיחת וידאו" loading="lazy"></iframe></div>';
   } else {
     slot.innerHTML = '<div class="booking-fallback"><span class="dot-ico"><svg class="ico"><use href="#i-phone"/></svg></span><span>'
       + '<b>הפרטים אצלנו.</b><br>נחזור אליכם לתיאום השיחה.</span></div>';
   }
+  bringCard();
 }
 </script>
 </body>
