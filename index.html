@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
+<!-- Google Tag Manager (דולב, 20.12.2026). תגיות של גוגל מוסיפים בקונטיינר, לא כאן. -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MBM65KSZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Meta domain verification — חייב להישאר בשורש axisdigital.co.il. אל תמחק. -->
@@ -938,7 +945,8 @@ function track(name, data, eventId){ try{
     if (name === 'Lead') fbq('track', 'Lead', data||{}, eventId ? {eventID: eventId} : {});
     else fbq('trackCustom', name, data||{});
   }
-  if (window.gtag) gtag('event', name, data||{});
+  /* אותם אירועים ל-GTM, לפי אותו שם: Lead, LeadNotFit, BookingConfirmed, quiz_start ... */
+  (window.dataLayer = window.dataLayer || []).push({ event: name, ...data, ...(eventId ? { event_id: eventId } : {}) });
 }catch(e){} }
 
 /* header + mobile menu */
