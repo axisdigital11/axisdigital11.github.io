@@ -269,12 +269,6 @@ html:not(.has-vsl) .vsl-only{display:none!important}
 .check{background:var(--ink);color:#fff}
 .check-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
 .check .lead{max-width:520px;color:rgba(255,255,255,.82)}
-.bars{list-style:none;margin-top:34px;border-top:1px solid var(--line-on-ink)}
-.bars li{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:18px 0;border-bottom:1px solid var(--line-on-ink)}
-.bars b{font-family:var(--f-display);font-size:44px;line-height:.95;color:var(--bronze-on-ink);white-space:nowrap}
-.bars span{font-size:19px;color:rgba(255,255,255,.85);text-align:end}
-.fit-note{margin-top:22px;color:rgba(255,255,255,.8);font-size:19px;line-height:1.6;max-width:560px}
-.fit-note strong{color:#fff;font-weight:600}
 
 /* ===== 11 FAQ ===== */
 .faq{background:var(--paper-2)}
@@ -388,7 +382,7 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
   .tech-stage{display:flex;flex-direction:column;align-items:stretch;gap:10px}
   .tabs{display:contents}
   .screen-col{margin:4px 0 14px}
-  .check .lead,.fit-note{max-width:none}
+  .check .lead{max-width:none}
 }
 @media (max-width:720px){
   body{font-size:16px}
@@ -489,11 +483,6 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
   .ab-ar{display:none}
   .ab-note{font-size:15.5px}
   .check-grid{gap:30px}
-  .bars{margin-top:22px}
-  .bars li{padding:12px 0}
-  .bars b{font-size:32px}
-  .bars span{font-size:16px}
-  .fit-note{font-size:16px;margin-top:16px}
   .faq-list{margin-top:16px}
   .faq-list summary{font-size:17.5px;padding:20px 0}
   .faq-list .a{font-size:16.5px}
@@ -757,7 +746,7 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
       <details><summary>מה אם כבר יש לנו CRM?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">בשיחת ההתאמה נבחן את המערכות הקיימות אצלכם, ונבדוק מה מתאים לתהליך העבודה שלכם ולדרישות המדידה של השותפות.</div></details>
       <details><summary>מה קורה כשנכנסות פניות שלא מתאימות?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">משתמשים בנתוני ה-CRM ובמשוב של הצוות שלכם כדי להבין אילו פניות מתאימות, ומשפרים בהתאם את המסרים, הסינון והקמפיינים.</div></details>
       <details><summary>תוך כמה זמן רואים תוצאות?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">זה משתנה לפי החברה, התקציב ומחזור המכירה, ולכן לא נבטיח מועד. בתחילת העבודה נגדיר יחד מדדים ריאליים לכל שלב בתהליך.</div></details>
-      <details><summary>למי השותפות מתאימה, ומה אם אנחנו בתחום אחר?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">לחברות שעומדות בתנאי הסף שמופיעים ליד השאלון, בתחומי האלומיניום, המבנים היבילים, הממ״דים ופיתוח החוץ. אם אתם בתחום אחר, בחרו בשאלון "תחום אחר" ונבחן את ההתאמה באופן אישי.</div></details>
+      <details><summary>למי השותפות מתאימה, ומה אם אנחנו בתחום אחר?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">לחברות שכבר מצליחות למכור ולבצע, בתחומי האלומיניום, המבנים היבילים, הממ״דים ופיתוח החוץ. אם אתם בתחום אחר, בחרו בשאלון "תחום אחר" ונבחן את ההתאמה באופן אישי.</div></details>
       <details><summary>מה קורה בשיחת ההתאמה?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">שיחת וידאו של כחצי שעה. נכיר את החברה, את הצרכים ואת יכולת הביצוע, ונבדוק אם יש בסיס לשותפות.</div></details>
     </div>
   </div>
@@ -769,12 +758,6 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
     <div id="fit">
       <h2 id="checkH">בואו נבדוק אם אנחנו מתאימים לעבוד יחד.</h2>
       <p class="lead">אנחנו בוחרים לעבוד עם חברות שכבר מצליחות למכור ומוכנות לבנות את השלב הבא שלהן.</p>
-      <ul class="bars">
-        <li><b>100,000 ₪ ומעלה</b><span>מחזור חודשי</span></li>
-        <li><b>מעל 30,000 ₪</b><span>שווי עסקה</span></li>
-        <li><b>7,000 ₪ ומעלה</b><span>תקציב מדיה חודשי</span></li>
-      </ul>
-      <p class="fit-note"><strong>מוצר או שירות מוכח שכבר נרכש על ידי לקוחות משלמים.</strong> בשיחה נבדוק גם יכולת מכירה וביצוע, גורם שאחראי על הפניות ושקיפות בתיעוד ב-CRM.</p>
     </div>
 
     <div class="q" id="q" aria-live="polite" tabindex="-1">
@@ -1277,6 +1260,7 @@ async function renderBooking(ticket){
     times.innerHTML = byDay.get(day).map(s => '<button type="button" class="chip" data-time="'+esc(s)+'" aria-pressed="'+(s === time)+'">'+esc(hour(s))+'</button>').join('');
   };
   draw();
+  bringCard();   // הכרטיס גדל אחרי שהשעות נטענו
   days.addEventListener('click', e => { const b = e.target.closest('[data-day]'); if (b && !busy){ day = b.dataset.day; draw(); $('[data-day="'+day+'"]', days).focus(); } });
   times.addEventListener('click', e => { const b = e.target.closest('[data-time]'); if (b && !busy){ time = b.dataset.time; err.textContent = ''; $$('.chip', times).forEach(c => c.setAttribute('aria-pressed', c === b)); } });
   mail.addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); btn.click(); } });
