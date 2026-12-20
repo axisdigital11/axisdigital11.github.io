@@ -1266,8 +1266,10 @@ async function sendToCrm(p){
     if (t) values[t.key] = ((values[t.key] ? values[t.key] + '\n' : '') + summary).slice(0, 2000);
   }
   const params = Object.fromEntries(new URLSearchParams(location.search));
+  /* שתי העוגיות של הפיקסל עצמו, כדי שמטא תחבר בין הליד לביקור */
+  const cookie = n => (document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')) || [])[1];
   const res = await fetch(base + '/submit', { method:'POST', headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({ values, website: $('#fHp').value, context:{ pageUrl: location.href, params, eventId: leadEventId, countAsLead: p.meets && !!p.when } }) });
+    body: JSON.stringify({ values, website: $('#fHp').value, context:{ pageUrl: location.href, params, fbc: cookie('_fbc'), fbp: cookie('_fbp'), eventId: leadEventId, countAsLead: p.meets && !!p.when } }) });
   if (!res.ok) throw new Error('CRM ' + res.status);
   const out = await res.json().catch(() => ({}));
   return (out.booking && out.booking.ticket) || null;   // כרטיס אישי לקביעת שעה, רק למי שהשאיר פרטים עכשיו
