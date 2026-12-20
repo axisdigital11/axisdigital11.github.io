@@ -120,11 +120,14 @@ html:not(.has-vsl) .vsl-only{display:none!important}
 .vsl-poster:focus-visible{outline:4px solid var(--bronze);outline-offset:-6px}
 
 /* ===== 03 התחומים: ארבע חזיתות על קו קרקע אחד ===== */
-.hero>.domains{display:grid;grid-template-columns:auto 96px minmax(0,1fr);gap:44px;align-items:center;margin-top:52px}
-.domains h2{font-size:36px;line-height:1.05;margin:0;color:var(--text-2);white-space:nowrap}
-.dom-arrow{display:block;animation:domArrow 1.6s ease-in-out infinite}
-.dom-arrow svg{display:block;width:96px;height:24px;fill:none;stroke:var(--bronze);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-@keyframes domArrow{0%,100%{transform:translateX(7px)}50%{transform:translateX(-9px)}}
+.hero>.domains{display:grid;grid-template-columns:auto 60px minmax(0,1fr);gap:44px;align-items:center;margin-top:52px}
+.domains h2{font-size:43px;line-height:1.05;margin:0;color:var(--text-2);white-space:nowrap}
+.dom-arrow{display:block}
+.dom-arrow svg{display:block;width:60px;height:40px;overflow:visible}
+.dom-arrow path{animation:domPunch 1.6s ease-out infinite}
+.dom-arrow path:first-child{animation-delay:.12s}
+.dom-arrow.off path{animation-play-state:paused}
+@keyframes domPunch{0%,55%,100%{transform:none}20%{transform:translateX(-11px)}35%{transform:translateX(2px)}}
 .elev{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin:0}
 .elev svg{display:block;width:100%;height:82px;fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;border-bottom:2px solid var(--ink)}
 .elev svg .b{stroke:var(--bronze)}
@@ -593,7 +596,7 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
   <!-- תחומי התמחות: כותרת, חץ ואייקונים בשורה אחת בתחתית הפתיח -->
   <div class="wrap domains" id="domains">
     <h2 id="domH">מתמחים בחברות שמבצעות פרויקטים גדולים.</h2>
-    <span class="dom-arrow" aria-hidden="true"><svg viewBox="0 0 96 24"><path d="M94 12H3"/><path d="M12 3 3 12l9 9"/></svg></span>
+    <span class="dom-arrow" aria-hidden="true"><svg viewBox="0 0 60 40"><defs><linearGradient id="domG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="60" y2="0"><stop offset="0" stop-color="#6B64F2"/><stop offset=".5" stop-color="#A257F7"/><stop offset="1" stop-color="#E34AA7"/></linearGradient></defs><g fill="url(#domG)"><path d="M16 0h14L14 20l16 20H16L0 20z"/><path d="M46 0h14L44 20l16 20H46L30 20z"/></g></svg></span>
     <ul class="elev">
       <li><svg viewBox="0 0 220 120" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M30 119V38h9v81M181 119V38h9v81"/><path d="M18 26h184v12H18z"/><path class="t" d="M30 26v-9M46 26v-9M62 26v-9M78 26v-9M94 26v-9M110 26v-9M126 26v-9M142 26v-9M158 26v-9M174 26v-9M190 26v-9M24 17h172"/><path class="b" d="M118 78h63M118 88h63M118 98h63M118 108h63M118 72v47"/></svg><div><h3>אלומיניום</h3><p>פרגולות, גדרות ושערים.</p></div></li>
       <li><svg viewBox="0 0 220 120" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M24 72h118v47H24z"/><path class="f" d="M80 25h118v47H80z"/><path class="b t" d="M98 25l41-21 41 21"/><path class="b" d="M96 38h34v20H96zM113 38v20M148 38h34v20h-34z"/><path d="M40 84h22v35H40zM78 84h46v19H78zM101 84v19"/><path d="M188 72v47"/></svg><div><h3>מבנים יבילים</h3><p>בנייה מודולרית.</p></div></li>
@@ -966,7 +969,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && hdr.classList.conta
 })();
 
 /* החץ לתחומים זז רק כשהוא על המסך */
-if ('IntersectionObserver' in window) new IntersectionObserver(es => { es[0].target.style.animationPlayState = es[0].isIntersecting ? '' : 'paused'; }).observe($('.dom-arrow'));
+if ('IntersectionObserver' in window) new IntersectionObserver(es => { es[0].target.classList.toggle('off', !es[0].isIntersecting); }).observe($('.dom-arrow'));
 
 /* כותרות: לכל היותר שתי שורות (ניב 15/12). אם כותרת גולשת לשלוש - מקטינים אותה בהדרגה */
 const HEADS = 'h1, h2';
