@@ -336,6 +336,7 @@ html:not(.has-vsl) .vsl-only{display:none!important}
 @media (max-width:560px){.pick-days,.pick-times{grid-template-columns:repeat(3,1fr)}}
 @media (min-width:1001px){
   .check.booking-on .wrap{max-width:1500px}
+@media (min-width:1001px){.check.booking-on h2{font-size:46px}}
   .check.booking-on .check-grid{grid-template-columns:.55fr 1.45fr;gap:48px}
   .check.booking-on .q{padding:28px 30px 24px}
   .check.booking-on .result .display{font-size:42px}
@@ -842,7 +843,7 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
 
       <form class="q-step" data-step="6" id="qForm" novalidate>
         <span class="display">איך נחזור אליכם?</span>
-        <p class="hint">אם יש התאמה, בשלב הבא תבחרו מועד לשיחה.</p>
+        <p class="hint">בשלב הבא תבחרו מועד לשיחה.</p>
         <div class="field"><label for="fName">שם מלא</label><input id="fName" name="name" autocomplete="name" required></div>
         <div class="field"><label for="fPhone">טלפון</label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right" required></div>
         <div class="field"><label for="fBiz">שם החברה</label><input id="fBiz" name="business" autocomplete="organization" required></div>
@@ -853,7 +854,7 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
       </form>
 
       <div class="q-step result" data-step="ok">
-        <span class="display">יש התאמה. בואו נקבע שיחה.</span>
+        <span class="display">קיבלנו. בואו נקבע שיחה.</span>
         <p>בחרו מועד לשיחת וידאו של כחצי שעה. הקישור יישלח אליכם עם האישור.</p>
         <div id="bookingSlot"></div>
       </div>
@@ -904,8 +905,8 @@ const CONFIG = {
   CRM_API: 'https://crm.axisdigital.co.il/api/public/forms/',
   META_PIXEL: '2150174475780242',   // AXIS Digital pixel. נטען רק בדומיין החי, לא בתצוגות מקומיות
   /* סינון בשאלון (אפיון 12/2026): true = רק מי שעומד בתנאי הסף (שווי פרויקט ותקציב מדיה) מגיע ליומן.
-     false = כולם מגיעים ליומן (המצב מ-15/12). ההתאמה נרשמת ב-CRM בשדה 'התאמה' בכל מקרה. */
-  FILTER: true,
+     false = כולם מגיעים ליומן. ההתאמה נרשמת ב-CRM בשדה 'התאמה' בכל מקרה. */
+  FILTER: false,   // 20/12/2026, ניב: בינתיים מדברים עם כולם. להחזרת הסינון: true
   /* "תחום אחר" שעומד בתנאי הסף: 'review' = בדיקה ידנית בלי יומן, 'book' = מגיע ליומן כמו ארבעת התחומים */
   OTHER_INDUSTRY: 'review',
   /* מקרי בוחן. מוצג באתר רק מה שמסומן approved:true (אחרי אישור ניב/דולב והלקוח).
@@ -1204,7 +1205,7 @@ async function sendToCrm(p){
   if (!formCfg) formCfg = await fetch(base).then(r => r.ok ? r.json() : null);
   if (!formCfg) throw new Error('CRM form config unavailable');
   const fields = formCfg.fields || [];
-  const fit = p.outcome === 'review' ? 'בדיקה ידנית' : p.meets ? 'מתאים' : 'לא מתאים';
+  const fit = !p.meets ? 'לא מתאים' : answers.otherPicked && CONFIG.OTHER_INDUSTRY !== 'book' ? 'בדיקה ידנית' : 'מתאים';
   const industry = answers.otherPicked ? 'תחום אחר' : answers.industry;
   const summary = [
     ['תחום', answers.otherPicked ? 'אחר: ' + (answers.industryOther || '') : answers.industry],
