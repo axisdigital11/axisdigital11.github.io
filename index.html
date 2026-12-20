@@ -1132,7 +1132,7 @@ function go(dir){
   if (dir > 0 && cur === LAST) return submit();
   const n = Math.min(Math.max(cur + dir, 0), LAST);
   show(steps[n]);
-  if (n === LAST) setTimeout(() => $('#fName').focus({preventScroll:true}), 300);
+  if (n === LAST) setTimeout(() => { if (!$('.q-step.on').contains(document.activeElement)) $('#fName').focus({preventScroll:true}); }, 300);  // לא חוטפים את הסמן ממי שכבר מקליד
 }
 nextBtn.addEventListener('click', () => go(1));
 backBtn.addEventListener('click', () => go(-1));
