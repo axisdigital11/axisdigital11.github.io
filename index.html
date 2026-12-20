@@ -94,7 +94,7 @@ header.scrolled,header.open{background:rgba(244,242,238,.94);backdrop-filter:sat
 
 
 /* ===== 01 HERO ===== */
-.hero{padding:130px 0 56px;overflow:hidden;min-height:88vh;min-height:88svh;display:flex;flex-direction:column;justify-content:center}
+.hero{padding:120px 0 40px;overflow:hidden;min-height:88vh;min-height:88svh;display:flex;flex-direction:column;justify-content:center}
 .hero>.wrap{width:100%;max-width:1740px}
 .hero-grid{display:grid;grid-template-columns:1fr 1.16fr;gap:56px;align-items:center}
 .hero h1{font-size:clamp(56px,5vw,90px);text-wrap:balance}
@@ -120,16 +120,19 @@ html:not(.has-vsl) .vsl-only{display:none!important}
 .vsl-poster:focus-visible{outline:4px solid var(--bronze);outline-offset:-6px}
 
 /* ===== 03 התחומים: ארבע חזיתות על קו קרקע אחד ===== */
-.domains{padding:0 0 96px}
-.domains h2{font-size:clamp(40px,4.2vw,62px);margin-bottom:0}
-.elev{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:36px}
-.elev svg{display:block;width:100%;height:150px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;border-bottom:3px solid var(--ink)}
+.hero>.domains{display:grid;grid-template-columns:auto 96px minmax(0,1fr);gap:44px;align-items:center;margin-top:52px}
+.domains h2{font-size:36px;line-height:1.05;margin:0;color:var(--text-2);white-space:nowrap}
+.dom-arrow{display:block;animation:domArrow 1.6s ease-in-out infinite}
+.dom-arrow svg{display:block;width:96px;height:24px;fill:none;stroke:var(--bronze);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@keyframes domArrow{0%,100%{transform:translateX(7px)}50%{transform:translateX(-9px)}}
+.elev{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin:0}
+.elev svg{display:block;width:100%;height:82px;fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;border-bottom:2px solid var(--ink)}
 .elev svg .b{stroke:var(--bronze)}
 .elev svg .f{fill:var(--sand);stroke:var(--bronze)}
-.elev svg .t{stroke-width:1.4}
-.elev h3{font-family:var(--f-display);font-size:42px;line-height:.95;margin:22px 0 6px}
-.elev p{color:var(--text-2);font-size:19px;line-height:1.5}
-.elev li>div{padding-inline-end:24px}
+.elev svg .t{stroke-width:2}
+.elev li>div{text-align:center;padding-inline:8px}
+.elev h3{font-family:var(--f-display);font-size:27px;line-height:1;margin:12px 0 2px}
+.elev p{color:var(--text-2);font-size:16.5px;line-height:1.4}
 
 /* ===== 04 PAINS ===== */
 .on-ink{background:var(--ink);color:#fff}
@@ -363,7 +366,7 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
 }
 
 /* קנה מידה: ניב ביקש להקטין הכול ב-20% (15/12) */
-@media (min-width:721px){body{zoom:.8}.hero{min-height:96vh}}
+@media (min-width:721px){body{zoom:.8}.hero{min-height:125vh;min-height:125svh}.hero>.wrap:first-child{margin-block:auto}}
 /* ניב 16/12: עוד 10% קטן לכל האתר חוץ מהפתיח (ההירו והתפריט לא משתנים) */
 @media (min-width:721px){main>section:not(.hero),footer{zoom:.9}}
 
@@ -387,7 +390,7 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
   body{font-size:16px}
   .wrap{padding:0 20px}
   section{padding:64px 0}
-  h2,.domains h2,.results h2{font-size:clamp(36px,10vw,44px);margin-bottom:16px}
+  h2,.results h2{font-size:clamp(36px,10vw,44px);margin-bottom:16px}
   .lead{font-size:17.5px;line-height:1.6}
   .nav{height:66px}
   .nav .btn{padding:12px 16px;font-size:14px}
@@ -402,11 +405,12 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
   .vsl-poster .play .ico{width:24px;height:24px;transform:translateX(2px)}
   .sec-cta .btn{width:100%;justify-content:center}
   .ab-demo{display:none}
-  .domains{padding:0 0 56px}
-  .elev{grid-template-columns:1fr 1fr;gap:30px 16px;margin-top:12px}
-  .elev svg{height:104px;border-bottom-width:2px}
-  .elev h3{font-size:30px;margin:14px 0 4px}
-  .elev p{font-size:15.5px}
+  .hero>.domains{gap:16px;margin-top:34px}
+  .domains h2{font-size:min(27px,7vw);margin:0}
+  .elev svg{height:50px;stroke-width:4}
+  .elev svg .t{stroke-width:2.6}
+  .elev h3{font-size:18.5px;margin:9px 0 0}
+  .elev p{display:none}
   .elev li>div{padding:0}
   #painsH .l{display:inline}
   #painsH .l+.l::before{content:" "}
@@ -508,7 +512,7 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
 /* הסרטון בפתיח. במובייל/טאבלט: כותרת, סרטון, כפתורים */
 .hero-vid{width:100%;scroll-margin-top:110px}
 .hero-vid .vsl{margin-top:0}
-@media (max-width:1000px){.hero-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}.hero-grid>div:first-child{display:contents}.hero .hero-vid{order:2;max-width:760px;margin:30px auto 0}.hero .cta-row{order:3;margin-top:26px}.hero .fitline{order:4;margin-top:18px}}
+@media (max-width:1000px){.hero>.domains{grid-template-columns:minmax(0,1fr)}.dom-arrow{display:none}.hero-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}.hero-grid>div:first-child{display:contents}.hero .hero-vid{order:2;max-width:760px;margin:30px auto 0}.hero .cta-row{order:3;margin-top:26px}.hero .fitline{order:4;margin-top:18px}}
 @media (max-width:720px){.hero .hero-vid{margin-top:22px}.hero .cta-row{margin-top:18px}}
 </style>
 </head>
@@ -585,12 +589,11 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
     </div>
 
   </div>
-</section>
 
-<!-- ===== 02 תחומי התמחות ===== -->
-<section class="domains" id="domains" aria-labelledby="domH">
-  <div class="wrap">
+  <!-- תחומי התמחות: כותרת, חץ ואייקונים בשורה אחת בתחתית הפתיח -->
+  <div class="wrap domains" id="domains">
     <h2 id="domH">מתמחים בחברות שמבצעות פרויקטים גדולים.</h2>
+    <span class="dom-arrow" aria-hidden="true"><svg viewBox="0 0 96 24"><path d="M94 12H3"/><path d="M12 3 3 12l9 9"/></svg></span>
     <ul class="elev">
       <li><svg viewBox="0 0 220 120" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M30 119V38h9v81M181 119V38h9v81"/><path d="M18 26h184v12H18z"/><path class="t" d="M30 26v-9M46 26v-9M62 26v-9M78 26v-9M94 26v-9M110 26v-9M126 26v-9M142 26v-9M158 26v-9M174 26v-9M190 26v-9M24 17h172"/><path class="b" d="M118 78h63M118 88h63M118 98h63M118 108h63M118 72v47"/></svg><div><h3>אלומיניום</h3><p>פרגולות, גדרות ושערים.</p></div></li>
       <li><svg viewBox="0 0 220 120" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M24 72h118v47H24z"/><path class="f" d="M80 25h118v47H80z"/><path class="b t" d="M98 25l41-21 41 21"/><path class="b" d="M96 38h34v20H96zM113 38v20M148 38h34v20h-34z"/><path d="M40 84h22v35H40zM78 84h46v19H78zM101 84v19"/><path d="M188 72v47"/></svg><div><h3>מבנים יבילים</h3><p>בנייה מודולרית.</p></div></li>
@@ -961,6 +964,9 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && hdr.classList.conta
   st.classList.add('wait');
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting){ st.classList.add('go'); o.disconnect(); } }, {threshold:.35}).observe(st);
 })();
+
+/* החץ לתחומים זז רק כשהוא על המסך */
+if ('IntersectionObserver' in window) new IntersectionObserver(es => { es[0].target.style.animationPlayState = es[0].isIntersecting ? '' : 'paused'; }).observe($('.dom-arrow'));
 
 /* כותרות: לכל היותר שתי שורות (ניב 15/12). אם כותרת גולשת לשלוש - מקטינים אותה בהדרגה */
 const HEADS = 'h1, h2';
