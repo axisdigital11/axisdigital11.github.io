@@ -1156,14 +1156,25 @@ function bringCard(){
 /* מעבר בין שלבים: גוללים רק אם ראש הכרטיס יצא מהמסך */
 function keepCard(){ const t = q.getBoundingClientRect().top; if (t < 70 || t > innerHeight * .6) bringCard(); }
 
+/* הטלפון כמו שה-CRM מקבל אותו: 05XXXXXXXX, 0XXXXXXXX, או + וקידומת מדינה. מחזיר '' כשהמספר לא תקין,
+   כדי שהטעות תופיע ליד השדה ולא תחזור מהשרת. 0 שנשכח בהתחלה, 972 ותווים נסתרים מהדבקה מסתדרים לבד. */
+function cleanPhone(raw){
+  const intl = /^[^\d+]*(\+|00)/.test(raw);
+  let d = raw.replace(/\D/g, '').replace(/^00/, '');
+  if (/^9720?[2-9]\d{7,8}$/.test(d)) d = '0' + d.slice(3).replace(/^0/, '');
+  else if (intl) return !d.startsWith('972') && /^[1-9]\d{7,14}$/.test(d) ? '+' + d : '';
+  else if (/^[57]\d{8}$/.test(d)) d = '0' + d;
+  return /^0(5\d{8}|7\d{8}|[23489]\d{7})$/.test(d) ? d : '';
+}
+
 async function submit(){
   if (sending) return;                       // מונע שליחה כפולה
   const err = $('#qErr');
   const name = $('#fName'), phone = $('#fPhone'), mail = $('#fMail'), consent = $('#fConsent');
   [name, phone, mail].forEach(el => el.removeAttribute('aria-invalid')); $('#consentWrap').removeAttribute('aria-invalid'); err.textContent = ''; $('#pkErr').textContent = '';
   if (name.value.trim().length < 2){ name.setAttribute('aria-invalid','true'); err.textContent = 'נא למלא שם מלא'; name.focus(); return; }
-  const digits = phone.value.replace(/\D/g,'');
-  if (digits.length < 9 || digits.length > 12){ phone.setAttribute('aria-invalid','true'); err.textContent = 'מספר הטלפון לא נראה תקין'; phone.focus(); return; }
+  const tel = cleanPhone(phone.value);
+  if (!tel){ phone.setAttribute('aria-invalid','true'); err.textContent = 'מספר הטלפון לא נראה תקין. לדוגמה: 0501234567'; phone.focus(); return; }
   const email = mail.value.trim();
   if (!mail.checkValidity() || !email.split('@')[1]?.includes('.')){ mail.setAttribute('aria-invalid','true'); err.textContent = 'נא למלא כתובת מייל תקינה'; mail.focus(); return; }
   if (!consent.checked){ $('#consentWrap').setAttribute('aria-invalid','true'); err.textContent = 'נא לאשר יצירת קשר'; consent.focus(); return; }
@@ -1174,8 +1185,12 @@ async function submit(){
 
   /* קודם הליד נשמר ב-CRM, ומיד אחריו נקבעת הפגישה עם הכרטיס שחזר. ליד שכבר נשמר לא נשלח פעם שנייה. */
   if (!leadSaved){
-    try { ticket = await sendToCrm({ name:name.value.trim(), phone:phone.value.trim(), email, when }); leadSaved = true; }
-    catch(e){ failCount++; console.warn('[AXIS] CRM submit failed', e); track('lead_save_error', {attempt: failCount}); }
+    try { ticket = await sendToCrm({ name:name.value.trim(), phone:tel, email, when }); leadSaved = true; }
+    catch(e){
+      /* השרת דחה פרט מסוים: זו לא תקלה, מראים מה לתקן ליד השדה */
+      const bad = { name, phone, email: mail }[e.field];
+      if (bad){ done(); show('details'); bad.setAttribute('aria-invalid','true'); err.textContent = e.text || 'נא לבדוק את הפרטים'; bad.focus(); return; }
+      failCount++; console.warn('[AXIS] CRM submit failed', e); track('lead_save_error', {attempt: failCount}); }
   }
   /* תקלה בשמירה: לא אומרים שהפרטים נשמרו, אלא מציעים לנסות שוב (התשובות והמועד נשמרים בטופס) */
   if (!leadSaved){ done(); show('fail'); bringCard(); return; }
@@ -1241,7 +1256,10 @@ async function sendToCrm(p){
   const cookie = n => (document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')) || [])[1];
   const res = await fetch(base + '/submit', { method:'POST', headers:{'Content-Type':'application/json'},
     body: JSON.stringify({ values, website: $('#fHp').value, context:{ pageUrl: location.href, params, fbc: cookie('_fbc'), fbp: cookie('_fbp'), eventId: leadEventId } }) });
-  if (!res.ok) throw new Error('CRM ' + res.status);
+  if (!res.ok){
+    const no = res.status === 400 ? await res.json().catch(() => ({})) : {};
+    throw Object.assign(new Error('CRM ' + res.status), { field: no.field, text: no.error });
+  }
   const out = await res.json().catch(() => ({}));
   return (out.booking && out.booking.ticket) || null;   // כרטיס אישי לקביעת שעה, רק למי שהשאיר פרטים עכשיו
 }
