@@ -845,7 +845,7 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
         <div class="field"><label for="fPhone">טלפון</label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right" required></div>
         <div class="field"><label for="fMail">מייל</label><input id="fMail" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" style="text-align:right" required></div>
         <div class="hp" aria-hidden="true"><label>אתר<input tabindex="-1" autocomplete="off" name="website" id="fHp"></label></div>
-        <label class="consent" id="consentWrap"><input type="checkbox" id="fConsent" required><span>אני מאשר/ת ש-AXIS תיצור איתי קשר בנוגע לפנייה. <a href="https://crm.axisdigital.co.il/privacy" target="_blank" rel="noopener">מדיניות פרטיות</a></span></label>
+        <label class="consent" id="consentWrap"><input type="checkbox" id="fConsent" required><span>אני מאשר/ת ש-AXIS תיצור איתי קשר בנוגע לפנייה. <a href="/privacy/" target="_blank" rel="noopener">מדיניות פרטיות</a></span></label>
         <div class="err" id="qErr" role="alert"></div>
       </form>
 
@@ -886,7 +886,7 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
 <footer>
   <div class="wrap">
     <!-- השורה המשפטית חייבת להישאר (אימות Meta). -->
-    <p class="legal">AXIS מופעלת על ידי ניב גבאי, AXIS Digital Agency, ישראל · © 2026 · <a href="https://crm.axisdigital.co.il/privacy" target="_blank" rel="noopener">מדיניות פרטיות</a></p>
+    <p class="legal">AXIS מופעלת על ידי ניב גבאי, AXIS Digital Agency, ישראל · © 2026 · האתר משתמש בעוגיות ובפיקסלים למדידה ולפרסום · <a href="/privacy/" target="_blank" rel="noopener">מדיניות פרטיות ואפשרות לסרב</a></p>
   </div>
 </footer>
 
@@ -938,15 +938,18 @@ if (CONFIG.META_PIXEL && !PREVIEW && ['axisdigital.co.il', 'www.axisdigital.co.i
   fbq('init', CONFIG.META_PIXEL);
   fbq('track', 'PageView');
 }
-/* Lead הוא אירוע סטנדרטי של מטא, ולכן קמפיין יכול למטב עליו. ה-eventID נשלח גם ל-CRM,
-   כדי שהפיקסל והסיגנל מה-CRM ייספרו כליד אחד. כל השאר אירועים מותאמים. */
-function track(name, data, eventId){ try{
-  if (window.fbq){
-    if (name === 'Lead') fbq('track', 'Lead', data||{}, eventId ? {eventID: eventId} : {});
-    else fbq('trackCustom', name, data||{});
-  }
-  /* אותם אירועים ל-GTM, לפי אותו שם: Lead, LeadNotFit, BookingConfirmed, quiz_start ... */
-  (window.dataLayer = window.dataLayer || []).push({ event: name, ...data, ...(eventId ? { event_id: eventId } : {}) });
+/* אירועי התנהגות (quiz_start, vsl_play ...): לפיקסל כאירוע מותאם, ול-GTM באותו שם */
+function track(name, data){ try{
+  if (window.fbq) fbq('trackCustom', name, data||{});
+  (window.dataLayer = window.dataLayer || []).push({ event: name, ...data });
+}catch(e){} }
+/* הליד (דולב, 20.12.2026): נספר פעם אחת, ורק כשלחצו על "קביעת השיחה" והפגישה נקבעה.
+   האתר שולח ל-GTM את LeadSubmitForm1, והתג "Meta - Lead" בקונטיינר GTM-MBM65KSZ מדווח Lead לפיקסל.
+   לא לשלוח Lead גם מכאן, אחרת ייספר כפול. event_id נשלח גם ל-CRM, כדי שמטא תאחד את שני הדיווחים. */
+function trackLead(){ try{
+  if (leadTracked) return;
+  leadTracked = true;
+  (window.dataLayer = window.dataLayer || []).push({ event: 'LeadSubmitForm1', event_id: leadEventId });
 }catch(e){} }
 
 /* header + mobile menu */
@@ -1204,9 +1207,6 @@ async function submit(){
   /* תקלה בשמירה: לא אומרים שהפרטים נשמרו, אלא מציעים לנסות שוב (התשובות והמועד נשמרים בטופס).
      מי שלא עומד בתנאי הסף (כשהסינון דלוק) מקבל את ההודעה הרגילה, שלא טוענת ששמרנו. */
   if (!leadSaved && outcome !== 'no'){ done(); show('fail'); bringCard(); return; }
-  /* למטא מדווחים "ליד" רק על מי שעומד בתנאי הסף, כדי שהקמפיין ילמד להביא עוד כאלה.
-     מי שלא עומד נשמר ב-CRM כרגיל (countAsLead שם למעלה עוצר את הסיגנל גם משם). */
-  if (!leadTracked){ leadTracked = true; if (meets) track('Lead', { qualified: meets, outcome }, leadEventId); else track('LeadNotFit', { outcome }); }
   if (outcome !== 'ok'){ done(); show(outcome); bringCard(); return; }
   if (!ticket || !when){ done(); renderGoogleBooking(); return; }
 
@@ -1216,7 +1216,7 @@ async function submit(){
     out = await res.json().catch(() => ({}));
   } catch(e){ console.warn('[AXIS] booking failed', e); }
   done();
-  if (res && res.ok){ renderBooked(out, email); track('BookingConfirmed'); return; }
+  if (res && res.ok){ renderBooked(out, email); if (meets) trackLead(); return; }   // רק מי שעבר את הסינון נספר כליד
   if (res && res.status === 409){ slotTime = ''; openTime(true, out.error || 'השעה הזאת נתפסה בינתיים. בחרו שעה אחרת.'); return; }
   if (res && res.status === 403){ ticket = null; leadSaved = false; }   // הכרטיס פג: הלחיצה הבאה שולחת מחדש
   const at = steps[cur]; show(at);
@@ -1267,7 +1267,7 @@ async function sendToCrm(p){
   }
   const params = Object.fromEntries(new URLSearchParams(location.search));
   const res = await fetch(base + '/submit', { method:'POST', headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({ values, website: $('#fHp').value, context:{ pageUrl: location.href, params, eventId: leadEventId, countAsLead: p.meets } }) });
+    body: JSON.stringify({ values, website: $('#fHp').value, context:{ pageUrl: location.href, params, eventId: leadEventId, countAsLead: p.meets && !!p.when } }) });
   if (!res.ok) throw new Error('CRM ' + res.status);
   const out = await res.json().catch(() => ({}));
   return (out.booking && out.booking.ticket) || null;   // כרטיס אישי לקביעת שעה, רק למי שהשאיר פרטים עכשיו
