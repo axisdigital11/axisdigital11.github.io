@@ -928,11 +928,12 @@ function track(name, data){ try{
   if (window.fbq) fbq('trackCustom', name, data||{});
   (window.dataLayer = window.dataLayer || []).push({ event: name, ...data });
 }catch(e){} }
-/* הליד (דולב, 20.12.2026): כל מי שמילא פרטים ולחץ על "קביעת השיחה" נספר כליד, פעם אחת, לא משנה מה ענה.
+/* הליד (דולב, 20.12.2026): כל מי שמילא פרטים ולחץ על "קביעת השיחה" נספר כליד, לא משנה מה ענה.
+   פעם אחת לאדם, לתמיד: מי שכבר השאיר פרטים בעבר נכנס ל-CRM כרגיל ולא נספר שוב (ה-CRM מחזיר firstLead: false).
    האתר שולח ל-GTM את LeadSubmitForm1, והתג "Meta - Lead" בקונטיינר GTM-MBM65KSZ מדווח Lead לפיקסל.
    לא לשלוח Lead גם מכאן, אחרת ייספר כפול. event_id נשלח גם ל-CRM, כדי שמטא תאחד את שני הדיווחים. */
 function trackLead(){ try{
-  if (leadTracked) return;
+  if (leadTracked || !firstLead) return;
   leadTracked = true;
   (window.dataLayer = window.dataLayer || []).push({ event: 'LeadSubmitForm1', event_id: leadEventId });
 }catch(e){} }
@@ -1064,7 +1065,7 @@ const q = $('#q');
 const steps = ['1','2','3','4','5','time','details'];   // העסק, מועד לשיחה, ורק בסוף פרטים אישיים (ניב, 20/12/2026)
 const LAST = steps.length - 1;
 const answers = {};
-let cur = 0, sending = false, ticket = null, leadSaved = false, slots = [], slotDay = '', slotTime = '', noTime = false, failCount = 0, leadTracked = false, quizStarted = false;
+let cur = 0, sending = false, ticket = null, leadSaved = false, slots = [], slotDay = '', slotTime = '', noTime = false, failCount = 0, leadTracked = false, firstLead = true, quizStarted = false;
 const leadEventId = 'lead-' + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2) + '-axis');
 const nextBtn = $('#qNext'), backBtn = $('#qBack');
 const stepEl = s => q.querySelector('[data-step="'+s+'"]');
@@ -1261,6 +1262,7 @@ async function sendToCrm(p){
     throw Object.assign(new Error('CRM ' + res.status), { field: no.field, text: no.error });
   }
   const out = await res.json().catch(() => ({}));
+  firstLead = out.firstLead !== false;
   return (out.booking && out.booking.ticket) || null;   // כרטיס אישי לקביעת שעה, רק למי שהשאיר פרטים עכשיו
 }
 
