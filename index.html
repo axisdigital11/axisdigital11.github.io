@@ -771,7 +771,7 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
       <div class="q-top"><span id="qCount">שלב 1 מתוך 7</span><span>כ-2 דקות</span></div>
       <div class="q-bar" role="progressbar" aria-label="התקדמות בשאלון" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1" id="qProg"><i id="qBar"></i></div>
 
-      <div class="q-step on" data-step="1">
+      <div class="q-step on" data-step="1" data-clarity-unmask="true">
         <span class="display">באיזה תחום החברה?</span>
         <p class="hint">בחרו את הקרוב ביותר.</p>
         <div class="chips" role="group" aria-label="תחום החברה" data-key="industry">
@@ -787,7 +787,7 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
         </div>
       </div>
 
-      <div class="q-step" data-step="2">
+      <div class="q-step" data-step="2" data-clarity-unmask="true">
         <span class="display">מה המחזור החודשי הממוצע?</span>
         <p class="hint">ממוצע בחודשים האחרונים, לפני מע״מ. הערכה מספיקה.</p>
         <div class="chips" role="group" aria-label="מחזור חודשי ממוצע" data-key="revenue">
@@ -799,7 +799,7 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
         </div>
       </div>
 
-      <div class="q-step" data-step="3">
+      <div class="q-step" data-step="3" data-clarity-unmask="true">
         <span class="display">מה השווי הממוצע של פרויקט?</span>
         <p class="hint">של הפרויקטים שתרצו לקדם בקמפיין, לא עסקת שיא חד-פעמית. לפני מע״מ.</p>
         <div class="chips" role="group" aria-label="שווי ממוצע של פרויקט" data-key="deal">
@@ -811,7 +811,7 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
         </div>
       </div>
 
-      <div class="q-step" data-step="4">
+      <div class="q-step" data-step="4" data-clarity-unmask="true">
         <span class="display">מה תקציב המדיה החודשי?</span>
         <p class="hint">תקציב לפרסום בלבד, בנפרד מהתגמול שלנו.</p>
         <div class="chips" role="group" aria-label="תקציב מדיה חודשי" data-key="budget">
@@ -822,7 +822,7 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
         </div>
       </div>
 
-      <div class="q-step" data-step="5">
+      <div class="q-step" data-step="5" data-clarity-unmask="true">
         <span class="display">המוצר או השירות כבר נמכר?</span>
         <p class="hint">הכוונה למוצר או שירות שלקוחות כבר שילמו עליו.</p>
         <div class="chips" role="group" aria-label="מוצר או שירות מוכח" data-key="proven">
@@ -831,14 +831,14 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
         </div>
       </div>
 
-      <div class="q-step" data-step="time">
+      <div class="q-step" data-step="time" data-clarity-unmask="true">
         <span class="display">מתי נוח לכם לדבר?</span>
         <p class="hint">שיחת וידאו של כחצי שעה ב-Google Meet.</p>
         <div class="err" id="pkErr" role="alert"></div>
         <div id="pick"></div>
       </div>
 
-      <form class="q-step" data-step="details" id="qForm" novalidate>
+      <form class="q-step" data-step="details" id="qForm" data-clarity-mask="true" novalidate>
         <span class="display" id="dTitle">למי לשלוח את הזימון?</span>
         <p class="hint" id="dHint"></p>
         <div class="field"><label for="fName">שם מלא</label><input id="fName" name="name" autocomplete="name" required></div>
@@ -849,7 +849,7 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
         <div class="err" id="qErr" role="alert"></div>
       </form>
 
-      <div class="q-step result" data-step="ok">
+      <div class="q-step result" data-step="ok" data-clarity-mask="true">
         <span class="display">קיבלנו. בואו נקבע שיחה.</span>
         <p>בחרו מועד לשיחת וידאו של כחצי שעה. הקישור יישלח אליכם עם האישור.</p>
         <div id="bookingSlot"></div>
@@ -890,6 +890,7 @@ const CONFIG = {
   CRM_FORM_KEY: 'e8otuGWkf4j8BgKhsbw6INxT',   // טופס "שאלון התאמה - אתר הסוכנות" בחשבון אקסיס
   CRM_API: 'https://crm.axisdigital.co.il/api/public/forms/',
   META_PIXEL: '2150174475780242',   // AXIS Digital pixel. נטען רק בדומיין החי, לא בתצוגות מקומיות
+  CLARITY_ID: '',   // Microsoft Clarity: מפת חום והקלטות גלישה. ריק = כבוי
   /* מקרי בוחן. מוצג באתר רק מה שמסומן approved:true (אחרי אישור ניב/דולב והלקוח).
      approved:false מוצג רק בתצוגת אישור: ?preview=1
      { approved, name, industry, title, challenge, solution, more (נפתח בלחיצה),
@@ -923,10 +924,17 @@ if (CONFIG.META_PIXEL && !PREVIEW && ['axisdigital.co.il', 'www.axisdigital.co.i
   fbq('init', CONFIG.META_PIXEL);
   fbq('track', 'PageView');
 }
+/* Microsoft Clarity (דולב, 21.12.2026): מפת חום והקלטות. מה שמקלידים בטופס מוסתר תמיד, וגם מסך הסיום */
+if (CONFIG.CLARITY_ID && !PREVIEW && ['axisdigital.co.il', 'www.axisdigital.co.il'].includes(location.hostname)){
+  window.clarity = window.clarity || function(){ (window.clarity.q = window.clarity.q || []).push(arguments); };
+  const s = document.createElement('script'); s.async = true; s.src = 'https://www.clarity.ms/tag/' + CONFIG.CLARITY_ID; document.head.appendChild(s);
+  const ad = new URLSearchParams(location.search).get('utm_content'); if (ad) window.clarity('set', 'ad', ad);
+}
+function seen(name){ try{ if (window.clarity) window.clarity('event', name); }catch(e){} }
 /* אירועי התנהגות (quiz_start, vsl_play ...) נשלחים ל-GTM בלבד. למטא הולכים רק האירועים שדולב אישר (21.12.2026):
    PageView ו-quiz_start מכאן, Lead דרך GTM ומה-CRM, Schedule ו-Purchase מה-CRM. לא להוסיף אחרים בלי אישור. */
 const META_EVENTS = ['quiz_start'];
-function track(name, data){ try{
+function track(name, data){ seen(name); try{
   if (window.fbq && META_EVENTS.includes(name)) fbq('trackCustom', name, data||{});
   (window.dataLayer = window.dataLayer || []).push({ event: name, ...data });
 }catch(e){} }
@@ -936,7 +944,7 @@ function track(name, data){ try{
    לא לשלוח Lead גם מכאן, אחרת ייספר כפול. event_id נשלח גם ל-CRM, כדי שמטא תאחד את שני הדיווחים. */
 function trackLead(){ try{
   if (leadTracked || !firstLead) return;
-  leadTracked = true;
+  leadTracked = true; seen('lead');
   (window.dataLayer = window.dataLayer || []).push({ event: 'LeadSubmitForm1', event_id: leadEventId });
 }catch(e){} }
 
@@ -1077,7 +1085,7 @@ function show(s){
   q.querySelectorAll('.q-step').forEach(el => el.classList.toggle('on', el.dataset.step === s));
   const i = steps.indexOf(s);
   if (i >= 0){
-    cur = i;
+    cur = i; seen('quiz_step_' + (i + 1));
     $('#qCount').textContent = 'שלב '+(i+1)+' מתוך '+steps.length;
     $('#qBar').style.width = ((i+1)/steps.length*100)+'%';
     $('#qProg').setAttribute('aria-valuenow', i+1);
@@ -1336,7 +1344,7 @@ function renderBooked(b, email){
     + (!b.meetUrl ? '<p>נשלח לכם את הקישור לשיחה לפני המועד.</p>'
       : (b.alreadyBooked ? '' : '<p>הזימון נשלח ל-<span dir="ltr">'+esc(email)+'</span></p>')
         + '<p><a href="'+esc(b.meetUrl)+'" target="_blank" rel="noopener">קישור ל-Google Meet</a></p>') + '</div>';
-  show('ok'); bringCard();
+  seen('meeting_booked'); show('ok'); bringCard();
 }
 
 /* גיבוי: הליד נשמר אבל אין שעות מה-CRM. מציגים את דף הפגישות של גוגל */
