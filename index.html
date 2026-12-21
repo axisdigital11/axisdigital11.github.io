@@ -923,9 +923,11 @@ if (CONFIG.META_PIXEL && !PREVIEW && ['axisdigital.co.il', 'www.axisdigital.co.i
   fbq('init', CONFIG.META_PIXEL);
   fbq('track', 'PageView');
 }
-/* אירועי התנהגות (quiz_start, vsl_play ...): לפיקסל כאירוע מותאם, ול-GTM באותו שם */
+/* אירועי התנהגות (quiz_start, vsl_play ...) נשלחים ל-GTM בלבד. למטא הולכים רק האירועים שדולב אישר (21.12.2026):
+   PageView ו-quiz_start מכאן, Lead דרך GTM ומה-CRM, Schedule ו-Purchase מה-CRM. לא להוסיף אחרים בלי אישור. */
+const META_EVENTS = ['quiz_start'];
 function track(name, data){ try{
-  if (window.fbq) fbq('trackCustom', name, data||{});
+  if (window.fbq && META_EVENTS.includes(name)) fbq('trackCustom', name, data||{});
   (window.dataLayer = window.dataLayer || []).push({ event: name, ...data });
 }catch(e){} }
 /* הליד (דולב, 20.12.2026): כל מי שמילא פרטים ולחץ על "קביעת השיחה" נספר כליד, לא משנה מה ענה.
