@@ -2,8 +2,10 @@
 <html lang="he" dir="rtl">
 <head>
 <!-- Google Tag Manager (דולב, 20.12.2026). תגיות של גוגל מוסיפים בקונטיינר, לא כאן. -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MBM65KSZ"></script>
 <script>
+  /* ?axmap=1 = הדף מוצג כרקע של מפת החום ב-CRM, ולא לגולש. שום מדידה לא רצה */
+  window.AXMAP = /[?&]axmap=1(&|$)/.test(location.search);
+  if (!AXMAP){ const g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MBM65KSZ'; document.head.appendChild(g); }
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
@@ -918,7 +920,7 @@ const PREVIEW = new URLSearchParams(location.search).get('preview') === '1';
 if (PREVIEW) document.documentElement.classList.add('preview');
 
 /* Meta Pixel */
-if (CONFIG.META_PIXEL && !PREVIEW && ['axisdigital.co.il', 'www.axisdigital.co.il'].includes(location.hostname)){
+if (CONFIG.META_PIXEL && !PREVIEW && !AXMAP && ['axisdigital.co.il', 'www.axisdigital.co.il'].includes(location.hostname)){
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', CONFIG.META_PIXEL);
   fbq('track', 'PageView');
@@ -1198,6 +1200,7 @@ async function submit(){
   /* תקלה בשמירה: לא אומרים שהפרטים נשמרו, אלא מציעים לנסות שוב (התשובות והמועד נשמרים בטופס) */
   if (!leadSaved){ done(); show('fail'); bringCard(); return; }
   trackLead();   // השאיר פרטים ולחץ: ליד, לא משנה מה ענה
+  if (window.axTrack) axTrack.lead();   // להפרדה "השאירו פרטים" במפות החום. לא נשלח למטא או לגוגל
   if (!ticket || !when){ done(); renderGoogleBooking(); return; }
 
   let res = null, out = {};
@@ -1334,8 +1337,8 @@ function renderBooked(b, email){
   $('#bookingSlot').innerHTML = '<div class="pick-done" role="status"><b>'
     + esc(whenText(b.startAt))+'</b>'
     + (!b.meetUrl ? '<p>נשלח לכם את הקישור לשיחה לפני המועד.</p>'
-      : (b.alreadyBooked ? '' : '<p>הזימון נשלח ל-<span dir="ltr">'+esc(email)+'</span></p>')
-        + '<p><a href="'+esc(b.meetUrl)+'" target="_blank" rel="noopener">קישור ל-Google Meet</a></p>') + '</div>';
+      : (b.alreadyBooked ? '' : '<p>הזימון נשלח ל-<span dir="ltr" class="ax-mask">'+esc(email)+'</span></p>')
+        + '<p class="ax-block"><a href="'+esc(b.meetUrl)+'" target="_blank" rel="noopener">קישור ל-Google Meet</a></p>') + '</div>';
   show('ok'); bringCard();
 }
 
@@ -1350,6 +1353,21 @@ function renderGoogleBooking(){
       + '<b>הפרטים אצלנו.</b><br>נחזור אליכם לתיאום השיחה.</span></div>';
   }
   bringCard();
+}
+
+/* הקלטות גולשים ומפות חום (דולב, 21.12.2026). הנתונים ב-AXIS CRM, בק אופיס, "הקלטות גולשים" */
+if (AXMAP){
+  /* רקע למפה: גובה מסך קבוע, ודיווח לפאנל כמה הדף גבוה ואיפה כל חלק מתחיל */
+  const vh = Math.min(1400, Math.max(400, parseInt(new URLSearchParams(location.search).get('h'), 10) || 800));
+  $('.hero').style.minHeight = Math.round(vh * (innerWidth > 720 ? 1.25 : .88)) + 'px';
+  $('#mcta').style.display = 'none';
+  const report = () => parent.postMessage({ axmap: { height: Math.round(document.body.getBoundingClientRect().height),
+    sections: $$('#domains, main > section[id]').filter(s => s.offsetParent !== null).map(s => ({ id: s.id, top: Math.round(s.getBoundingClientRect().top + scrollY) })) } }, '*');
+  addEventListener('load', report);
+  new ResizeObserver(report).observe(document.body);
+} else if (!PREVIEW && ['axisdigital.co.il', 'www.axisdigital.co.il'].includes(location.hostname)){
+  const t = document.createElement('script');
+  t.src = 'ax-track.js'; document.head.appendChild(t);
 }
 </script>
 </body>
