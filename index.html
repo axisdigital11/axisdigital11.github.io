@@ -123,9 +123,12 @@ html:not(.has-vsl) .vsl-only{display:none!important}
 .vsl-poster>img,.vsl-poster>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vsl-poster>video{opacity:0;transition:opacity .4s var(--ease)}
 .vsl-poster>video.on{opacity:1}
-.vsl-poster .play{position:absolute;z-index:1;top:50%;left:50%;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 18px 44px -14px rgba(0,0,0,.75);transition:transform .25s var(--ease)}
+.vsl-poster .play{position:absolute;z-index:2;top:50%;left:50%;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 18px 44px -14px rgba(0,0,0,.75);transition:transform .25s var(--ease)}
 .vsl-poster .play .ico{width:38px;height:38px;fill:var(--ink);stroke:none;transform:translateX(3px)}
 .vsl-poster:hover .play{transform:scale(1.05)}
+/* כותרת על הסרטון, מעל כפתור ההפעלה (ניב, 22/12/2026) */
+.vsl-poster::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 60% 55% at 50% 42%,rgba(0,0,0,.42),rgba(0,0,0,0) 70%);pointer-events:none}
+.vsl-poster .vsl-title{position:absolute;z-index:2;left:0;right:0;bottom:calc(50% + 52px + 14px);text-align:center;color:#fff;font-size:46px;line-height:.95;text-shadow:0 2px 18px rgba(0,0,0,.55)}
 .vsl-poster:focus-visible{outline:4px solid var(--bronze);outline-offset:-6px}
 
 /* ===== 03 התחומים: ארבע חזיתות על קו קרקע אחד ===== */
@@ -410,6 +413,7 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
   .vsl{border-radius:18px}
   .vsl-poster .play{width:64px;height:64px;margin:-32px 0 0 -32px}
   .vsl-poster .play .ico{width:24px;height:24px;transform:translateX(2px)}
+  .vsl-poster .vsl-title{font-size:24px;bottom:calc(50% + 32px + 6px)}
   .sec-cta .btn{width:100%;justify-content:center}
   .ab-demo{display:none}
   .hero>.domains{gap:16px;margin-top:34px}
@@ -584,6 +588,7 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
         <div class="vsl" id="vsl">
           <button class="vsl-poster" id="vslPoster" type="button" aria-label="הפעלה עם קול של הסרטון של ניב ודולב, 3:11 דקות">
             <img src="img/founders/vsl-both.webp" alt="" width="1400" height="788" fetchpriority="high">
+            <span class="vsl-title display" aria-hidden="true">זאת השיטה<br>שלנו!</span>
             <span class="play"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></span>
           </button>
         </div>
@@ -770,8 +775,8 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
     </div>
 
     <div class="q" id="q" aria-live="polite" tabindex="-1">
-      <div class="q-top"><span id="qCount">שלב 1 מתוך 7</span><span>כ-2 דקות</span></div>
-      <div class="q-bar" role="progressbar" aria-label="התקדמות בשאלון" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1" id="qProg"><i id="qBar"></i></div>
+      <div class="q-top"><span id="qCount">שלב 1 מתוך 6</span><span>כ-2 דקות</span></div>
+      <div class="q-bar" role="progressbar" aria-label="התקדמות בשאלון" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" id="qProg"><i id="qBar"></i></div>
 
       <div class="q-step on" data-step="1">
         <span class="display">באיזה תחום החברה?</span>
@@ -821,15 +826,6 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
           <button type="button" class="chip" aria-pressed="false" data-crm="7,000₪-15,000₪">7,000 עד 15,000 ₪</button>
           <button type="button" class="chip" aria-pressed="false" data-crm="15,000₪-30,000₪">15,000 עד 30,000 ₪</button>
           <button type="button" class="chip" aria-pressed="false" data-crm="30,000₪ ומעלה">30,000 ₪ ומעלה</button>
-        </div>
-      </div>
-
-      <div class="q-step" data-step="5">
-        <span class="display">המוצר או השירות כבר נמכר?</span>
-        <p class="hint">הכוונה למוצר או שירות שלקוחות כבר שילמו עליו.</p>
-        <div class="chips" role="group" aria-label="מוצר או שירות מוכח" data-key="proven">
-          <button type="button" class="chip" aria-pressed="false">כן, יש לנו לקוחות משלמים</button>
-          <button type="button" class="chip" aria-pressed="false">עדיין לא</button>
         </div>
       </div>
 
@@ -1066,7 +1062,7 @@ $$('a[href="#check"]').forEach(a => a.addEventListener('click', () => { const s 
    אין תנאי סף (דולב, 20.12.2026): כל מי שמשאיר פרטים נכנס ל-CRM וליומן ונספר כליד.
    data-crm = השם של אותה תשובה בטופס ה-CRM (אותם טווחים, באתר הניסוח בלי חפיפה). */
 const q = $('#q');
-const steps = ['1','2','3','4','5','time','details'];   // העסק, מועד לשיחה, ורק בסוף פרטים אישיים (ניב, 20/12/2026)
+const steps = ['1','2','3','4','time','details'];   // העסק, מועד לשיחה, ורק בסוף פרטים אישיים (ניב, 20/12/2026)
 const LAST = steps.length - 1;
 const answers = {};
 let cur = 0, sending = false, ticket = null, leadSaved = false, slots = [], slotDay = '', slotTime = '', noTime = false, failCount = 0, leadTracked = false, firstLead = true, quizStarted = false;
@@ -1133,7 +1129,7 @@ function go(dir){
   let n = Math.min(Math.max(cur + dir, 0), LAST);
   /* בלי בחירת מועד: כשהסינון דלוק והתשובות לא עוברות, או בחזרה אחורה כשלא היו שעות */
   if (steps[n] === 'time' && dir < 0 && noTime) n += dir;
-  if (steps[n] === '5') getSlots();          // מתחילים לטעון שעות מראש, כדי שלא יחכו
+  if (steps[n] === '4') getSlots();          // מתחילים לטעון שעות מראש, כדי שלא יחכו
   if (steps[n] === 'time') return openTime();
   if (steps[n] === 'details') return openDetails();
   show(steps[n]); keepCard();
@@ -1230,7 +1226,7 @@ async function sendToCrm(p){
   const industry = answers.otherPicked ? 'תחום אחר' : answers.industry;
   const summary = [
     ['תחום', answers.otherPicked ? 'אחר: ' + (answers.industryOther || '') : answers.industry],
-    ['מחזור חודשי', answers.revenue], ['שווי ממוצע של פרויקט', answers.deal], ['תקציב מדיה', answers.budget], ['מוצר או שירות מוכח', answers.proven],
+    ['מחזור חודשי', answers.revenue], ['שווי ממוצע של פרויקט', answers.deal], ['תקציב מדיה', answers.budget],
     ['מייל', p.email], ['מועד שנבחר', p.when && whenText(p.when)]
   ].filter(([, v]) => v).map(([k, v]) => k + ': ' + v).join('\n');
   const byKey = { industry, industry_other: answers.otherPicked ? answers.industryOther : '',
