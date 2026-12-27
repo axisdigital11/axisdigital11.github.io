@@ -1077,7 +1077,6 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
 <script>
 /* ===== הגדרות — כל חומר אמיתי נכנס מכאן. מה שריק נשאר מוסתר באתר ===== */
 const CONFIG = {
-  LEAD_EVENT: 'LeadCladding',   // אירוע הליד של עמוד החיפויים בלבד
   VSL_URL: 'video/axis-vsl-cladding.mp4',        // סרטון ההיכרות: YouTube/Vimeo embed או קובץ mp4. ריק = מקטע 04 מוסתר
   VSL_LOOP: '',   // ריק = תמונת הפתיח של ניב ודולב. אפשר לשים כאן video/axis-vsl-preview.mp4 לתצוגה נעה בלי קול
   /* גיבוי בלבד: מוצג אם ה-CRM לא מחזיר שעות פנויות. פגישה שנקבעת שם לא מזיזה את הכרטיס ב-CRM */
@@ -1120,20 +1119,19 @@ if (CONFIG.META_PIXEL && !PREVIEW && !AXMAP && ['axisdigital.co.il', 'www.axisdi
 }
 /* אירועי התנהגות (quiz_start, vsl_play ...) נשלחים ל-GTM בלבד. למטא הולכים רק האירועים שדולב אישר (21.12.2026):
    PageView ו-quiz_start מכאן, Lead דרך GTM ומה-CRM, Schedule ו-Purchase מה-CRM. לא להוסיף אחרים בלי אישור. */
-const META_EVENTS = [];   // כאן quiz_start הולך ל-GTM בלבד, כדי לא להתערבב עם קהלי האתר הראשי
+const META_EVENTS = ['quiz_start'];
 function track(name, data){ try{
   if (window.fbq && META_EVENTS.includes(name)) fbq('trackCustom', name, data||{});
   (window.dataLayer = window.dataLayer || []).push({ event: name, ...data });
 }catch(e){} }
-/* ספירת לידים נפרדת מהאתר הראשי (דולב, 27.12.2026):
-   כאן נשלח אירוע ייעודי, CONFIG.LEAD_EVENT, ולא Lead. ל-GTM לא נשלח האירוע של האתר הראשי, וה-CRM מקבל countAsLead:false
-   כדי שגם השרת לא ידווח Lead על פנייה מהעמוד הזה. קמפיין החיפויים צריך להיות מכוון לאירוע הזה.
-   נספר רק אחרי שהפרטים מולאו, נלחץ "קביעת השיחה" והליד נשמר ב-CRM. פעם אחת לכל אדם. */
+/* הליד (דולב, 20.12.2026): כל מי שמילא פרטים ולחץ על "קביעת השיחה" נספר כליד, לא משנה מה ענה.
+   פעם אחת לאדם, לתמיד: מי שכבר השאיר פרטים בעבר נכנס ל-CRM כרגיל ולא נספר שוב (ה-CRM מחזיר firstLead: false).
+   האתר שולח ל-GTM את LeadSubmitForm1, והתג "Meta - Lead" בקונטיינר GTM-MBM65KSZ מדווח Lead לפיקסל.
+   לא לשלוח Lead גם מכאן, אחרת ייספר כפול. event_id נשלח גם ל-CRM, כדי שמטא תאחד את שני הדיווחים. */
 function trackLead(){ try{
   if (leadTracked || !firstLead) return;
   leadTracked = true;
-  if (window.fbq) fbq('trackCustom', CONFIG.LEAD_EVENT, {}, { eventID: leadEventId });
-  (window.dataLayer = window.dataLayer || []).push({ event: CONFIG.LEAD_EVENT, event_id: leadEventId });
+  (window.dataLayer = window.dataLayer || []).push({ event: 'LeadSubmitForm1', event_id: leadEventId });
 }catch(e){} }
 
 /* header */
@@ -1434,7 +1432,7 @@ async function sendToCrm(p){
   /* שתי העוגיות של הפיקסל עצמו, כדי שמטא תחבר בין הליד לביקור */
   const cookie = n => (document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')) || [])[1];
   const res = await fetch(base + '/submit', { method:'POST', headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({ values, website: $('#fHp').value, context:{ pageUrl: location.href, params, fbc: cookie('_fbc'), fbp: cookie('_fbp'), eventId: leadEventId, countAsLead: false } }) });
+    body: JSON.stringify({ values, website: $('#fHp').value, context:{ pageUrl: location.href, params, fbc: cookie('_fbc'), fbp: cookie('_fbp'), eventId: leadEventId } }) });
   if (!res.ok){
     const no = res.status === 400 ? await res.json().catch(() => ({})) : {};
     throw Object.assign(new Error('CRM ' + res.status), { field: no.field, text: no.error });
