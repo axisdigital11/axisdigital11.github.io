@@ -987,30 +987,15 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
     </div>
 
     <div class="q" id="q" aria-live="polite" tabindex="-1">
-      <div class="q-top"><span id="qCount">שלב 1 מתוך 5</span><span>כ-2 דקות</span></div>
-      <div class="q-bar" role="progressbar" aria-label="התקדמות בשאלון" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" id="qProg"><i id="qBar"></i></div>
+      <div class="q-top"><span id="qCount">שלב 1 מתוך 4</span><span>כ-2 דקות</span></div>
+      <div class="q-bar" role="progressbar" aria-label="התקדמות בשאלון" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" id="qProg"><i id="qBar"></i></div>
 
       <div class="q-step on" data-step="2">
         <span class="display">מה המחזור החודשי הממוצע שלכם?</span>
         <p class="hint">ממוצע בחודשים האחרונים, לפני מע״מ. הערכה מספיקה.</p>
         <div class="chips" role="group" aria-label="מחזור חודשי ממוצע" data-key="revenue">
-          <button type="button" class="chip" aria-pressed="false" data-crm="עד 100,000₪">פחות מ-100,000 ₪</button>
-          <button type="button" class="chip" aria-pressed="false" data-crm="בין 100,000₪ - 250,000₪">100,000 עד 250,000 ₪</button>
-          <button type="button" class="chip" aria-pressed="false" data-crm="בין 250,000₪ - 500,000₪">250,000 עד 500,000 ₪</button>
-          <button type="button" class="chip" aria-pressed="false" data-crm="בין 500,000₪ - 1,000,000₪">500,000 עד 1,000,000 ₪</button>
-          <button type="button" class="chip" aria-pressed="false" data-crm="1,000,000₪ ומעלה">מעל 1,000,000 ₪</button>
-        </div>
-      </div>
-
-      <div class="q-step" data-step="3">
-        <span class="display">מה שווי הפרויקט הממוצע שלכם?</span>
-        <p class="hint">של הפרויקטים שתרצו לקדם בקמפיין, לא עסקת שיא חד-פעמית. לפני מע״מ.</p>
-        <div class="chips" role="group" aria-label="שווי ממוצע של פרויקט" data-key="deal">
-          <button type="button" class="chip" aria-pressed="false" data-crm="עד 30,000₪">30,000 ₪ או פחות</button>
-          <button type="button" class="chip" aria-pressed="false" data-crm="בין 30,000₪-50,000₪">מעל 30,000 ועד 50,000 ₪</button>
-          <button type="button" class="chip" aria-pressed="false" data-crm="בין 50,000₪-100,000₪">מעל 50,000 ועד 100,000 ₪</button>
-          <button type="button" class="chip" aria-pressed="false" data-crm="בין 100,000₪-250,000₪">מעל 100,000 ועד 250,000 ₪</button>
-          <button type="button" class="chip" aria-pressed="false" data-crm="250,000₪ ומעלה">מעל 250,000 ₪</button>
+          <button type="button" class="chip" aria-pressed="false">20,000 עד 50,000 ₪</button>
+          <button type="button" class="chip" aria-pressed="false">מעל 50,000 ₪</button>
         </div>
       </div>
 
@@ -1018,10 +1003,9 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
         <span class="display">מה תקציב הפרסום החודשי שלכם?</span>
         <p class="hint">הסכום שמיועד לפרסום עצמו. הערכה מספיקה.</p>
         <div class="chips" role="group" aria-label="תקציב מדיה חודשי" data-key="budget">
-          <button type="button" class="chip" aria-pressed="false" data-crm="עד 7,000₪">פחות מ-7,000 ₪</button>
-          <button type="button" class="chip" aria-pressed="false" data-crm="7,000₪-15,000₪">7,000 עד 15,000 ₪</button>
-          <button type="button" class="chip" aria-pressed="false" data-crm="15,000₪-30,000₪">15,000 עד 30,000 ₪</button>
-          <button type="button" class="chip" aria-pressed="false" data-crm="30,000₪ ומעלה">30,000 ₪ ומעלה</button>
+          <button type="button" class="chip" aria-pressed="false">עד 2,000 ₪</button>
+          <button type="button" class="chip" aria-pressed="false">2,000 עד 5,000 ₪</button>
+          <button type="button" class="chip" aria-pressed="false">מעל 5,000 ₪</button>
         </div>
       </div>
 
@@ -1248,7 +1232,7 @@ $$('a[href="#check"]').forEach(a => a.addEventListener('click', () => { const s 
    אין תנאי סף (דולב, 20.12.2026): כל מי שמשאיר פרטים נכנס ל-CRM וליומן ונספר כליד.
    data-crm = השם של אותה תשובה בטופס ה-CRM (אותם טווחים, באתר הניסוח בלי חפיפה). */
 const q = $('#q');
-const steps = ['2','3','4','time','details'];   // העסק, מועד לשיחה, ורק בסוף פרטים אישיים (ניב, 20/12/2026)
+const steps = ['2','4','time','details'];   // העסק, מועד לשיחה, ורק בסוף פרטים אישיים (ניב, 20/12/2026)
 const LAST = steps.length - 1;
 const answers = {};
 let cur = 0, sending = false, ticket = null, leadSaved = false, slots = [], slotDay = '', slotTime = '', noTime = false, failCount = 0, leadTracked = false, firstLead = true, quizStarted = false;
@@ -1401,7 +1385,7 @@ async function sendToCrm(p){
   const industry = 'תחום אחר', cladding = 'חיפויים';
   const summary = [
     ['עמוד', 'חיפויים'], ['תחום', cladding],
-    ['מחזור חודשי', answers.revenue], ['שווי ממוצע של פרויקט', answers.deal], ['תקציב מדיה', answers.budget],
+    ['מחזור חודשי', answers.revenue], ['תקציב פרסום חודשי', answers.budget],
     ['מייל', p.email], ['מועד שנבחר', p.when && whenText(p.when)]
   ].filter(([, v]) => v).map(([k, v]) => k + ': ' + v).join('\n');
   const byKey = { industry, industry_other: cladding,
