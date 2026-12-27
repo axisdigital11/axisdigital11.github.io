@@ -12,18 +12,18 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AXIS | שיווק לחברות חיפויים</title>
+<title>AXIS | מערכי צמיחה לחברות חיפויים</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="מערך שיווק לחברות חיפויים שרוצות פרויקטים גדולים יותר, ולקוחות שמבינים את ההבדל לפני שהם שואלים על המחיר.">
+<meta name="description" content="אנחנו בונים לחברות חיפויים מערך שיווק ומכירות שמכוון לפרויקטים שהן באמת רוצות לבצע, במטרה להגדיל את ההכנסות והרווחיות.">
 <link rel="canonical" href="https://axisdigital.co.il/cladding/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta property="og:site_name" content="AXIS">
-<meta property="og:title" content="AXIS | שיווק לחברות חיפויים">
-<meta property="og:description" content="מערך שיווק לחברות חיפויים שרוצות פרויקטים גדולים יותר, ולקוחות שמבינים את ההבדל לפני שהם שואלים על המחיר.">
+<meta property="og:title" content="AXIS | מערכי צמיחה לחברות חיפויים">
+<meta property="og:description" content="אנחנו בונים לחברות חיפויים מערך שיווק ומכירות שמכוון לפרויקטים שהן באמת רוצות לבצע, במטרה להגדיל את ההכנסות והרווחיות.">
 <meta property="og:url" content="https://axisdigital.co.il/cladding/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F4F2EE">
+<meta name="theme-color" content="#191919">
 <link rel="preload" href="fonts/karantina-hebrew-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/heebo-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -130,24 +130,6 @@ html:not(.has-vsl) .vsl-only{display:none!important}
 .vsl-poster .vsl-title{position:absolute;z-index:2;left:0;right:0;bottom:calc(50% + 52px + 14px);text-align:center;color:#fff;font-size:46px;line-height:.95;text-shadow:0 2px 18px rgba(0,0,0,.55)}
 .vsl-poster:focus-visible{outline:4px solid var(--bronze);outline-offset:-6px}
 
-/* ===== 03 התחומים: ארבע חזיתות על קו קרקע אחד ===== */
-.hero>.domains{display:grid;grid-template-columns:auto 60px minmax(0,1fr);gap:44px;align-items:center;margin-top:52px}
-.domains h2{font-size:43px;line-height:1.05;margin:0;color:var(--text-2);white-space:nowrap}
-.dom-arrow{display:block}
-.dom-arrow svg{display:block;width:60px;height:40px;overflow:visible}
-.dom-arrow path{animation:domPunch 1.6s ease-out infinite}
-.dom-arrow path:first-child{animation-delay:.12s}
-.dom-arrow.off path{animation-play-state:paused}
-@keyframes domPunch{0%,55%,100%{transform:none}20%{transform:translateX(-11px)}35%{transform:translateX(2px)}}
-.elev{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin:0}
-.elev svg{display:block;width:100%;height:82px;fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;border-bottom:2px solid var(--ink)}
-.elev svg .b{stroke:var(--bronze)}
-.elev svg .f{fill:var(--sand);stroke:var(--bronze)}
-.elev svg .t{stroke-width:2}
-.elev li>div{text-align:center;padding-inline:8px}
-.elev h3{font-family:var(--f-display);font-size:27px;line-height:1;margin:12px 0 2px}
-.elev p{color:var(--text-2);font-size:16.5px;line-height:1.4}
-
 /* ===== 04 PAINS ===== */
 .on-ink{background:var(--ink);color:#fff}
 #painsH .l+.l{color:var(--bronze-on-ink)}
@@ -158,7 +140,6 @@ html:not(.has-vsl) .vsl-only{display:none!important}
 .pain .ic .ico{width:28px;height:28px}
 .pain h3{font-size:25px;line-height:1.3;margin-bottom:8px}
 .pain p{color:rgba(255,255,255,.8);font-size:20px;line-height:1.55}
-.bridge{margin-top:44px;font-size:clamp(21px,2vw,27px);font-weight:600;line-height:1.4;max-width:900px;text-wrap:balance}
 
 /* ===== 05 מי אנחנו + מקרי בוחן ===== */
 .founders{background:var(--paper-2);padding-bottom:0}
@@ -196,20 +177,6 @@ html:not(.has-vsl) .vsl-only{display:none!important}
 .case-quote{grid-column:1/-1;padding:26px 38px;background:var(--paper);border-top:1px solid var(--line);font-size:19px}
 .case-quote cite{display:block;margin-top:6px;font-style:normal;font-size:18px;color:var(--text-2)}
 .sec-cta{margin-top:40px}
-
-/* ===== 06 METHOD ===== */
-.steps{list-style:none;position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin-top:56px}
-.steps::before,.steps::after{content:"";position:absolute;top:35px;inset-inline-start:36px;width:calc((100% - 88px)/3*2 + 88px);height:3px;background:var(--line-2)}
-.steps::after{background:var(--bronze);transform-origin:100% 50%}
-.steps.wait::after{transform:scaleX(0)}
-.steps.go::after{transform:none;transition:transform 1.1s var(--ease)}
-.steps li{position:relative;z-index:1}
-.steps .nd{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;box-shadow:0 0 0 10px var(--paper)}
-.steps .nd .ico{width:32px;height:32px}
-.steps h3{font-family:var(--f-display);font-size:42px;line-height:.95;margin:28px 0 12px;text-wrap:balance}
-.steps p{color:var(--text-2);font-size:20px;line-height:1.55}
-.duty{display:flex;align-items:center;gap:20px;margin-top:56px;background:var(--sand);border-radius:22px;padding:26px 30px;font-size:21px;font-weight:600;line-height:1.45}
-.duty .ico{width:34px;height:34px;color:var(--bronze)}
 
 /* ===== 10 התאמה + שאלון ===== */
 .check{background:var(--ink);color:#fff}
@@ -324,10 +291,6 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
   header.open .nav ul{display:grid;position:absolute;top:100%;inset-inline:0;background:var(--paper);padding:10px 20px 20px;gap:0;box-shadow:0 20px 30px -20px rgba(25,25,25,.35);border-top:1px solid var(--line)}
   header.open .nav ul a{display:block;padding:14px 4px;font-size:17px;color:var(--ink);border-bottom:1px solid var(--line)}
   .hero{min-height:0}
-  .tech-stage,.f-grid,.check-grid{grid-template-columns:1fr;gap:44px}
-  .tech-stage{display:flex;flex-direction:column;align-items:stretch;gap:10px}
-  .tabs{display:contents}
-  .screen-col{margin:4px 0 14px}
   .check .lead{max-width:none}
 }
 @media (max-width:720px){
@@ -349,14 +312,6 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
   .vsl-poster .play .ico{width:24px;height:24px;transform:translateX(2px)}
   .vsl-poster .vsl-title{font-size:24px;bottom:calc(50% + 32px + 6px)}
   .sec-cta .btn{width:100%;justify-content:center}
-  .ab-demo{display:none}
-  .hero>.domains{gap:16px;margin-top:34px}
-  .domains h2{font-size:min(27px,7vw);margin:0}
-  .elev svg{height:50px;stroke-width:4}
-  .elev svg .t{stroke-width:2.6}
-  .elev h3{font-size:18.5px;margin:9px 0 0}
-  .elev p{display:none}
-  .elev li>div{padding:0}
   #painsH .l{display:inline}
   #painsH .l+.l::before{content:" "}
   .pains-list{grid-template-columns:1fr;gap:12px;margin-top:28px}
@@ -365,7 +320,6 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
   .pain .ic .ico{width:22px;height:22px}
   .pain h3{font-size:19px;margin-bottom:4px}
   .pain p{font-size:16.5px}
-  .bridge{margin-top:28px;font-size:19px}
   .founders{padding-bottom:0}
   .f-grid{gap:26px}
   .f-grid h2{margin-bottom:14px}
@@ -388,47 +342,6 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
   .case-stat b{font-size:76px}
   .case-stat small{font-size:16.5px}
   .sec-cta{margin-top:24px}
-  .steps{grid-template-columns:1fr;gap:30px;margin-top:30px}
-  .steps li{display:grid;grid-template-columns:52px 1fr;gap:0 18px}
-  .steps .nd{width:52px;height:52px;grid-row:span 2;box-shadow:0 0 0 6px var(--paper)}
-  .steps .nd .ico{width:24px;height:24px}
-  .steps h3{font-size:31px;margin:4px 0 6px}
-  .steps p{font-size:16.5px}
-  .steps::before,.steps::after{top:20px;inset-inline-start:25px;width:2px;height:auto;bottom:110px}
-  .steps::after{transform-origin:50% 0}
-  .steps.wait::after{transform:scaleY(0)}
-  .steps.go::after{transform:none}
-  .duty{margin-top:32px;padding:20px 18px;gap:14px;font-size:17px;border-radius:18px;align-items:flex-start}
-  .duty .ico{width:26px;height:26px}
-  .tech-stage{margin-top:24px}
-  .tab{padding:16px 16px;grid-template-columns:26px 1fr}
-  .tab>.ico{width:24px;height:24px}
-  .tab b{font-size:18.5px}
-  .tab span.p{font-size:16px}
-  .viewport{aspect-ratio:1/1}
-  .shot>img{object-position:30% top}
-  .shot.phones{gap:12px}
-  .shot.phones img{border-radius:14px}
-  .real-note{font-size:14.5px;margin-top:12px}
-  .real-note .ico{width:17px;height:17px;margin-top:3px}
-  .resp{grid-template-columns:1fr;margin-top:30px;border-radius:20px}
-  .resp>div,.resp>div+div{padding:26px 22px}
-  .resp h3{font-size:38px;margin-bottom:16px}
-  .resp ul{gap:10px}
-  .resp li{font-size:17px}
-  .resp li .ico{width:19px;height:19px;margin-top:3px}
-  .resp-mid{display:none}
-  .terms-note{font-size:15.5px;margin-top:18px}
-  .ab{margin-top:24px;gap:18px}
-  .ab-head,.ab-row.vis{display:none}
-  .ab-row{grid-template-columns:1fr;gap:0}
-  .ab-row>div{padding:16px 18px;font-size:17px;border-radius:18px}
-  .ab-row small{display:block;font-size:14.5px;font-weight:700;margin-bottom:2px}
-  .ab-now{border-radius:18px 18px 0 0!important;border-bottom:0}
-  .ab-goal{border-radius:0 0 18px 18px!important}
-  .ab-goal small{color:var(--bronze-on-ink)}
-  .ab-ar{display:none}
-  .ab-note{font-size:15.5px}
   .check-grid{gap:30px}
   .faq-list{margin-top:16px}
   .faq-list summary{font-size:17.5px;padding:20px 0}
@@ -449,18 +362,213 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
   .err,.q-back{font-size:15px}.result p{font-size:16.5px}.pick-done{padding:20px}.pick-done b{font-size:19px}.pick h4{font-size:16px}.pick .chip{font-size:16px}.pick-days .chip small{font-size:14px}
 }
 
-/* הסרטון בפתיח. במובייל/טאבלט: כותרת, סרטון, כפתורים */
 .hero-vid{width:100%;scroll-margin-top:110px}
 .hero-vid .vsl{margin-top:0}
-@media (max-width:1000px){.hero>.domains{grid-template-columns:minmax(0,1fr)}.dom-arrow{display:none}.hero-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}.hero-grid>div:first-child{display:contents}.hero .hero-vid{order:2;max-width:760px;margin:30px auto 0}.hero .cta-row{order:3;margin-top:26px}.hero .fitline{order:4;margin-top:18px}}
-@media (max-width:720px){.hero .hero-vid{margin-top:22px}.hero .cta-row{margin-top:18px}}
 
-/* עמוד חיפויים: בלי תפריט, רק לוגו וכפתור */
+/* =====================================================================
+   עמוד חיפויים (/cladding/). שדרוג לפי האפיון של דולב.
+   בז׳ על רקע כהה = var(--bronze-on-ink), כמו באתר הראשי. על רקע בהיר הבז׳ הוא רקע ולא צבע טקסט, כדי שיהיה קריא.
+   ===================================================================== */
+:root{--beige:#D9C3A5}
 .nav-end{display:flex!important}
+header{color:var(--ink)}
+header:not(.scrolled){color:#fff}
+header:not(.scrolled) .btn{background:#fff;color:var(--ink);box-shadow:none}
+.btn-line{color:#fff;border:1px solid rgba(255,255,255,.34)}
+.btn-line:hover{background:rgba(255,255,255,.08)}
+.hi,.endline b{color:var(--beige)}
 #painsH .l{display:block!important}
+#painsH .l+.l{color:inherit}
 #painsH .l+.l::before{content:none!important}
-.founders{padding-bottom:88px}
-@media (max-width:720px){.founders{padding-bottom:52px}}
+
+/* hero */
+.hero{padding:130px 0 64px}
+.hero-grid{align-items:start;grid-template-columns:1fr 1.12fr;gap:64px}
+.eyebrow{font-size:19px;font-weight:500;color:rgba(255,255,255,.78);margin-bottom:22px}
+.eyebrow b{font-family:var(--f-num);letter-spacing:.12em;color:#fff}
+.hero h1{font-size:clamp(60px,5.5vw,104px);line-height:.9}
+.hero h1 .l2{color:var(--beige);background:none;-webkit-text-fill-color:currentColor;width:auto;margin:.1em 0 0;padding:0}
+.hero .lead{font-size:23px;line-height:1.55;color:var(--text-on-ink);margin-top:28px}
+.hero .lead.strong{margin-top:14px;color:#fff;font-weight:500}
+.vsl{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 50px 90px -50px #000}
+.vsl-poster::before{background:linear-gradient(180deg,rgba(14,12,10,0) 48%,rgba(14,12,10,.88) 92%)}
+.vsl-poster .play{top:44%}
+.vsl-h{position:absolute;z-index:2;inset:auto 0 0 0;margin:0;padding:0 34px 26px;text-align:center;color:#fff;font-size:50px;line-height:.95;pointer-events:none}
+.vsl-sub{margin-top:22px;font-size:20px;line-height:1.55;color:var(--text-on-ink)}
+.vsl-cta{margin-top:20px}
+
+/* כאבים */
+.pains .lead{max-width:900px}
+.pains-list{grid-template-columns:repeat(3,1fr);gap:18px}
+.pain{display:block;background:var(--card);border-color:var(--line);box-shadow:var(--shadow-card);padding:32px 30px 34px}
+.pain .ic{background:var(--sand);color:var(--bronze);margin-bottom:22px}
+.pain h3{font-family:var(--f-display);font-size:38px;line-height:.95;margin-bottom:10px}
+.pain p{color:var(--text-2)}
+.say{margin-top:26px;background:var(--beige);color:var(--ink);border-radius:28px;padding:44px 48px;font-family:var(--f-display);font-size:clamp(40px,4vw,60px);line-height:1;text-wrap:balance}
+.say span{display:block;opacity:.72;margin-bottom:.14em}
+.say b{font-weight:700}
+
+/* שיטת העבודה */
+.path-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:88px;align-items:start}
+.path-head{position:sticky;top:150px}
+.path-head h2{font-size:clamp(54px,5.4vw,84px)}
+.path{list-style:none;position:relative;--p:1}
+.path::before,.path::after{content:"";position:absolute;inset-inline-start:33px;top:34px;bottom:120px;width:2px;background:var(--line-on-ink)}
+.path::after{background:var(--beige);transform-origin:50% 0;transform:scaleY(var(--p))}
+.path li{position:relative;z-index:1;display:grid;grid-template-columns:68px 1fr;gap:0 30px;padding-bottom:52px}
+.path li:last-child{padding-bottom:0}
+.path .n{grid-row:span 2;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-num);font-size:26px;font-weight:600;background:var(--ink);border:2px solid rgba(255,255,255,.26);color:#fff;transition:background .4s var(--ease),color .4s var(--ease),border-color .4s var(--ease)}
+.path li.on .n{background:var(--beige);border-color:var(--beige);color:var(--ink)}
+.path h3{font-family:var(--f-display);font-size:46px;line-height:.95;padding-top:12px;margin-bottom:10px}
+.path p{font-size:21px;line-height:1.55;color:var(--text-on-ink)}
+.endline{display:flex;align-items:center;justify-content:space-between;gap:40px;margin-top:72px;padding-top:44px;border-top:1px solid var(--line-on-ink)}
+.endline p{font-family:var(--f-display);font-weight:700;font-size:clamp(38px,3.6vw,54px);line-height:1;max-width:900px;text-wrap:balance}
+.endline b{display:block}
+.endline.big p{font-size:clamp(46px,4.8vw,74px)}
+
+/* מערכת */
+.tech .lead{max-width:860px}
+.flow-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;margin-top:48px;align-items:start}
+.flow{list-style:none;position:relative}
+.flow::before{content:"";position:absolute;inset-inline-start:15px;top:20px;bottom:150px;width:2px;background:var(--line-2)}
+.flow li{position:relative;padding:0 56px 0 0;padding-inline:56px 0}
+.flow li::before{content:"";position:absolute;inset-inline-start:7px;top:12px;width:18px;height:18px;border-radius:50%;background:var(--paper);border:3px solid var(--bronze);box-shadow:0 0 0 6px var(--paper);transition:background .3s var(--ease)}
+.flow li.on::before{background:var(--bronze)}
+.flow h3{font-family:var(--f-display);font-size:42px;line-height:1;margin-bottom:8px}
+.flow p{font-size:20.5px;line-height:1.55;color:var(--text-2)}
+.flow .m{display:none}
+.scr{background:#0e0e0e;border-radius:24px;padding:10px;box-shadow:0 44px 80px -56px rgba(25,25,25,.8)}
+.scr-in{position:relative;aspect-ratio:16/10;border-radius:15px;overflow:hidden;background:#2a2622}
+.scr-in figure{position:absolute;inset:0;opacity:0;transform:scale(1.02);transition:opacity .45s var(--ease),transform .7s var(--ease)}
+.scr-in figure.on{opacity:1;transform:none}
+.scr-in img{width:100%;height:100%;object-fit:cover;object-position:top}
+.scr-in .ph{display:grid;place-items:center}
+.scr-in .ph img{height:94%;width:auto;border-radius:22px;border:1px solid rgba(255,255,255,.14)}
+@media (min-width:1001px){
+  .flow li{min-height:330px;transition:opacity .35s var(--ease)}
+  .flow li:last-child{min-height:300px}
+  html.anim .flow li:not(.on){opacity:.42}
+  .flow-screen{position:sticky;top:150px}
+}
+.demo-note{font-size:17px;color:var(--text-3);margin-top:18px}
+.split{display:grid;grid-template-columns:1fr 1fr;margin-top:44px;border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.split>div{padding:32px 36px}
+.split>div:first-child{background:var(--beige)}
+.split h3{font-family:var(--f-display);font-size:40px;line-height:1;margin-bottom:8px}
+.split p{font-size:20.5px;line-height:1.5}
+
+/* A -> B */
+.shift h2{max-width:1000px}
+.pairs{display:grid;gap:12px;margin-top:52px}
+.pair{display:grid;grid-template-columns:1fr 70px 1.12fr;align-items:stretch}
+.pair>i{display:grid;place-items:center;color:var(--beige);font-style:normal}
+.pair>i .ico{width:32px;height:32px;stroke-width:2}
+.pair .pa,.pair .pb{border-radius:18px;padding:24px 28px;font-size:22.5px;line-height:1.4;display:flex;align-items:center}
+.pair .pa{border:1.5px dashed rgba(255,255,255,.26);color:rgba(255,255,255,.68)}
+.pair .pb{background:var(--beige);color:var(--ink);font-weight:700}
+.pair small{display:none}
+.pair.heads .pa,.pair.heads .pb{border:0;background:none;padding:0 2px 6px;gap:16px;font-family:var(--f-display);font-size:42px;font-weight:700;line-height:1;color:#fff}
+.pair.heads .pa{color:rgba(255,255,255,.62)}
+.pt{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;flex:none;font-family:var(--f-num);font-size:25px;border:1.5px dashed rgba(255,255,255,.4)}
+.heads .pb .pt{background:var(--beige);color:var(--ink);border:0}
+.pair.vis .pa{position:relative;height:216px;padding:0;overflow:hidden}
+.pair.vis .pb{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:start;padding:22px;background:#2b2622;border:1px solid rgba(217,195,165,.35)}
+.bit{position:absolute;display:inline-flex;align-items:center;gap:8px;background:#2f2c2a;border:1px solid var(--line-on-ink);border-radius:12px;padding:9px 14px;font-size:17.5px;color:rgba(255,255,255,.8);transform:rotate(var(--r,0deg));white-space:nowrap}
+.bit .ico{width:17px;height:17px;color:var(--beige)}
+.lane{display:grid;gap:9px}
+.lane span{font-size:17.5px;font-weight:600;color:#fff;padding-bottom:7px;border-bottom:1px solid var(--line-on-ink);white-space:nowrap}
+.lane em{height:34px;border-radius:9px;background:rgba(217,195,165,.2)}
+.lane em.ok{background:var(--beige)}
+.fine{margin-top:26px;font-size:17px;color:rgba(255,255,255,.62)}
+
+/* מי אנחנו */
+.founders{padding:104px 0}
+.f-txt p{font-size:21.5px;line-height:1.6;color:var(--text-2);margin-top:14px;max-width:660px}
+.f-txt strong{color:var(--ink)}
+.f-txt .mark{font-size:25px;text-wrap:balance;font-weight:700;line-height:1.7}
+.f-txt mark{background:var(--beige);color:var(--ink);padding:.1em .35em;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* למי מתאים */
+.fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:88px;align-items:start}
+.gate{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink);margin-top:12px}
+.gate>div{padding:22px 0 0}
+.gate small{display:block;font-size:18px;color:var(--text-2)}
+.gate b{font-family:var(--f-display);font-size:52px;line-height:1.05;white-space:nowrap}
+.fit-t{font-size:22px;font-weight:700;margin-bottom:6px}
+.fit-list{list-style:none;margin-bottom:34px}
+.fit-list li{display:flex;gap:18px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line-2);font-size:23px;line-height:1.4;font-weight:500}
+.fit-list .ico{width:34px;height:34px;padding:7px;border-radius:50%;background:var(--beige);stroke-width:2.6}
+
+/* כניסה עדינה בגלילה. נוסף רק כש-JS פעיל והמשתמש לא ביקש צמצום תנועה */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+html.anim .pair:not(.heads):not(.vis) .pb{clip-path:inset(0 0 0 100%);transition:clip-path .8s var(--ease) .15s}
+html.anim .pair.in .pb{clip-path:inset(0)}
+
+@media (max-width:1000px){
+  .hero-grid{display:grid;grid-template-columns:1fr;gap:44px}
+  .hero-grid>div:first-child{display:block}
+  .hero .hero-vid{max-width:none;margin:0}
+  .path-grid,.flow-grid,.fit-grid,.f-grid,.check-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+  .path-head{position:static}
+  .pains-list{grid-template-columns:1fr 1fr}
+  .flow-screen{display:none}
+  .flow li{padding-bottom:40px}
+  .flow::before{bottom:40px}
+  .flow .m{display:block;margin-top:18px;border-radius:16px;overflow:hidden;background:var(--sand);aspect-ratio:16/11;border:1px solid var(--line)}
+  .flow .m img{width:100%;height:100%;object-fit:cover;object-position:60% 0}
+  .flow .m.ph{background:#2a2622;aspect-ratio:1/1;padding:18px 0 0;display:grid;justify-items:center}
+  .flow .m.ph img{width:76%;height:100%;object-position:50% 0;border-radius:18px 18px 0 0}
+}
+@media (max-width:720px){
+  .hero{padding:92px 0 48px}
+  .hero-grid{gap:38px}
+  .eyebrow{font-size:14.5px;margin-bottom:14px}
+  .hero h1{font-size:clamp(42px,13.2vw,58px)}
+  .hero .lead{font-size:17.5px;margin-top:18px}
+  .hero .lead.strong{margin-top:10px}
+  .hero .cta-row{margin-top:24px}
+  .vsl-h{font-size:27px;padding:0 16px 14px}
+  .vsl-poster .play{top:40%}
+  .vsl-sub{font-size:16.5px;margin-top:16px}
+  .vsl-cta .btn,.endline .btn,.fit-grid .btn{width:100%;justify-content:center}
+  .pains-list{grid-template-columns:1fr}
+  .pain{display:grid;padding:20px 18px}
+  .pain .ic{margin:0}
+  .pain h3{font-size:28px;margin-bottom:5px}
+  .say{font-size:32px;padding:28px 22px;border-radius:20px;margin-top:14px}
+  .path-head h2{font-size:clamp(40px,11.6vw,50px)}
+  .path li{grid-template-columns:46px 1fr;gap:0 16px;padding-bottom:32px}
+  .path .n{width:46px;height:46px;font-size:19px}
+  .path::before,.path::after{inset-inline-start:22px;bottom:90px}
+  .path h3{font-size:32px;padding-top:8px;margin-bottom:6px}
+  .path p{font-size:16.5px}
+  .endline,.endline.big{flex-direction:column;align-items:stretch;gap:24px;margin-top:40px;padding-top:30px}
+  .endline p{font-size:33px}.endline.big p{font-size:38px}
+  .flow-grid{margin-top:32px}
+  .flow li{padding-inline:40px 0;padding-bottom:34px}
+  .flow h3{font-size:31px}.flow p{font-size:16.5px}
+  .demo-note{font-size:14.5px;margin-top:0}
+  .split{grid-template-columns:1fr;margin-top:26px;border-radius:20px}
+  .split>div{padding:22px 20px}.split h3{font-size:31px}.split p{font-size:16.5px}
+  .pairs{margin-top:30px;gap:14px}
+  .pair.vis,.pair.heads{display:none}
+  .pair{grid-template-columns:1fr}
+  .pair>i{display:none}
+  .pair .pa,.pair .pb{display:block;font-size:17.5px;padding:14px 18px 15px}
+  .pair .pa{border-radius:16px 16px 0 0;border-bottom:0}
+  .pair .pb{border-radius:0 0 16px 16px}
+  .pair small{display:block;font-size:14px;font-weight:700;margin-bottom:1px;opacity:.75}
+  .fine{font-size:14.5px;margin-top:18px}
+  .founders{padding:64px 0}
+  .f-txt p{font-size:17px;margin-top:12px}.f-txt .mark{font-size:19.5px}
+  .fit-grid,.f-grid,.check-grid{gap:30px}
+  .gate b{font-size:36px}.gate small{font-size:15px}
+  .fit-t{font-size:18px}
+  .fit-list{margin-bottom:26px}
+  .fit-list li{font-size:17.5px;padding:15px 0;gap:14px}
+  .fit-list .ico{width:28px;height:28px;padding:6px}
+}
 </style>
 </head>
 <body>
@@ -495,90 +603,166 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
 <header id="hdr">
   <nav class="wrap nav" aria-label="ניווט ראשי">
     <a class="logo" href="#top" aria-label="AXIS digital agency - לראש העמוד"><span class="lw"><svg class="la" viewBox="0 0 80 88" aria-hidden="true"><path d="M0 88 31 0h18l31 88H62L40 22 18 88z"/><rect x="18" y="48" width="44" height="12"/></svg>XIS</span><span class="ls">digital agency</span></a>
-    <div class="nav-end"><a class="btn btn-ink" href="#check">בדקו התאמה</a></div>
+    <div class="nav-end"><a class="btn btn-ink" href="#check">לבדיקת התאמה</a></div>
   </nav>
 </header>
 
 <main id="main">
 <div id="top"></div>
 
-<!-- ===== 01 HERO ===== -->
-<section class="hero" aria-labelledby="h1">
+<!-- ===== 01 HERO + 02 VSL ===== -->
+<section class="hero on-ink" aria-labelledby="h1">
   <div class="wrap">
     <div class="hero-grid">
-      <div>
-        <h1 id="h1"><span class="l1">שולחים עוד הצעת מחיר למטר,</span><span class="l2">והלקוח סוגר עם מי שזול יותר?</span></h1>
-        <p class="lead">אנחנו בונים לחברות חיפויים מערך שיווק שמכוון לפרויקטים הגדולים, ומראה ללקוח את ההבדל בעבודה שלכם לפני שהוא שואל על המחיר.</p>
-        <div class="cta-row">
-          <a class="btn btn-ink" href="#check">בדקו התאמה<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-        <p class="fitline">לחברות עם מחזור חודשי מ-100,000&nbsp;₪ ועסקאות מעל 30,000&nbsp;₪.</p>
+      <div class="hero-txt">
+        <p class="eyebrow"><b dir="ltr">AXIS</b> - מערכי צמיחה לחברות חיפויים</p>
+        <h1 id="h1" data-lines="5"><span class="l1">משקיעים אלפי שקלים בשיווק שמייצר לכם פניות,</span> <span class="l2">אבל לא מגדיל לכם את ההכנסות?</span></h1>
+        <p class="lead">אם אתם מבצעים פרויקטים בתחום החיפויים, אנחנו בונים לכם מערך שיווק ומכירות שמכוון לפרויקטים שאתם באמת רוצים לבצע.</p>
+        <p class="lead strong">המטרה שלנו היא לא רק לייצר לכם יותר פניות, אלא להגדיל את ההכנסות והרווחיות של העסק שלכם.</p>
+        <div class="cta-row"><a class="btn btn-light" href="#check">לבדיקת התאמה<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
       </div>
       <div class="hero-vid vsl-only" id="watch">
         <div class="vsl" id="vsl">
           <button class="vsl-poster" id="vslPoster" type="button" aria-label="הפעלה עם קול של הסרטון של ניב ודולב, 2:54 דקות">
             <img src="img/founders/vsl-both.webp" alt="" width="1400" height="788" fetchpriority="high">
-            <span class="vsl-title display" aria-hidden="true">זאת השיטה<br>שלנו!</span>
             <span class="play"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></span>
           </button>
+          <h2 class="vsl-h">למה יותר פניות לא בהכרח מייצרות יותר עסקאות?</h2>
         </div>
+        <p class="vsl-sub">ניב ודולב, המייסדים של AXIS, מסבירים איך אנחנו בונים מערך צמיחה לחברות חיפויים, ומה צריך להשתנות כדי שהשיווק שלכם יתחיל לעבוד לטובת העסק.</p>
+        <div class="vsl-cta"><a class="btn btn-line" href="#check">לבדיקת התאמה<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
       </div>
     </div>
   </div>
-
-  <div class="wrap domains" id="domains">
-    <h2 id="domH">לחברות חיפויים שמבצעות פרויקטים גדולים.</h2>
-    <span class="dom-arrow" aria-hidden="true"><svg viewBox="0 0 60 40"><defs><linearGradient id="domG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="60" y2="0"><stop offset="0" stop-color="#6B64F2"/><stop offset=".5" stop-color="#A257F7"/><stop offset="1" stop-color="#E34AA7"/></linearGradient></defs><g fill="url(#domG)"><path d="M16 0h14L14 20l16 20H16L0 20z"/><path d="M46 0h14L44 20l16 20H46L30 20z"/></g></svg></span>
-    <ul class="elev">
-      <li><svg viewBox="0 0 220 120" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M24 119V20h172v99"/><path class="t" d="M24 45h172M24 70h172M24 95h92M66 20v25M128 20v25M164 20v25M46 45v25M96 45v25M150 45v25M70 70v25M112 70v25M50 95v24M92 95v24"/><path class="f" d="M116 82h52v37h-52z"/><path class="b" d="M142 82v37"/></svg><div><h3>אבן טבעית</h3><p>חזיתות ובתים פרטיים.</p></div></li>
-      <li><svg viewBox="0 0 220 120" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M24 119V14h172v105"/><path d="M24 49h172M24 84h172M81 14v105M139 14v105"/><path class="f" d="M81 49h58v35H81z"/><path class="b t" d="M88 56h.1M132 56h.1M88 77h.1M132 77h.1"/><path class="t" d="M31 21h.1M74 21h.1M146 21h.1M189 21h.1M31 91h.1M74 91h.1M146 91h.1M189 91h.1"/></svg><div><h3>HPL ואלומיניום</h3><p>מבני מגורים ומסחר.</p></div></li>
-      <li><svg viewBox="0 0 220 120" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M20 119V22h180v97"/><path class="t" d="M34 22v97M48 22v97M62 22v97M76 22v97M90 22v97M158 22v97M172 22v97M186 22v97"/><path class="f" d="M102 40h44v40h-44z"/><path class="b" d="M124 40v40"/><path class="t" d="M102 22v18M116 22v18M132 22v18M146 22v18M102 80v39M116 80v39M132 80v39M146 80v39"/></svg><div><h3>עץ ודמוי עץ</h3><p>חוץ, פרגולות וכניסות.</p></div></li>
-      <li><svg viewBox="0 0 220 120" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M20 119V14h180v105"/><path class="t" d="M34 14v78M46 14v78M58 14v78M162 14v78M174 14v78M186 14v78"/><path class="f" d="M74 32h72v42H74z"/><path class="b" d="M52 119V96h116v23M52 107h116"/></svg><div><h3>חיפויי פנים</h3><p>לובאים, משרדים וסלונים.</p></div></li>
-    </ul>
-  </div>
 </section>
 
-<!-- ===== 02 כאב ===== -->
-<section class="pains on-ink" id="pains" aria-labelledby="painsH">
+<!-- ===== 03 כאבים ===== -->
+<section class="pains" id="pains" aria-labelledby="painsH">
   <div class="wrap">
-    <h2 id="painsH"><span class="l">העבודה שלכם נשארת על הקיר שנים.</span><span class="l">אז למה כולם שואלים רק על המחיר?</span></h2>
+    <h2 id="painsH" data-lines="3"><span class="l">בניתם עסק מצליח בתחום החיפויים.</span> <span class="l">אז למה הוא עדיין לא גדל בקצב שאתם רוצים?</span></h2>
+    <p class="lead">יש לכם ניסיון, צוות מקצועי, תיק עבודות מרשים ולקוחות מרוצים. אבל משהו בדרך מונע מכם להגיע למספרים שאתם יודעים שהעסק שלכם מסוגל להגיע אליהם.</p>
     <div class="pains-list">
-      <article class="pain"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg></span><div><h3>"כמה עולה למטר?"</h3><p>הלקוח משווה בין שלושה מספרים, בלי לדעת מה ההבדל בתשתית, בקיבוע ובגימור.</p></div></article>
-      <article class="pain"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-plan"/></svg></span><div><h3>קיר אחד אוכל יום שלם</h3><p>נסיעה, מדידה, דוגמאות והצעת מחיר. ובסוף מדובר בקיר קטן, כשהצוות שלכם בנוי לחזית שלמה.</p></div></article>
-      <article class="pain"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg></span><div><h3>שלחתם הצעה, ואז שקט</h3><p>השקעתם שעות בחישוב כמויות. הלקוח נעלם, ואף אחד לא בטוח מי היה אמור לחזור אליו.</p></div></article>
-      <article class="pain"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg></span><div><h3>הפרויקט הזה נגמר. ומה אחריו?</h3><p>יש חומר להזמין ומתקינים שמחכים לעבודה, ולא ברור מה נכנס ליומן בחודש הבא.</p></div></article>
+      <article class="pain"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg></span><div><h3>שיווק שלא מייצר צמיחה</h3><p>אתם מוציאים אלפי שקלים על פרסום, מקבלים פניות, אבל ההכנסות נשארות באותו המקום.</p></div></article>
+      <article class="pain"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-funnel"/></svg></span><div><h3>פניות לא רלוונטיות</h3><p>במקום להגיע לפרויקטים גדולים ורווחיים, אתם מבזבזים זמן על לקוחות שמחפשים עבודות קטנות.</p></div></article>
+      <article class="pain"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg></span><div><h3>מלחמה על המחיר</h3><p>השקעתם שנים במקצועיות ובאיכות, ובסוף משווים אתכם למתחרים לפי המחיר למ״ר.</p></div></article>
+      <article class="pain"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg></span><div><h3>חוסר ודאות</h3><p>יש לכם צוות שצריך לעבוד, אבל אתם לא יודעים איך ייראה יומן הפרויקטים בחודש הבא.</p></div></article>
+      <article class="pain"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg></span><div><h3>עסקאות שמתפספסות</h3><p>אתם משקיעים זמן במדידות ובהצעות מחיר, אבל אין תהליך מסודר של מעקב אחר הלקוחות.</p></div></article>
+      <article class="pain"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg></span><div><h3>חוסר שליטה</h3><p>אתם יודעים כמה כסף הוצאתם על פרסום, אבל לא תמיד יודעים כמה כסף באמת נכנס בזכותו.</p></div></article>
     </div>
-    <p class="bridge">עוד פניות של "כמה למטר" לא יפתרו את זה. צריך שיווק שמביא את הלקוח אליכם אחרי שהוא כבר הבין על מה הוא משלם.</p>
+    <p class="say"><span>הבעיה שלכם היא לא בהכרח חוסר בפניות.</span> <b>הבעיה היא שאין מספיק חיבור בין השיווק, המכירות וההכנסות של העסק.</b></p>
   </div>
 </section>
 
-<!-- ===== 03 שיטת העבודה ===== -->
-<section class="method" id="method" aria-labelledby="methodH">
+<!-- ===== 04 הפתרון ושיטת העבודה ===== -->
+<section class="method on-ink" id="method" aria-labelledby="methodH">
   <div class="wrap">
-    <h2 id="methodH">בונים את השיווק סביב הפרויקטים שאתם רוצים.</h2>
-    <ol class="steps" id="steps">
-      <li><span class="nd" aria-hidden="true"><svg class="ico"><use href="#i-target"/></svg></span><h3>בוחרים אילו פרויקטים לקדם</h3><p>חזיתות, בתים פרטיים, לובאים או חיפויי פנים. לפי מה שרווחי לכם ומה שהצוות יודע לבצע.</p></li>
-      <li><span class="nd" aria-hidden="true"><svg class="ico"><use href="#i-funnel"/></svg></span><h3>מראים את ההבדל לפני המחיר</h3><p>קמפיינים, סרטונים ודפי נחיתה שמציגים את החומר, הביצוע והגימור, ושואלים מראש על גודל הפרויקט.</p></li>
-      <li><span class="nd" aria-hidden="true"><svg class="ico"><use href="#i-link"/></svg></span><h3>עוקבים אחרי כל הצעת מחיר</h3><p>כל פנייה נכנסת ל-CRM שלנו עם מענה ראשוני, תיאום פגישה ותזכורות, כדי שהצעה לא תישכח בדרך.</p></li>
-    </ol>
-    <p class="duty"><svg class="ico" aria-hidden="true"><use href="#i-handshake"/></svg><span>אנחנו מנהלים את השיווק והמערכות. הצוות שלכם מנהל את שיחות המכירה, המדידות, הצעות המחיר והסגירות.</span></p>
+    <div class="path-grid">
+      <div class="path-head">
+        <h2 id="methodH" data-lines="5"><span class="l">אנחנו לא בונים לכם עוד קמפיין.</span> <span class="l hi">אנחנו בונים לכם מערך צמיחה.</span></h2>
+        <p class="lead">השיווק, הטכנולוגיה והמכירות שלכם צריכים לעבוד יחד, ולהיות מכוונים לפרויקטים שאתם באמת רוצים לבצע.</p>
+      </div>
+      <ol class="path" id="path">
+        <li><span class="n" aria-hidden="true">1</span><h3>מבינים מה באמת רווחי לכם</h3><p>מנתחים את סוגי הפרויקטים, שווי העסקאות, הרווחיות והעבודות שאתם רוצים לבצע יותר מהן.</p></li>
+        <li><span class="n" aria-hidden="true">2</span><h3>מבדלים אתכם מהמתחרים</h3><p>בונים מסרים שמציגים את המקצועיות, איכות הביצוע והערך שלכם, ולא רק את המחיר.</p></li>
+        <li><span class="n" aria-hidden="true">3</span><h3>מייצרים הזדמנויות עסקיות</h3><p>בונים קמפיינים, קריאייטיב ועמודי נחיתה שמכוונים לקהל ולסוג הפרויקטים הנכון.</p></li>
+        <li><span class="n" aria-hidden="true">4</span><h3>מחברים את השיווק למכירות</h3><p>מערכת CRM, סינון ראשוני של פניות, תיאום פגישות ומעקבים אוטומטיים, כדי לצמצם הזדמנויות שמתפספסות בדרך.</p></li>
+        <li><span class="n" aria-hidden="true">5</span><h3>מודדים את מה שבאמת חשוב</h3><p>בוחנים אילו קמפיינים מייצרים פגישות, הצעות מחיר, עסקאות והכנסות, ומשפרים את השיווק בהתאם לנתונים.</p></li>
+      </ol>
+    </div>
+    <div class="endline">
+      <p>אנחנו מסתכלים על השיווק שלכם דרך העיניים של בעלי עסקים. <b>לא רק דרך המספרים במנהל המודעות.</b></p>
+      <a class="btn btn-light" href="#check">לבדיקת התאמה<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
   </div>
 </section>
 
-<!-- ===== 04 מקרי בוחן ===== -->
+<!-- ===== 05 הוכחות: CONFIG.CASES, זהה לאתר הראשי ===== -->
 <section class="results" id="results" aria-labelledby="resultsH" hidden>
   <div class="wrap">
-    <h2 id="resultsH">ככה זה נראה בחברות מעולם הבנייה.</h2>
+    <h2 id="resultsH">ככה נראה שיווק שמחובר לתוצאות עסקיות.</h2>
     <div class="cases" id="cases"></div>
   </div>
 </section>
 
-<!-- ===== 05 מי אנחנו ===== -->
+<!-- ===== 06 הטכנולוגיה ===== -->
+<section class="tech" id="tech" aria-labelledby="techH">
+  <div class="wrap">
+    <h2 id="techH"><span class="l">בזמן שאתם בשטח,</span> <span class="l">הפניות שלכם ממשיכות לקבל מענה.</span></h2>
+    <p class="lead">כל פנייה שמגיעה מהשיווק נכנסת למערכת אחת, שמאפשרת לכם לנהל את כל תהליך המכירה בצורה מסודרת, מהפנייה הראשונה ועד לסגירת העסקה.</p>
+    <div class="flow-grid">
+      <ol class="flow" id="flow">
+        <li class="on"><h3>פנייה חדשה</h3><p>לקוח מתעניין בפרויקט חיפויים.</p><div class="m"><img src="img/crm/board-light-desktop.webp" width="1600" height="1000" alt="לוח הפניות ב-AXIS CRM, עם מקור הפנייה והשלב שלה" loading="lazy" decoding="async"></div></li>
+        <li><h3>מענה וסינון אוטומטי</h3><p>המערכת נותנת מענה ראשוני ומבררת את סוג הפרויקט, ההיקף, המיקום והצרכים של הלקוח.</p><div class="m ph"><img src="img/crm/whatsapp-dark-phone.webp" width="600" height="1298" alt="שיחת וואטסאפ שבה המערכת עונה לפנייה ושואלת שאלה רלוונטית" loading="lazy" decoding="async"></div></li>
+        <li><h3>תיאום פגישה</h3><p>הלקוח המתאים מועבר לצוות המקצועי בהתאם לתהליך שהוגדר.</p><div class="m ph"><img src="img/crm/calendar-light-phone.webp" width="600" height="1298" alt="יומן הפגישות ב-AXIS CRM בטלפון" loading="lazy" decoding="async"></div></li>
+        <li><h3>הצעת מחיר ומעקב</h3><p>כל הצעת מחיר מתועדת במערכת, עם תזכורות ומעקבים אוטומטיים.</p><div class="m"><img src="img/crm/automations-light-desktop.webp" width="1600" height="1000" alt="מסך האוטומציות ב-AXIS CRM, עם מענה ומעקב אוטומטיים" loading="lazy" decoding="async"></div></li>
+        <li><h3>מדידת עסקאות והכנסות</h3><p>אפשר להבין אילו קמפיינים ומסרים מייצרים הזדמנויות עסקיות ועסקאות בפועל, בהתאם לנתונים המתועדים במערכת.</p><div class="m"><img src="img/crm/dashboard-light-desktop.webp" width="1600" height="1000" alt="הדשבורד של AXIS CRM, עם שווי הלידים וזמן התגובה" loading="lazy" decoding="async"></div></li>
+      </ol>
+      <div class="flow-screen" aria-hidden="true"><div class="scr"><div class="scr-in" id="scr">
+        <figure class="on"><img src="img/crm/board-light-desktop.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async"></figure>
+        <figure class="ph"><img src="img/crm/whatsapp-dark-phone.webp" width="600" height="1298" alt="" loading="lazy" decoding="async"></figure>
+        <figure class="ph"><img src="img/crm/calendar-light-phone.webp" width="600" height="1298" alt="" loading="lazy" decoding="async"></figure>
+        <figure class=""><img src="img/crm/automations-light-desktop.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async"></figure>
+        <figure class=""><img src="img/crm/dashboard-light-desktop.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async"></figure>
+      </div></div></div>
+    </div>
+    <p class="demo-note">צילומי המסך מחשבון הדגמה של AXIS CRM.</p>
+    <div class="split">
+      <div><h3>אנחנו מספקים</h3><p>את המערך השיווקי והטכנולוגי: קמפיינים, מענה ראשוני, סינון, מעקבים ומדידה.</p></div>
+      <div><h3>אתם מובילים</h3><p>את שיחות המכירה המקצועיות, המדידות, הצעות המחיר וסגירת העסקאות.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 07 מנקודה A לנקודה B ===== -->
+<section class="shift on-ink" id="shift" aria-labelledby="shiftH">
+  <div class="wrap">
+    <h2 id="shiftH" data-lines="3">איך העסק שלכם יכול להיראות כשהשיווק והמכירות עובדים יחד?</h2>
+    <div class="pairs" id="pairs">
+      <div class="pair heads" aria-hidden="true">
+        <div class="pa"><b class="pt" dir="ltr">A</b><span>המציאות היום</span></div><i></i>
+        <div class="pb"><b class="pt" dir="ltr">B</b><span>היעד שאנחנו בונים יחד</span></div>
+      </div>
+      <div class="pair vis" aria-hidden="true">
+        <div class="pa">
+          <span class="bit" style="top:20px;right:24px;--r:-4deg"><svg class="ico"><use href="#i-msg"/></svg>"כמה עולה למ״ר?"</span>
+          <span class="bit" style="top:34px;left:26px;--r:5deg"><svg class="ico"><use href="#i-phone"/></svg>שיחה שלא נענתה</span>
+          <span class="bit" style="top:90px;right:96px;--r:3deg"><svg class="ico"><use href="#i-mail"/></svg>בקשה לעבודה קטנה</span>
+          <span class="bit" style="top:148px;left:36px;--r:-5deg"><svg class="ico"><use href="#i-file"/></svg>פתק: "לחזור אליו"</span>
+          <span class="bit" style="top:152px;right:20px;--r:-2deg"><svg class="ico"><use href="#i-file"/></svg>הצעת מחיר בלי מעקב</span>
+        </div>
+        <i><svg class="ico"><use href="#i-arrow"/></svg></i>
+        <div class="pb">
+          <div class="lane"><span>פנייה מתאימה</span><em></em><em></em><em></em></div>
+          <div class="lane"><span>פגישה</span><em></em><em></em></div>
+          <div class="lane"><span>הצעת מחיר</span><em></em><em></em></div>
+          <div class="lane"><span>עסקה</span><em class="ok"></em></div>
+        </div>
+      </div>
+      <div class="pair"><div class="pa"><small>המציאות היום</small>פניות שלא מתאימות לעסק.</div><i aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></i><div class="pb"><small>היעד שאנחנו בונים יחד</small>פניות לפרויקטים שמתאימים יותר לעסק.</div></div>
+      <div class="pair"><div class="pa"><small>המציאות היום</small>תחרות בלתי פוסקת על המחיר.</div><i aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></i><div class="pb"><small>היעד שאנחנו בונים יחד</small>בידול שמבוסס על מקצועיות, איכות וערך.</div></div>
+      <div class="pair"><div class="pa"><small>המציאות היום</small>הצעות מחיר ללא מעקב מסודר.</div><i aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></i><div class="pb"><small>היעד שאנחנו בונים יחד</small>תהליך מכירה מסודר ומדיד.</div></div>
+      <div class="pair"><div class="pa"><small>המציאות היום</small>תלות בהמלצות ובפה לאוזן.</div><i aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></i><div class="pb"><small>היעד שאנחנו בונים יחד</small>מערך שיווק שלא מסתמך רק על המלצות.</div></div>
+      <div class="pair"><div class="pa"><small>המציאות היום</small>חוסר ודאות לגבי החודש הבא.</div><i aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></i><div class="pb"><small>היעד שאנחנו בונים יחד</small>שליטה טובה יותר ביומן הפרויקטים.</div></div>
+      <div class="pair"><div class="pa"><small>המציאות היום</small>שיווק שלא מצליח להגדיל את ההכנסות.</div><i aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></i><div class="pb"><small>היעד שאנחנו בונים יחד</small>תשתית להגדלת ההכנסות והרווחיות.</div></div>
+    </div>
+    <div class="endline big">
+      <p>זה ההבדל בין עסק שמנהל קמפיינים <b>לבין עסק שבונה לעצמו תשתית לצמיחה.</b></p>
+      <a class="btn btn-light" href="#check">לבדיקת התאמה<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <p class="fine">זהו יעד עבודה משותף, לא הבטחה לתוצאה מסוימת.</p>
+  </div>
+</section>
+
+<!-- ===== 08 מי אנחנו ===== -->
 <section class="founders" id="team" aria-labelledby="teamH">
   <div class="wrap f-grid">
-    <div>
-      <h2 id="teamH">ניב ודולב, המייסדים של AXIS.</h2>
-      <p class="lead">בנינו את AXIS כדי לחבר בין השיווק, הטכנולוגיה והמכירות של חברות מבוססות. אתם עובדים ישירות מולנו, מהאסטרטגיה ועד המדידה וההחלטות לאורך הדרך.</p>
+    <div class="f-txt">
+      <h2 id="teamH" data-lines="4">שני בעלי עסקים שמבינים מה באמת מעניין בעלי עסקים.</h2>
+      <p>אנחנו ניב גבאי ודולב הרוש, המייסדים של AXIS.</p>
+      <p>אחרי שנים בעולם השיווק הבנו שבעלי עסקים לא באמת מתעניינים בכמה אנשים נחשפו למודעות שלהם או כמה עלה להם כל ליד.</p>
+      <p class="mark"><mark>הם רוצים לדעת כמה כסף נכנס לעסק בזכות השיווק שלהם.</mark></p>
+      <p>בדיוק בגלל זה בנינו את AXIS - כדי לחבר בין אסטרטגיה, שיווק, טכנולוגיה ומכירות, במטרה אחת: לעזור לעסקים לממש את פוטנציאל הצמיחה שלהם.</p>
+      <p><strong>אצלנו אתם עובדים ישירות מולנו, מהיום הראשון.</strong></p>
     </div>
     <div class="f-people">
       <figure class="f-person"><div class="f-photo"><img src="img/founders/niv-studio.webp" alt="ניב גבאי, שותף מייסד ב-AXIS" width="900" height="900" loading="lazy" decoding="async"></div><figcaption class="f-name">ניב גבאי</figcaption></figure>
@@ -587,25 +771,48 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
   </div>
 </section>
 
-<!-- ===== 06 FAQ ===== -->
-<section class="faq" id="faq" aria-labelledby="faqH">
-  <div class="wrap">
-    <h2 id="faqH">שאלות נפוצות</h2>
-    <div class="faq-list">
-      <details><summary>מי מטפל בפניות ובסגירת העסקאות?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">המערכת נותנת מענה ראשוני, שואלת שאלות סינון ומתאמת פגישות לפי ההגדרות שלכם. שיחות המכירה, המדידות, הצעות המחיר והסגירה נשארות אצל הצוות שלכם.</div></details>
-      <details><summary>מה קורה כשנכנסות פניות קטנות או לא מתאימות?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">משתמשים בנתוני ה-CRM ובמשוב של הצוות שלכם כדי להבין אילו פניות מתאימות, ומשפרים בהתאם את המסרים, הסינון והקמפיינים.</div></details>
-      <details><summary>תוך כמה זמן רואים תוצאות?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">זה משתנה לפי החברה, התקציב ומחזור המכירה, ולכן לא נבטיח מועד. בתחילת העבודה נגדיר יחד מדדים ריאליים לכל שלב בתהליך.</div></details>
-      <details><summary>מה קורה בשיחת ההתאמה?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">שיחת וידאו של כחצי שעה. נכיר את החברה, את סוגי הפרויקטים ואת יכולת הביצוע, ונבדוק אם אנחנו מתאימים לעבוד יחד.</div></details>
+<!-- ===== 09 למי זה מתאים. המספרים מגיעים מ-CONFIG.FIT ===== -->
+<section class="fitfor" id="fitfor" aria-labelledby="fitH">
+  <div class="wrap fit-grid">
+    <div>
+      <h2 id="fitH" data-lines="4">אנחנו מחפשים חברות חיפויים שמוכנות לשלב הבא.</h2>
+      <div class="gate"><div><small>מחזור חודשי</small><b>מ-<span data-fit="REVENUE"></span>&nbsp;₪</b></div><div><small>שווי עסקה</small><b>מעל <span data-fit="DEAL"></span>&nbsp;₪</b></div></div>
+    </div>
+    <div>
+      <p class="fit-t">השירות שלנו מתאים ל:</p>
+      <ul class="fit-list">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>עסקים עם ניסיון ותיק עבודות מוכח.</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>עסקים שכבר מייצרים עסקאות באופן שוטף.</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>עסקים עם יכולת לבצע פרויקטים נוספים.</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>בעלי עסקים שרוצים להשקיע בצמיחה לטווח הארוך.</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>בעלי עסקים שמוכנים למדוד ולשפר את תהליך המכירה שלהם.</li>
+      </ul>
+      <a class="btn btn-ink" href="#check">לבדיקת התאמה<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
 </section>
 
-<!-- ===== 10 התאמה + שאלון ===== -->
+<!-- ===== 10 שאלות נפוצות ===== -->
+<section class="faq" id="faq" aria-labelledby="faqH">
+  <div class="wrap">
+    <h2 id="faqH">שאלות נפוצות</h2>
+    <div class="faq-list">
+      <details><summary>איך תדאגו שהפניות שיגיעו יתאימו לסוג הפרויקטים שאנחנו רוצים?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">בתחילת העבודה נבין אילו פרויקטים אתם רוצים לקדם, למי אתם רוצים להגיע ומהם הקריטריונים של לקוח מתאים. בהתאם לכך נבנה את המסרים, הקמפיינים ותהליך הסינון.</div></details>
+      <details><summary>איך נדע שהשיווק באמת מייצר לנו הכנסות?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">כל פנייה מתועדת במערכת עם המקור שממנו היא הגיעה. באמצעות תיעוד הפגישות, הצעות המחיר והעסקאות, נוכל להבין אילו פעילויות שיווקיות מקדמות תוצאות עסקיות.</div></details>
+      <details><summary>האם אתם גם סוגרים עבורנו את העסקאות?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">אנחנו בונים ומנהלים את המערך השיווקי והטכנולוגי, כולל המענה הראשוני, הסינון והמעקבים. השיחות המקצועיות, המדידות, הצעות המחיר וסגירת העסקאות נשארות אצלכם.</div></details>
+      <details><summary>מה קורה אם נכנסות פניות לא רלוונטיות?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">אנחנו משתמשים בנתוני המערכת ובמשוב שלכם כדי לזהות אילו פניות מתאימות, ולשפר בהתאם את המסרים, הקמפיינים ותהליך הסינון.</div></details>
+      <details><summary>תוך כמה זמן רואים תוצאות?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">זה משתנה בהתאם לעסק, לתקציב ולמחזור המכירה. בתחילת העבודה נגדיר יחד יעדים ומדדים לכל שלב בתהליך.</div></details>
+      <details><summary>מה קורה בשיחת ההתאמה?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">בשיחה נכיר את העסק שלכם, נבין את המספרים, האתגרים, סוגי הפרויקטים שאתם רוצים לקדם ונבדוק כיצד נוכל לעזור לכם לצמוח.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 11 שאלון התאמה וקביעת שיחה ===== -->
 <section class="check on-ink" id="check" aria-labelledby="checkH">
   <div class="wrap check-grid">
     <div id="fit">
-      <h2 id="checkH">בואו נבדוק אם אנחנו מתאימים לעבוד יחד.</h2>
-      <p class="lead">אנחנו בוחרים לעבוד עם חברות שכבר מצליחות למכור ומוכנות לבנות את השלב הבא שלהן.</p>
+      <h2 id="checkH" data-lines="4">בואו נבדוק איך אנחנו יכולים לעזור לחברה שלכם לגדול.</h2>
+      <p class="lead">ענו על מספר שאלות קצרות על העסק שלכם, כדי שנוכל להבין אם יש בסיס לעבודה משותפת.</p>
     </div>
 
     <div class="q" id="q" aria-live="polite" tabindex="-1">
@@ -613,7 +820,7 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
       <div class="q-bar" role="progressbar" aria-label="התקדמות בשאלון" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" id="qProg"><i id="qBar"></i></div>
 
       <div class="q-step on" data-step="1">
-        <span class="display">איזה חיפוי אתם מבצעים?</span>
+        <span class="display">באיזה סוג חיפויים אתם מתמחים?</span>
         <p class="hint">בחרו את מה שמכניס לכם הכי הרבה.</p>
         <div class="chips" role="group" aria-label="סוג החיפוי" data-key="industry">
           <button type="button" class="chip" aria-pressed="false">אבן טבעית</button>
@@ -629,7 +836,7 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
       </div>
 
       <div class="q-step" data-step="2">
-        <span class="display">מה המחזור החודשי הממוצע?</span>
+        <span class="display">מה המחזור החודשי הממוצע שלכם?</span>
         <p class="hint">ממוצע בחודשים האחרונים, לפני מע״מ. הערכה מספיקה.</p>
         <div class="chips" role="group" aria-label="מחזור חודשי ממוצע" data-key="revenue">
           <button type="button" class="chip" aria-pressed="false" data-crm="עד 100,000₪">פחות מ-100,000 ₪</button>
@@ -641,7 +848,7 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
       </div>
 
       <div class="q-step" data-step="3">
-        <span class="display">מה השווי הממוצע של פרויקט?</span>
+        <span class="display">מה שווי הפרויקט הממוצע שלכם?</span>
         <p class="hint">של הפרויקטים שתרצו לקדם בקמפיין, לא עסקת שיא חד-פעמית. לפני מע״מ.</p>
         <div class="chips" role="group" aria-label="שווי ממוצע של פרויקט" data-key="deal">
           <button type="button" class="chip" aria-pressed="false" data-crm="עד 30,000₪">30,000 ₪ או פחות</button>
@@ -653,7 +860,7 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
       </div>
 
       <div class="q-step" data-step="4">
-        <span class="display">מה תקציב המדיה החודשי?</span>
+        <span class="display">מה תקציב הפרסום החודשי שלכם?</span>
         <p class="hint">הסכום שמיועד לפרסום עצמו. הערכה מספיקה.</p>
         <div class="chips" role="group" aria-label="תקציב מדיה חודשי" data-key="budget">
           <button type="button" class="chip" aria-pressed="false" data-crm="עד 7,000₪">פחות מ-7,000 ₪</button>
@@ -663,16 +870,9 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
         </div>
       </div>
 
-      <div class="q-step" data-step="time">
-        <span class="display">מתי נוח לכם לדבר?</span>
-        <p class="hint">שיחת וידאו של כחצי שעה ב-Google Meet.</p>
-        <div class="err" id="pkErr" role="alert"></div>
-        <div id="pick"></div>
-      </div>
-
       <form class="q-step" data-step="details" id="qForm" novalidate>
-        <span class="display" id="dTitle">למי לשלוח את הזימון?</span>
-        <p class="hint" id="dHint"></p>
+        <span class="display" id="dTitle">עם מי נדבר?</span>
+        <p class="hint" id="dHint">מיד אחרי זה בוחרים מועד לשיחה ביומן.</p>
         <div class="field"><label for="fName">שם מלא</label><input id="fName" name="name" autocomplete="name" required></div>
         <div class="field"><label for="fPhone">טלפון</label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right" required></div>
         <div class="field"><label for="fMail">מייל</label><input id="fMail" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" style="text-align:right" required></div>
@@ -680,6 +880,13 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
         <label class="consent" id="consentWrap"><input type="checkbox" id="fConsent" required><span>אני מאשר/ת ש-AXIS תיצור איתי קשר בנוגע לפנייה. <a href="/privacy/" target="_blank" rel="noopener">מדיניות פרטיות</a></span></label>
         <div class="err" id="qErr" role="alert"></div>
       </form>
+
+      <div class="q-step" data-step="time">
+        <span class="display">הפרטים נשמרו. מתי נוח לכם לדבר?</span>
+        <p class="hint">שיחת היכרות של כחצי שעה, בווידאו ב-Google Meet.</p>
+        <div class="err" id="pkErr" role="alert"></div>
+        <div id="pick"></div>
+      </div>
 
       <div class="q-step result" data-step="ok">
         <span class="display">קיבלנו. בואו נקבע שיחה.</span>
@@ -703,7 +910,7 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
 
 </main>
 
-<div class="mcta" id="mcta"><a class="btn btn-ink" href="#check">בדקו התאמה<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+<div class="mcta" id="mcta"><a class="btn btn-ink" href="#check">לבדיקת התאמה<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
 
 <footer>
   <div class="wrap">
@@ -715,6 +922,8 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
 <script>
 /* ===== הגדרות — כל חומר אמיתי נכנס מכאן. מה שריק נשאר מוסתר באתר ===== */
 const CONFIG = {
+  /* תנאי הסף שמוצגים בסקשן "למי מתאים". משנים רק כאן. הם לא חוסמים אף אחד בשאלון */
+  FIT: { REVENUE: '100,000', DEAL: '30,000' },
   VSL_URL: 'video/axis-vsl-cladding.mp4',        // סרטון ההיכרות: YouTube/Vimeo embed או קובץ mp4. ריק = מקטע 04 מוסתר
   VSL_LOOP: '',   // ריק = תמונת הפתיח של ניב ודולב. אפשר לשים כאן video/axis-vsl-preview.mp4 לתצוגה נעה בלי קול
   /* גיבוי בלבד: מוצג אם ה-CRM לא מחזיר שעות פנויות. פגישה שנקבעת שם לא מזיזה את הכרטיס ב-CRM */
@@ -762,7 +971,7 @@ function track(name, data){ try{
   if (window.fbq && META_EVENTS.includes(name)) fbq('trackCustom', name, data||{});
   (window.dataLayer = window.dataLayer || []).push({ event: name, ...data });
 }catch(e){} }
-/* הליד (דולב, 20.12.2026): כל מי שמילא פרטים ולחץ על "קביעת השיחה" נספר כליד, לא משנה מה ענה.
+/* הליד: בעמוד הזה כל מי שמילא פרטים והם נשמרו ב-CRM נספר כליד, עוד לפני בחירת המועד, לא משנה מה ענה.
    פעם אחת לאדם, לתמיד: מי שכבר השאיר פרטים בעבר נכנס ל-CRM כרגיל ולא נספר שוב (ה-CRM מחזיר firstLead: false).
    האתר שולח ל-GTM את LeadSubmitForm1, והתג "Meta - Lead" בקונטיינר GTM-MBM65KSZ מדווח Lead לפיקסל.
    לא לשלוח Lead גם מכאן, אחרת ייספר כפול. event_id נשלח גם ל-CRM, כדי שמטא תאחד את שני הדיווחים. */
@@ -776,18 +985,43 @@ function trackLead(){ try{
 const hdr = $('#hdr');
 const onScroll = () => hdr.classList.toggle('scrolled', scrollY > 20);
 addEventListener('scroll', onScroll, {passive:true}); onScroll();
-/* קו ההתקדמות בשיטת העבודה: פעם אחת, כשהאזור נכנס למסך. התוכן עצמו תמיד גלוי */
+$$('[data-fit]').forEach(el => el.textContent = CONFIG.FIT[el.dataset.fit]);
+
+/* אחרי שהעמוד עלה טוענים מראש את שאר התמונות, כדי שלא יופיעו ריבועים ריקים בגלילה מהירה */
+const warmImages = () => $$('img[loading="lazy"]').forEach(i => { i.decoding = 'sync'; i.loading = 'eager'; });
+if (document.readyState === 'complete') warmImages(); else addEventListener('load', warmImages);
+
+/* המערכת: הצילום מתחלף לפי השלב שבמרכז המסך (במחשב. במובייל כל שלב מציג את הצילום שלו) */
+if ('IntersectionObserver' in window){
+  const stages = $$('#flow li'), shots = $$('#scr figure');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
+    const i = stages.indexOf(e.target);
+    stages.forEach((x, k) => x.classList.toggle('on', k === i)); shots.forEach((x, k) => x.classList.toggle('on', k === i));
+  }), { rootMargin: '-42% 0px -52% 0px' });
+  stages.forEach(x => io.observe(x));
+}
+
+/* אנימציות גלילה עדינות. בלי JS או בצמצום תנועה הכול פשוט גלוי */
 (function(){
-  const st = $('#steps');
-  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  st.classList.add('wait');
-  new IntersectionObserver((es, o) => { if (es[0].isIntersecting){ st.classList.add('go'); o.disconnect(); } }, {threshold:.35}).observe(st);
+  const steps = $$('#path li');
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion:reduce)').matches || AXMAP){ steps.forEach(x => x.classList.add('on')); return; }
+  document.documentElement.classList.add('anim');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+  $$('.pain, .say, .case, .pair, .f-person, .fit-list li, .split, .endline').forEach(el => {
+    if (el.matches('.pain, .fit-list li, .f-person')) el.style.setProperty('--d', ([...el.parentNode.children].indexOf(el) % 3) * .08 + 's');
+    el.classList.add('rv'); io.observe(el);
+  });
+  /* קו השלבים מתמלא עם הגלילה */
+  const path = $('#path'); let tick = false;
+  const draw = () => { tick = false;
+    const r = path.getBoundingClientRect(), mid = innerHeight * .62;
+    path.style.setProperty('--p', Math.min(1, Math.max(0, (mid - r.top) / (r.height - 60))).toFixed(3));
+    steps.forEach(x => x.classList.toggle('on', x.getBoundingClientRect().top < mid)); };
+  addEventListener('scroll', () => { if (!tick){ tick = true; requestAnimationFrame(draw); } }, { passive: true });
+  draw();
 })();
 
-/* החץ לתחומים זז רק כשהוא על המסך */
-if ('IntersectionObserver' in window) new IntersectionObserver(es => { es[0].target.classList.toggle('off', !es[0].isIntersecting); }).observe($('.dom-arrow'));
-
-/* כותרות: לכל היותר שתי שורות (ניב 15/12). אם כותרת גולשת לשלוש - מקטינים אותה בהדרגה */
+/* כותרות: לכל היותר שתי שורות, או כמה שכתוב ב-data-lines. אם כותרת גולשת - מקטינים אותה בהדרגה */
 const HEADS = 'h1, h2';
 function lineCount(el){
   const r = document.createRange(); r.selectNodeContents(el);
@@ -801,7 +1035,8 @@ function fitHeads(){
     if (!el.offsetParent) return;
     const base = parseFloat(getComputedStyle(el).fontSize), min = 20;
     let size = base;
-    while (lineCount(el) > 2 && size > min){ size = Math.max(min, size * 0.95); el.style.fontSize = size + 'px'; }
+    const max = +el.dataset.lines || 2;
+    while (lineCount(el) > max && size > min){ size = Math.max(min, size * 0.95); el.style.fontSize = size + 'px'; }
   });
 }
 fitHeads(); document.fonts && document.fonts.ready.then(fitHeads);
@@ -848,7 +1083,7 @@ if (CASES.length){
       + (c.quote && c.quote.text ? '<blockquote class="case-quote">'+esc(c.quote.text)+'<cite>'+esc(c.quote.who)+'</cite></blockquote>' : '')
       + '</article>';
   }).join('');
-  $('#results').hidden = false;
+  $('#results').hidden = false; fitHeads();
   $$('[data-if-results]').forEach(el => el.removeAttribute('data-hide'));
 }
 
@@ -868,7 +1103,7 @@ $$('a[href="#check"]').forEach(a => a.addEventListener('click', () => { const s 
    אין תנאי סף (דולב, 20.12.2026): כל מי שמשאיר פרטים נכנס ל-CRM וליומן ונספר כליד.
    data-crm = השם של אותה תשובה בטופס ה-CRM (אותם טווחים, באתר הניסוח בלי חפיפה). */
 const q = $('#q');
-const steps = ['1','2','3','4','time','details'];   // העסק, מועד לשיחה, ורק בסוף פרטים אישיים (ניב, 20/12/2026)
+const steps = ['1','2','3','4','details','time'];   // בעמוד הזה הפרטים נשמרים ב-CRM לפני בחירת המועד (דולב, אפיון חיפויים)
 const LAST = steps.length - 1;
 const answers = {};
 let cur = 0, sending = false, ticket = null, leadSaved = false, slots = [], slotDay = '', slotTime = '', noTime = false, failCount = 0, leadTracked = false, firstLead = true, quizStarted = false;
@@ -886,8 +1121,8 @@ function show(s){
     $('#qBar').style.width = ((i+1)/steps.length*100)+'%';
     $('#qProg').setAttribute('aria-valuenow', i+1);
     backBtn.classList.toggle('show', i > 0 && !leadSaved);
-    nextBtn.innerHTML = nextLabel(s === 'details' ? (slotTime ? 'קביעת השיחה' : 'שליחה') : leadSaved ? 'קביעת השיחה' : 'המשך');
-    nextBtn.disabled = i < LAST ? !stepReady(s) : false;
+    nextBtn.innerHTML = nextLabel(s === 'details' ? 'המשך לבחירת מועד' : s === 'time' ? 'קביעת השיחה' : 'המשך');
+    nextBtn.disabled = s === 'details' ? false : !stepReady(s);
     $('#qNav').style.display = '';
   } else {
     $('#qCount').textContent = 'סיימנו';
@@ -931,19 +1166,13 @@ otherInput.addEventListener('keydown', e => { if (e.key === 'Enter' && stepReady
 
 function go(dir){
   const s = steps[cur];
-  if (dir > 0 && (s === 'details' || (s === 'time' && leadSaved))) return submit();
+  if (dir > 0 && (s === 'details' || s === 'time')) return submit();
   let n = Math.min(Math.max(cur + dir, 0), LAST);
-  /* בלי בחירת מועד: כשהסינון דלוק והתשובות לא עוברות, או בחזרה אחורה כשלא היו שעות */
-  if (steps[n] === 'time' && dir < 0 && noTime) n += dir;
   if (steps[n] === '4') getSlots();          // מתחילים לטעון שעות מראש, כדי שלא יחכו
-  if (steps[n] === 'time') return openTime();
   if (steps[n] === 'details') return openDetails();
   show(steps[n]); keepCard();
 }
 function openDetails(){
-  const when = slotTime;
-  $('#dTitle').textContent = when ? 'למי לשלוח את הזימון?' : 'איך נחזור אליכם?';
-  $('#dHint').textContent = when ? 'השיחה: ' + whenText(when) : 'נשתמש בפרטים רק כדי לתאם את השיחה.';
   show('details'); keepCard();
   setTimeout(() => { if (!$('.q-step.on').contains(document.activeElement)) $('#fName').focus({preventScroll:true}); }, 300);  // לא חוטפים את הסמן ממי שכבר מקליד
 }
@@ -988,7 +1217,7 @@ async function submit(){
 
   sending = true;
   const when = slotTime;
-  nextBtn.classList.add('busy'); nextBtn.textContent = when ? 'קובע...' : 'שולח...'; backBtn.classList.remove('show');
+  nextBtn.classList.add('busy'); nextBtn.textContent = when ? 'קובע...' : 'שומר...'; backBtn.classList.remove('show');
 
   /* קודם הליד נשמר ב-CRM, ומיד אחריו נקבעת הפגישה עם הכרטיס שחזר. ליד שכבר נשמר לא נשלח פעם שנייה. */
   if (!leadSaved){
@@ -1003,7 +1232,8 @@ async function submit(){
   if (!leadSaved){ done(); show('fail'); bringCard(); return; }
   trackLead();   // השאיר פרטים ולחץ: ליד, לא משנה מה ענה
   if (window.axTrack) axTrack.lead();   // להפרדה "השאירו פרטים" במפות החום. לא נשלח למטא או לגוגל
-  if (!ticket || !when){ done(); renderGoogleBooking(); return; }
+  if (!ticket){ done(); renderGoogleBooking(); return; }
+  if (!when){ done(); openTime(); return; }      // הפרטים שמורים, עכשיו בוחרים מועד
 
   let res = null, out = {};
   try {
@@ -1104,7 +1334,7 @@ async function openTime(fresh, msg){
   if (!stepEl('time').classList.contains('on')) return;        // חזרו אחורה בינתיים
   if (!list.length){                                            // אין שעות מה-CRM: לא תוקעים את הפנייה
     noTime = true; slotTime = '';
-    if (leadSaved) renderGoogleBooking(); else openDetails();
+    renderGoogleBooking();
     return;
   }
   slots = list; if (!slots.includes(slotTime)) slotTime = '';
