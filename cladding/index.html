@@ -1066,6 +1066,7 @@ const CONFIG = {
   /* גיבוי בלבד: מוצג אם ה-CRM לא מחזיר שעות פנויות. פגישה שנקבעת שם לא מזיזה את הכרטיס ב-CRM */
   BOOKING_URL: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ12NYa2o_hCyCZBmswoB53S8WxR6iA7rqMya0abYX3AJD7W3HtZC5g4WueV5s0OtuM0_XzLwNLk?gv=true&hl=iw',
   CRM_FORM_KEY: 'e8otuGWkf4j8BgKhsbw6INxT',   // טופס "שאלון התאמה - אתר הסוכנות" בחשבון אקסיס
+  /* אותו טופס של אתר הסוכנות (אותן אוטומציות וקביעת פגישה), אבל הליד נרשם במקור 'אתר החיפויים' - context.sourceLabel, CRM v300 */
   CRM_API: 'https://crm.axisdigital.co.il/api/public/forms/',
   META_PIXEL: '2150174475780242',   // AXIS Digital pixel. נטען רק בדומיין החי, לא בתצוגות מקומיות
   /* מקרי בוחן. מוצג באתר רק מה שמסומן approved:true (אחרי אישור ניב/דולב והלקוח).
@@ -1416,7 +1417,7 @@ async function sendToCrm(p){
   /* שתי העוגיות של הפיקסל עצמו, כדי שמטא תחבר בין הליד לביקור */
   const cookie = n => (document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')) || [])[1];
   const res = await fetch(base + '/submit', { method:'POST', headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({ values, website: $('#fHp').value, context:{ pageUrl: location.href, params, fbc: cookie('_fbc'), fbp: cookie('_fbp'), eventId: leadEventId } }) });
+    body: JSON.stringify({ values, website: $('#fHp').value, context:{ pageUrl: location.href, sourceLabel: 'אתר החיפויים', params, fbc: cookie('_fbc'), fbp: cookie('_fbp'), eventId: leadEventId } }) });
   if (!res.ok){
     const no = res.status === 400 ? await res.json().catch(() => ({})) : {};
     throw Object.assign(new Error('CRM ' + res.status), { field: no.field, text: no.error });
