@@ -1011,13 +1011,13 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
 
       <div class="q-step" data-step="time">
         <span class="display">מתי נוח לכם לדבר?</span>
-        <p class="hint">שיחת וידאו של כחצי שעה ב-Google Meet.</p>
+        <p class="hint">שיחת טלפון של כחצי שעה. אנחנו נתקשר אליכם.</p>
         <div class="err" id="pkErr" role="alert"></div>
         <div id="pick"></div>
       </div>
 
       <form class="q-step" data-step="details" id="qForm" novalidate>
-        <span class="display" id="dTitle">למי לשלוח את הזימון?</span>
+        <span class="display" id="dTitle">לאן להתקשר אליכם?</span>
         <p class="hint" id="dHint"></p>
         <div class="field"><label for="fName">שם מלא</label><input id="fName" name="name" autocomplete="name" required></div>
         <div class="field"><label for="fPhone">טלפון</label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right" required></div>
@@ -1029,7 +1029,7 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
 
       <div class="q-step result" data-step="ok">
         <span class="display">קיבלנו. בואו נקבע שיחה.</span>
-        <p>בחרו מועד לשיחת וידאו של כחצי שעה. הקישור יישלח אליכם עם האישור.</p>
+        <p>בחרו מועד לשיחת טלפון של כחצי שעה, ואנחנו נתקשר אליכם.</p>
         <div id="bookingSlot"></div>
       </div>
 
@@ -1063,8 +1063,8 @@ footer{border-top:1px solid var(--line-on-ink);background:var(--ink);padding:30p
 const CONFIG = {
   VSL_URL: 'video/axis-vsl-cladding.mp4?v=2',        // סרטון ההיכרות: YouTube/Vimeo embed או קובץ mp4. ריק = מקטע 04 מוסתר
   VSL_LOOP: '',   // ריק = תמונת הפתיח של ניב ודולב. אפשר לשים כאן video/axis-vsl-preview.mp4 לתצוגה נעה בלי קול
-  /* גיבוי בלבד: מוצג אם ה-CRM לא מחזיר שעות פנויות. פגישה שנקבעת שם לא מזיזה את הכרטיס ב-CRM */
-  BOOKING_URL: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ12NYa2o_hCyCZBmswoB53S8WxR6iA7rqMya0abYX3AJD7W3HtZC5g4WueV5s0OtuM0_XzLwNLk?gv=true&hl=iw',
+  /* ריק: אין שעות מה-CRM = "נחזור אליכם לתיאום". דף הפגישות של גוגל שהיה כאן קובע עם קישור Meet */
+  BOOKING_URL: '',
   CRM_FORM_KEY: 'e8otuGWkf4j8BgKhsbw6INxT',   // טופס "שאלון התאמה - אתר הסוכנות" בחשבון אקסיס
   /* אותו טופס של אתר הסוכנות (אותן אוטומציות וקביעת פגישה), אבל הליד נרשם במקור 'אתר החיפויים' - context.sourceLabel, CRM v300 */
   CRM_API: 'https://crm.axisdigital.co.il/api/public/forms/',
@@ -1295,8 +1295,8 @@ function go(dir){
 }
 function openDetails(){
   const when = slotTime;
-  $('#dTitle').textContent = when ? 'למי לשלוח את הזימון?' : 'איך נחזור אליכם?';
-  $('#dHint').textContent = when ? 'השיחה: ' + whenText(when) : 'נשתמש בפרטים רק כדי לתאם את השיחה.';
+  $('#dTitle').textContent = when ? 'לאן להתקשר אליכם?' : 'איך נחזור אליכם?';
+  $('#dHint').textContent = when ? 'שיחת טלפון: ' + whenText(when) : 'נשתמש בפרטים רק כדי לתאם את השיחה.';
   show('details'); keepCard();
   setTimeout(() => { if (!$('.q-step.on').contains(document.activeElement)) $('#fName').focus({preventScroll:true}); }, 300);  // לא חוטפים את הסמן ממי שכבר מקליד
 }
@@ -1428,7 +1428,7 @@ async function sendToCrm(p){
 }
 
 /* בחירת מועד: השעות הפנויות והקביעה עוברות דרך ה-CRM, ולכן הפגישה נכנסת ליומן,
-   הכרטיס עובר ל"נקבעה פגישה" והזימון עם קישור Google Meet יוצא מיד. */
+   הכרטיס עובר ל"נקבעה פגישה" והאישור יוצא מיד. שיחת טלפון, בלי קישור Meet (form_booking_kind ביומן ב-CRM). */
 const TZ = 'Asia/Jerusalem';
 const fmt = o => { const f = new Intl.DateTimeFormat('he-IL', { timeZone: TZ, ...o }); return iso => f.format(new Date(iso)); };
 const dayKey = fmt({ year:'numeric', month:'2-digit', day:'2-digit' }), dayName = fmt({ weekday:'long' }),
@@ -1485,26 +1485,23 @@ $('#pick').addEventListener('click', e => {
   }
 });
 
-function renderBooked(b, email){
+function renderBooked(b){
   const step = stepEl('ok');
-  $('.display', step).textContent = b.alreadyBooked ? 'כבר קבועה לכם שיחה.' : 'השיחה נקבעה.';
+  $('.display', step).textContent = b.alreadyBooked ? 'כבר קבועה לכם שיחת טלפון.' : 'שיחת הטלפון נקבעה.';
   $('p', step).hidden = true;
-  /* קישור Meet חוזר רק כשגוגל באמת פתח את האירוע ושלח זימון. בלעדיו לא מבטיחים שנשלח. */
   $('#bookingSlot').innerHTML = '<div class="pick-done" role="status"><b>'
-    + esc(whenText(b.startAt))+'</b>'
-    + (!b.meetUrl ? '<p>נשלח לכם את הקישור לשיחה לפני המועד.</p>'
-      : (b.alreadyBooked ? '' : '<p>הזימון נשלח ל-<span dir="ltr" class="ax-mask">'+esc(email)+'</span></p>')
-        + '<p class="ax-block"><a href="'+esc(b.meetUrl)+'" target="_blank" rel="noopener">קישור ל-Google Meet</a></p>') + '</div>';
+    + esc(whenText(b.startAt))+'</b><p>נתקשר אליכם למספר שהשארתם.</p></div>';
   show('ok'); bringCard();
 }
 
-/* גיבוי: הליד נשמר אבל אין שעות מה-CRM. מציגים את דף הפגישות של גוגל */
+/* גיבוי: הליד נשמר אבל אין שעות מה-CRM. אומרים שנחזור לתיאום */
 function renderGoogleBooking(){
   const slot = $('#bookingSlot');
   show('ok'); $('#check').classList.add('booking-on');
   if (CONFIG.BOOKING_URL){
-    slot.innerHTML = '<div class="booking"><iframe src="'+CONFIG.BOOKING_URL+'" title="תיאום שיחת וידאו" loading="lazy"></iframe></div>';
+    slot.innerHTML = '<div class="booking"><iframe src="'+CONFIG.BOOKING_URL+'" title="תיאום שיחת טלפון" loading="lazy"></iframe></div>';
   } else {
+    $('p', stepEl('ok')).hidden = true;
     slot.innerHTML = '<div class="booking-fallback"><span class="dot-ico"><svg class="ico"><use href="#i-phone"/></svg></span><span>'
       + '<b>הפרטים אצלנו.</b><br>נחזור אליכם לתיאום השיחה.</span></div>';
   }
